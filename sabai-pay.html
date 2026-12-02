@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Secure payment — Sabai Retreat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/sabai.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/sabai-retreat"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M16 28c0-7 3.5-12.5 10-15-1.4 7-5 12-10 15z"/><path d="M16 28c0-7-3.5-12.5-10-15 1.4 7 5 12 10 15z"/><path d="M16 28c-2-6-2-13 0-22 2 9 2 16 0 22z"/></svg>Sabai Retreat</a>
+  <nav><a href="/sabai-account">My bookings</a></nav>
+</header>
+
+<main class="wrap">
+  <div id="loading"><div class="spin"></div></div>
+
+  <section id="view" class="hide">
+    <div class="eyebrow" id="refLbl"></div>
+    <h1 id="title">Complete your booking</h1>
+    <p class="sub" id="subTxt">Review your retreat and pay securely to confirm.</p>
+
+    <div class="card" id="summary"></div>
+
+    <div class="card" id="payCard">
+      <h2>Payment method</h2>
+      <div class="tabs" role="tablist">
+        <button class="on" data-m="card" role="tab">Credit / debit card</button>
+        <button data-m="promptpay" role="tab">PromptPay QR</button>
+      </div>
+      <div id="mCard">
+        <p class="sub" style="margin-bottom:18px">Visa, Mastercard and JCB. Card details are entered in Omise's secure window and never touch our servers.</p>
+        <button class="btn" id="payCardBtn" style="width:100%">Pay by card</button>
+      </div>
+      <div id="mPP" class="hide">
+        <p class="sub" style="margin-bottom:18px">Scan with any Thai banking app. Your booking confirms automatically once paid.</p>
+        <button class="btn" id="ppBtn" style="width:100%">Show PromptPay QR</button>
+        <div id="ppBox" class="center hide">
+          <img id="ppImg" class="qr" alt="PromptPay QR code">
+          <div class="eyebrow">Waiting for payment…</div><div class="spin"></div>
+        </div>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="secure">🔒 Secured by Omise · Opn Payments</div>
+    </div>
+
+    <div class="card center hide" id="doneCard">
+      <div class="eyebrow">Payment received</div>
+      <h1>Booking confirmed</h1>
+      <p class="sub">A confirmation has been emailed to <b id="doneEmail"></b>. Your wellness host will be in touch on WhatsApp.</p>
+      <a class="btn" href="/sabai-account">View my bookings</a>
+    </div>
+
+    <div class="card center hide" id="waitCard">
+      <h2>Awaiting your quote</h2>
+      <p class="sub">A wellness host is preparing your itinerary. We'll email you a payment link as soon as it's ready.</p>
+    </div>
+  </section>
+
+  <section id="nf" class="hide center">
+    <h1>Link not found</h1>
+    <p class="sub">This payment link is invalid or has expired. Please check your email or sign in to <a href="/sabai-account">My bookings</a>.</p>
+  </section>
+</main>
+
+<script src="https://cdn.omise.co/omise.js"></script>
+<script src="assets/sabai.js?v=1"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), T=q.get('t')||'', B=null, poll=null;
+  var $=function(id){return document.getElementById(id);};
+  function show(id,on){$(id).classList.toggle('hide',!on);}
+  function err(t){$('msg').className='msg err';$('msg').textContent=t;}
+  function row(k,v){return '<div class="row"><span>'+k+'</span><span>'+SABAI.esc(v)+'</span></div>';}
+
+  function render(){
+    $('refLbl').textContent='Reference '+B.ref;
+    $('summary').innerHTML=
+      row('Guest',B.name)+row('Destination',B.dest||'To be advised')+row('Package',B.package_title||'Custom itinerary')+
+      row('Wellness goal',B.goal||'—')+row('Guests',B.guests)+row('Dates',(B.check_in||'?')+' → '+(B.check_out||'?'))+
+      '<div class="total"><span class="eyebrow">Total</span><b>'+SABAI.thb(B.amount_thb)+'</b></div>';
+    show('payCard',B.status==='awaiting_payment'); show('doneCard',B.status==='paid'); show('waitCard',B.status==='requested');
+    if(B.status==='paid'){$('doneEmail').textContent=B.email;$('title').textContent='Thank you';$('subTxt').textContent='';stopPoll();}
+    if(B.status==='cancelled'){$('subTxt').textContent='This booking was cancelled. Contact us if you think this is a mistake.';}
+  }
+  function load(action){
+    return SABAI.api(action,{token:T}).then(function(r){B=r.booking;render();return r;});
+  }
+  function stopPoll(){if(poll){clearInterval(poll);poll=null;}}
+  function startPoll(){stopPoll();var n=0;poll=setInterval(function(){if(++n>120)return stopPoll();load('status').catch(function(){});},5000);}
+
+  document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b);});
+    show('mCard',b.dataset.m==='card'); show('mPP',b.dataset.m==='promptpay'); $('msg').textContent='';
+  };});
+
+  function pay(body){
+    return SABAI.api('pay',Object.assign({token:T},body)).catch(function(e){
+      err(e.code==='payment_failed'?('Payment declined: '+(e.data.message||'please try another card.')):
+          e.code==='omise_not_configured'?'Online payment is not switched on yet. Please contact us on WhatsApp.':
+          e.code==='not_payable'?'This booking can no longer be paid online.':'Payment could not be started. Please try again.');
+      throw e;
+    });
+  }
+
+  $('payCardBtn').onclick=function(){
+    SABAI.api('config').then(function(c){
+      if(!c.omise_public_key||!window.OmiseCard)return err('Online payment is not switched on yet. Please contact us on WhatsApp.');
+      OmiseCard.configure({publicKey:c.omise_public_key});
+      OmiseCard.open({amount:B.amount_thb*100,currency:'THB',frameLabel:'Sabai Retreat',frameDescription:B.ref,
+        submitLabel:'Pay',defaultPaymentMethod:'credit_card',otherPaymentMethods:[],
+        onCreateTokenSuccess:function(tok){
+          $('payCardBtn').disabled=true;$('payCardBtn').textContent='Processing…';
+          pay({method:'card',card_token:tok}).then(function(r){
+            if(r.authorize_uri){location.href=r.authorize_uri;return;}   // 3-D Secure
+            load('status');
+          }).catch(function(){}).finally(function(){$('payCardBtn').disabled=false;$('payCardBtn').textContent='Pay by card';});
+        }});
+    });
+  };
+
+  $('ppBtn').onclick=function(){
+    $('ppBtn').disabled=true;
+    pay({method:'promptpay'}).then(function(r){
+      if(!r.qr)return err('Could not create the QR code. Please try card payment.');
+      $('ppImg').src=r.qr; show('ppBox',true); show('ppBtn',false); startPoll();
+    }).catch(function(){$('ppBtn').disabled=false;});
+  };
+
+  if(!/^[0-9a-f]{48}$/.test(T)){show('loading',false);show('nf',true);return;}
+  load(q.get('back')?'status':'get').then(function(){show('loading',false);show('view',true);
+    if(q.get('back')&&B.status==='awaiting_payment')err('Payment was not completed. You can try again below.');
+  }).catch(function(){show('loading',false);show('nf',true);});
+})();
+</script>
+</body>
+</html>

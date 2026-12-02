@@ -192,6 +192,15 @@ footer a:hover{opacity:1}
 .f-col a{display:block;padding:4px 0}
 .f-bot{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;font-size:12px;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+.pkg-info{font-size:12px;color:var(--mute);margin-top:8px;letter-spacing:.06em}
+.total-line{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.total-line b{color:var(--ink);font-weight:500;font-size:18px;letter-spacing:.06em}
+.form-msg{font-size:14px}
+.form-msg.err{color:#a33}
+.done-box{grid-column:1/-1;text-align:center;padding:30px 10px}
+.done-box h3{font-size:20px;margin-bottom:12px}
+.done-box p{text-align:center;color:var(--mute)}
+.from-price{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay-d);margin-bottom:10px}
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
 .wa-float svg{width:28px;height:28px}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
@@ -210,9 +219,10 @@ footer a:hover{opacity:1}
     <a href="#destinations" data-i18n="nav_prog">Thailand</a>
     <a href="#how" data-i18n="nav_how">How it works</a>
     <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <a href="/sabai-account">My bookings</a>
   </div>
   <div class="nav-r">
-        <a href="#enquire" class="btn btn-solid" data-i18n="nav_cta">Plan my retreat</a>
+        <a href="#enquire" class="btn btn-solid" data-i18n="nav_cta">Book now</a>
   </div>
 </nav>
 
@@ -313,17 +323,23 @@ footer a:hover{opacity:1}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> contact@mgroupestates.com</a>
     </div>
     <form id="enqForm" class="reveal">
-      <div><label for="f_name" data-i18n="f_name">Name</label><input id="f_name" required></div>
-      <div><label for="f_contact" data-i18n="f_contact">Email or WhatsApp</label><input id="f_contact" required></div>
-      <div><label for="f_cat" data-i18n="f_cat">Wellness goal</label><select id="f_cat"></select></div>
-      <div><label for="f_guests" data-i18n="f_guests">Guests</label><input id="f_guests" type="number" min="1" value="1"></div>
-      <div><label for="f_from" data-i18n="f_from">Arrival</label><input id="f_from" type="date"></div>
-      <div><label for="f_to" data-i18n="f_to">Departure</label><input id="f_to" type="date"></div>
-      <div class="full"><label for="f_msg" data-i18n="f_msg">Your goals</label><textarea id="f_msg" data-i18n-ph="f_msg_ph" placeholder="e.g. better sleep, lose 3 kg, a quiet spa week…"></textarea></div>
+      <div class="full"><label for="f_dest">Destination</label><select id="f_dest"></select></div>
+      <div class="full"><label for="f_pkg">Package</label><select id="f_pkg"></select>
+        <div id="pkgInfo" class="pkg-info"></div></div>
+      <div><label for="f_cat">Wellness goal</label><select id="f_cat"></select></div>
+      <div><label for="f_guests">Guests</label><input id="f_guests" type="number" min="1" max="20" value="1"></div>
+      <div><label for="f_from">Arrival</label><input id="f_from" type="date"></div>
+      <div><label for="f_to">Departure</label><input id="f_to" type="date"></div>
+      <div><label for="f_name">Full name</label><input id="f_name" required autocomplete="name"></div>
+      <div><label for="f_email">Email</label><input id="f_email" type="email" required autocomplete="email"></div>
+      <div class="full"><label for="f_phone">WhatsApp / phone</label><input id="f_phone" autocomplete="tel"></div>
+      <div class="full"><label for="f_msg">Your goals</label><textarea id="f_msg" placeholder="e.g. better sleep, lose 3 kg, a quiet spa week…"></textarea></div>
+      <div class="full total-line" id="totalLine"></div>
       <div class="full form-actions">
-        <button type="submit" class="btn btn-solid" data-act="wa" data-i18n="f_wa">Send via WhatsApp</button>
-        <button type="submit" class="btn btn-ghost" style="color:var(--leaf-d)" data-act="mail" data-i18n="f_mail">Send by email</button>
+        <button type="submit" class="btn btn-solid" id="bookBtn">Request a quote</button>
+        <a class="btn btn-ghost" style="color:var(--leaf-d)" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp us</a>
       </div>
+      <div class="full form-msg" id="formMsg" role="status"></div>
     </form>
   </div>
 </section>
@@ -350,6 +366,7 @@ footer a:hover{opacity:1}
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
 </a>
 
+<script src="assets/sabai.js?v=1"></script>
 <script>
 const ICON = {
   spa:'<path d="M12 21c0-5 2.5-9 7-11-1 5-3.5 8.5-7 11z"/><path d="M12 21c0-5-2.5-9-7-11 1 5 3.5 8.5 7 11z"/><path d="M12 21c-1.5-4-1.5-9 0-15 1.5 6 1.5 11 0 15z"/>',
@@ -401,7 +418,7 @@ const DESTS = [
 ];
 const REGIONS = {all:{en:'All Thailand'},andaman:{en:'Phuket & Andaman'},gulf:{en:'Samui & Gulf'},central:{en:'Bangkok'},north:{en:'Chiang Mai & North'}};
 const T = {
- en:{nav_cat:'Wellness Goal',nav_prog:'Thailand',nav_how:'How it works',nav_faq:'FAQ',nav_cta:'Plan my retreat',all:'All goals',dests:'destinations',view:'View destinations',enquire:'Enquire',on_req:'Price on request',none:'No destination matches this goal in this region yet — ask us, we arrange more.'}
+ en:{nav_cat:'Wellness Goal',nav_prog:'Thailand',nav_how:'How it works',nav_faq:'FAQ',nav_cta:'Book now',all:'All goals',dests:'destinations',view:'View destinations',enquire:'Book',on_req:'Price on request',none:'No destination matches this goal in this region yet — ask us, we arrange more.'}
 };
 let lang = 'en', active = 'all';
 const EN = {}; // cache of original English text
@@ -437,13 +454,13 @@ function renderProgs(){
    <article class="prog">
      <div class="prog-top" style="background:${main.bg}"><span class="tag">📍 ${d[1][lang]}</span><span style="opacity:.85;width:30px">${svg(main.ic)}</span></div>
      <div class="prog-body">
-       <h3>${d[0]}</h3><p>${d[4]}</p>
+       <h3>${d[0]}</h3>${fromPrice(d[0])}<p>${d[4]}</p>
        <div class="tags">${d[3].map(g=>`<button class="gtag ${g===active?'on':''}" data-g="${g}">${catOf(g)[lang][0]}</button>`).join('')}</div>
        <div class="prog-foot"><div class="price">${REGIONS[d[2]][lang]}<b>${tr('on_req')}</b></div>
        <a class="btn btn-solid" href="#enquire" data-prog="${d[0]}">${tr('enquire')}</a></div>
      </div></article>`}).join('') : `<p style="color:var(--mute)">${tr('none')}</p>`;
   progGrid.querySelectorAll('.gtag').forEach(b=>b.onclick=()=>{active=b.dataset.g;renderProgs();});
-  progGrid.querySelectorAll('[data-prog]').forEach(a=>a.onclick=()=>{if(active!=='all')f_cat.value=catOf(active)[lang][0];f_msg.value='Interested in: '+a.dataset.prog+'\n';});
+  progGrid.querySelectorAll('[data-prog]').forEach(a=>a.onclick=()=>{f_dest.value=a.dataset.prog;fillPkgs();if(active!=='all')f_cat.value=catOf(active)[lang][0];});
 }
 function applyLang(l){
   lang=l; document.documentElement.lang=l;
@@ -454,14 +471,41 @@ function applyLang(l){
   renderCats(); renderProgs();
 }
 
-let act='wa';
-enqForm.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act=b.dataset.act);
-enqForm.onsubmit=e=>{
-  e.preventDefault();
-  const body=`Sabai Retreat enquiry\nName: ${f_name.value}\nContact: ${f_contact.value}\nFocus: ${f_cat.value||'-'}\nGuests: ${f_guests.value}\nDates: ${f_from.value||'?'} → ${f_to.value||'?'}\nGoals: ${f_msg.value}`;
-  if(act==='wa') window.open('https://wa.me/66899723321?text='+encodeURIComponent(body),'_blank','noopener');
-  else location.href='mailto:contact@mgroupestates.com?subject='+encodeURIComponent('Sabai Retreat enquiry — '+f_name.value)+'&body='+encodeURIComponent(body);
+let PKGS=[];
+const fromPrice=dest=>{const p=PKGS.filter(x=>x.dest===dest);if(!p.length)return '';return `<div class="from-price">From ${SABAI.thb(Math.min(...p.map(x=>x.price_thb)))} / person</div>`;};
+function fillDests(){f_dest.innerHTML='<option value="">Not sure yet — advise me</option>'+DESTS.map(d=>`<option>${SABAI.esc(d[0])}</option>`).join('');}
+function fillPkgs(){
+  const list=PKGS.filter(p=>p.dest===f_dest.value);
+  f_pkg.innerHTML='<option value="">Custom itinerary — request a quote</option>'+list.map(p=>`<option value="${p.id}">${SABAI.esc(p.title)}${p.nights?` · ${p.nights} nights`:''} — ${SABAI.thb(p.price_thb)} pp</option>`).join('');
+  updateTotal();
+}
+function updateTotal(){
+  const p=PKGS.find(x=>x.id===f_pkg.value), g=Math.max(1,parseInt(f_guests.value)||1);
+  pkgInfo.textContent=p&&p.includes&&p.includes.length?'Includes: '+p.includes.join(' · '):'';
+  totalLine.innerHTML=p?`Total <b>${SABAI.thb(p.price_thb*g)}</b> · pay securely now`:'Custom itinerary · we reply with a quote within 24 hours';
+  bookBtn.textContent=p?'Book & pay':'Request a quote';
+  waBtn.href='https://wa.me/66899723321?text='+encodeURIComponent(`Hello Sabai Retreat, I'm interested in ${f_dest.value||'a wellness retreat'}${p?' — '+p.title:''}.`);
+}
+f_dest.onchange=fillPkgs; f_pkg.onchange=updateTotal; f_guests.oninput=updateTotal;
+enqForm.onsubmit=async e=>{
+  e.preventDefault(); formMsg.className='full form-msg'; formMsg.textContent='';
+  bookBtn.disabled=true; const label=bookBtn.textContent; bookBtn.textContent='Sending…';
+  try{
+    const r=await SABAI.api('create',{name:f_name.value,email:f_email.value,phone:f_phone.value,dest:f_dest.value,
+      goal:f_cat.value,package_id:f_pkg.value||null,guests:f_guests.value,check_in:f_from.value,check_out:f_to.value,notes:f_msg.value});
+    const b=r.booking;
+    if(b.status==='awaiting_payment'){location.href='/sabai-pay?t='+b.pay_token;return;}
+    enqForm.innerHTML=`<div class="done-box"><div class="eyebrow">Reference ${SABAI.esc(b.ref)}</div><h3>Request received</h3>
+      <p>Thank you, ${SABAI.esc(b.name)}. A wellness host will email your personal quote to ${SABAI.esc(b.email)} within 24 hours.</p>
+      <p style="margin-top:18px"><a class="btn btn-solid" href="/sabai-account">My bookings</a></p></div>`;
+  }catch(err){
+    formMsg.className='full form-msg err';
+    formMsg.textContent=err.code==='name_and_email_required'?'Please enter your name and a valid email.':err.code==='bad_dates'?'Departure must be after arrival.':'Sorry, we could not send this right now. Please try again or message us on WhatsApp.';
+    bookBtn.disabled=false; bookBtn.textContent=label;
+  }
 };
+fillDests(); fillPkgs();
+SABAI.api('packages').then(r=>{PKGS=r.packages||[];fillPkgs();renderProgs();}).catch(()=>{});
 
 const nav=document.getElementById('nav');
 addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});

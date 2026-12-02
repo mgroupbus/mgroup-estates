@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Sabai Retreat — Bookings admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sabai.css?v=1">
+<style>
+.wrap{max-width:1180px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:13px}
+th{font-weight:500;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);background:var(--soft)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td small{color:var(--mute);display:block}
+.tbl{overflow-x:auto;margin-bottom:40px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters button{border:1px solid var(--line);background:#fff;padding:8px 14px;font:inherit;font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.filters button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.mini{padding:7px 12px;font-size:10px}
+dialog{border:1px solid var(--line);padding:28px;max-width:520px;width:92%}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.grid2 > div,.full{margin-bottom:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/sabai-retreat">Sabai Retreat · Admin</a>
+  <nav><a href="#" id="refresh">Refresh</a><a href="#" id="lock">Lock</a></nav>
+</header>
+<main class="wrap">
+  <div class="eyebrow">Sabai Retreat</div><h1>Bookings</h1>
+  <div class="filters" id="filters"></div>
+  <div class="tbl"><table><thead><tr><th>Ref / created</th><th>Guest</th><th>Retreat</th><th>Dates</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+
+  <div style="display:flex;justify-content:space-between;align-items:end"><div><div class="eyebrow">Fixed price</div><h1>Packages</h1></div><button class="btn mini" id="newPkg">+ New package</button></div>
+  <p class="sub">Prices are per person in THB. A destination with active packages shows "From ฿…" and lets guests book & pay right away.</p>
+  <div class="tbl"><table><thead><tr><th>Destination</th><th>Package</th><th>Nights</th><th>Price pp</th><th>Active</th><th></th></tr></thead><tbody id="pkgRows"></tbody></table></div>
+</main>
+
+<dialog id="qDlg"><form method="dialog" id="qForm">
+  <h2 id="qTitle">Send quote</h2>
+  <div class="full"><label>Total amount (THB)</label><input id="qAmt" type="number" min="1" required></div>
+  <div class="full"><label>Note to guest (shown in the email)</label><textarea id="qNote" rows="4"></textarea></div>
+  <div style="display:flex;gap:10px"><button class="btn" value="ok">Save & email payment link</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<dialog id="pDlg"><form method="dialog" id="pForm">
+  <h2>Package</h2>
+  <div class="full"><label>Destination (exact name on the site)</label><input id="pDest" list="destList" required></div>
+  <div class="full"><label>Title</label><input id="pTitle" required></div>
+  <div class="grid2"><div><label>Nights</label><input id="pNights" type="number" min="0"></div><div><label>Price per person (THB)</label><input id="pPrice" type="number" min="1" required></div></div>
+  <div class="full"><label>Includes (one per line)</label><textarea id="pInc" rows="4"></textarea></div>
+  <div class="grid2"><div><label>Sort</label><input id="pSort" type="number" value="0"></div><div><label>Active</label><select id="pAct"><option value="1">Yes</option><option value="0">No</option></select></div></div>
+  <div style="display:flex;gap:10px"><button class="btn" value="ok">Save</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+<datalist id="destList">
+  <option>Chiva-Som</option><option>Kamalaya Koh Samui</option><option>RAKxa Integrative Wellness</option><option>Absolute Sanctuary</option>
+  <option>Thanyapura Health &amp; Sports</option><option>Amatara Welleisure Resort</option><option>Six Senses Yao Noi</option><option>Banyan Tree Phuket</option>
+  <option>Rosewood Phuket</option><option>Four Seasons Chiang Mai</option><option>The Dawn Wellness Centre</option><option>BDMS Wellness Clinic</option>
+</datalist>
+
+<script src="../assets/sabai.js?v=1"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);}, e=SABAI.esc, DATA={bookings:[],packages:[]}, F='all', cur=null;
+  function code(){var c=sessionStorage.getItem('mg_admin_code');if(!c){c=prompt('Admin passcode');if(c)sessionStorage.setItem('mg_admin_code',c);}return c||'';}
+  function call(action,body){
+    return SABAI.api(action,Object.assign({passcode:code()},body||{})).catch(function(err){
+      if(err.code==='unauthorized'){sessionStorage.removeItem('mg_admin_code');alert('Wrong admin passcode');}
+      else alert('Error: '+(err.message||err.code));
+      throw err;
+    });
+  }
+  function load(){return call('admin_list').then(function(d){DATA=d;render();});}
+
+  function render(){
+    var counts={all:DATA.bookings.length};
+    DATA.bookings.forEach(function(b){counts[b.status]=(counts[b.status]||0)+1;});
+    $('filters').innerHTML=['all','requested','awaiting_payment','paid','cancelled'].map(function(k){
+      return '<button class="'+(F===k?'on':'')+'" data-f="'+k+'">'+(k==='all'?'All':SABAI.STATUS[k])+' ('+(counts[k]||0)+')</button>';}).join('');
+    $('filters').querySelectorAll('button').forEach(function(b){b.onclick=function(){F=b.dataset.f;render();};});
+
+    var list=DATA.bookings.filter(function(b){return F==='all'||b.status===F;});
+    $('rows').innerHTML=list.length?list.map(function(b){
+      var acts=[];
+      if(b.status==='requested'||b.status==='awaiting_payment')acts.push('<button class="btn mini" data-a="quote" data-id="'+b.id+'">'+(b.amount_thb?'Re-quote':'Quote')+'</button>');
+      acts.push('<button class="btn ghost mini" data-a="resend" data-id="'+b.id+'">Resend email</button>');
+      if(b.status!=='paid'&&b.status!=='cancelled')acts.push('<button class="btn ghost mini" data-a="cancel" data-id="'+b.id+'">Cancel</button>');
+      return '<tr><td><b>'+e(b.ref)+'</b><small>'+new Date(b.created_at).toLocaleString()+'</small><small>'+e(b.kind)+'</small></td>'+
+        '<td>'+e(b.name)+'<small>'+e(b.email)+'</small><small>'+e(b.phone||'')+'</small></td>'+
+        '<td>'+e(b.dest||'—')+'<small>'+e(b.package_title||'Custom request')+'</small><small>'+e(b.goal||'')+' · '+b.guests+' pax</small>'+(b.notes?'<small title="'+e(b.notes)+'">“'+e(b.notes.slice(0,80))+'”</small>':'')+'</td>'+
+        '<td>'+e(b.check_in||'?')+'<small>→ '+e(b.check_out||'?')+'</small></td>'+
+        '<td>'+SABAI.thb(b.amount_thb)+(b.paid_at?'<small>'+e(b.payment_method)+' · '+new Date(b.paid_at).toLocaleDateString()+'</small>':'')+'</td>'+
+        '<td><span class="badge '+b.status+'">'+SABAI.STATUS[b.status]+'</span></td>'+
+        '<td style="white-space:nowrap">'+acts.join(' ')+'</td></tr>';
+    }).join(''):'<tr><td colspan="7" class="center sub">No bookings.</td></tr>';
+    $('rows').querySelectorAll('[data-a]').forEach(function(btn){btn.onclick=function(){act(btn.dataset.a,btn.dataset.id);};});
+
+    $('pkgRows').innerHTML=DATA.packages.length?DATA.packages.map(function(p){
+      return '<tr><td>'+e(p.dest)+'</td><td>'+e(p.title)+'<small>'+e((p.includes||[]).join(' · '))+'</small></td><td>'+(p.nights==null?'—':p.nights)+'</td>'+
+        '<td>'+SABAI.thb(p.price_thb)+'</td><td>'+(p.active?'Yes':'No')+'</td><td><button class="btn ghost mini" data-p="'+p.id+'">Edit</button></td></tr>';
+    }).join(''):'<tr><td colspan="6" class="center sub">No packages yet — every booking is a quote request.</td></tr>';
+    $('pkgRows').querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){openPkg(DATA.packages.find(function(p){return p.id===b.dataset.p;}));};});
+  }
+
+  function act(a,id){
+    var b=DATA.bookings.find(function(x){return x.id===id;});
+    if(a==='quote'){cur=b;$('qTitle').textContent='Quote '+b.ref+' — '+b.name;$('qAmt').value=b.amount_thb||'';$('qNote').value=b.admin_note||'';$('qDlg').showModal();}
+    if(a==='cancel'&&confirm('Cancel '+b.ref+'?'))call('admin_cancel',{id:id}).then(load);
+    if(a==='resend'&&confirm('Email '+b.email+' again?'))call('admin_resend',{id:id}).then(function(){alert('Sent');});
+  }
+  $('qDlg').addEventListener('close',function(){
+    if($('qDlg').returnValue!=='ok'||!cur)return;
+    call('admin_quote',{id:cur.id,amount_thb:$('qAmt').value,admin_note:$('qNote').value}).then(load);
+  });
+
+  var editId=null;
+  function openPkg(p){
+    editId=p?p.id:null;p=p||{};
+    $('pDest').value=p.dest||'';$('pTitle').value=p.title||'';$('pNights').value=p.nights==null?'':p.nights;$('pPrice').value=p.price_thb||'';
+    $('pInc').value=(p.includes||[]).join('\n');$('pSort').value=p.sort||0;$('pAct').value=p.active===false?'0':'1';$('pDlg').showModal();
+  }
+  $('newPkg').onclick=function(){openPkg(null);};
+  $('pDlg').addEventListener('close',function(){
+    if($('pDlg').returnValue!=='ok')return;
+    call('admin_pkg_save',{pkg:{id:editId,dest:$('pDest').value,title:$('pTitle').value,nights:$('pNights').value,price_thb:$('pPrice').value,
+      includes:$('pInc').value.split('\n'),sort:$('pSort').value,active:$('pAct').value==='1'}}).then(load);
+  });
+  $('refresh').onclick=function(ev){ev.preventDefault();load();};
+  $('lock').onclick=function(ev){ev.preventDefault();sessionStorage.removeItem('mg_admin_code');location.reload();};
+  load();
+})();
+</script>
+</body>
+</html>
