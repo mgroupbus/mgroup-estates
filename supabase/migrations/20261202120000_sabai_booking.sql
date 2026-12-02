@@ -31,7 +31,8 @@ create table if not exists public.sabai_bookings (
   check_in         date,
   check_out        date,
   notes            text,
-  kind             text not null check (kind in ('package','request')),
+  kind             text not null check (kind in ('package','request','private')),
+  custom           jsonb,                     -- private retreat brief from /sabai-private
   status           text not null default 'requested'
                    check (status in ('requested','awaiting_payment','paid','cancelled')),
   amount_thb       int check (amount_thb is null or amount_thb > 0),

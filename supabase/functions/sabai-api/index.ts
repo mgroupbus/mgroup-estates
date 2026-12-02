@@ -27,7 +27,7 @@ const SITE = () => env("SABAI_SITE_URL", "https://mgroupestates.com").replace(/\
 
 // Fields a guest may see about their own booking.
 const PUBLIC_COLS =
-  "ref,email,name,phone,dest,goal,package_title,guests,check_in,check_out,notes,kind,status,amount_thb,payment_method,paid_at,created_at,pay_token";
+  "ref,email,name,phone,dest,goal,package_title,guests,check_in,check_out,notes,kind,custom,status,amount_thb,payment_method,paid_at,created_at,pay_token";
 
 // ---------- helpers ----------
 async function sha256hex(s: string) {
@@ -51,6 +51,19 @@ const isDate = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d);
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const thb = (n: number | null) => (n == null ? "—" : "฿" + n.toLocaleString("en-US"));
+
+/** The private-retreat brief: a fixed set of keys, short strings only. */
+const LIST_KEYS = ["goals", "regions", "experiences"] as const;
+const TEXT_KEYS = ["stay", "nights", "flexible", "budget", "children", "pace", "diet"] as const;
+function cleanCustom(c: any) {
+  if (!c || typeof c !== "object") return null;
+  const out: Record<string, unknown> = {};
+  for (const k of LIST_KEYS) if (Array.isArray(c[k])) out[k] = c[k].slice(0, 20).map((x: unknown) => str(x, 80)).filter(Boolean);
+  for (const k of TEXT_KEYS) if (c[k] != null && c[k] !== "") out[k] = str(c[k], 120);
+  return Object.keys(out).length ? out : null;
+}
+const LABEL: Record<string, string> = { goals: "Wellness goals", regions: "Where", stay: "Stay", nights: "Nights",
+  flexible: "Dates", children: "Children", experiences: "Private experiences", pace: "Pace", diet: "Dietary needs", budget: "Budget" };
 
 // ---------- Omise ----------
 async function omise(path: string, method = "GET", form?: Record<string, string>) {
@@ -96,9 +109,11 @@ function summaryTable(b: any) {
   const row = (k: string, v: unknown) =>
     `<tr><td style="padding:6px 0;color:#6e6e6e;width:40%;font-size:12px;letter-spacing:1px;text-transform:uppercase">${k}</td><td style="padding:6px 0">${esc(v)}</td></tr>`;
   return `<table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e2e2e0;border-bottom:1px solid #e2e2e0;margin:18px 0">
-    ${row("Reference", b.ref)}${row("Destination", b.dest || "—")}${row("Package", b.package_title || "Custom request")}
+    ${row("Reference", b.ref)}${row("Destination", b.dest || "—")}${row("Package", b.package_title || (b.kind === "private" ? "Private bespoke retreat" : "Custom request"))}
     ${row("Wellness goal", b.goal || "—")}${row("Guests", b.guests)}
-    ${row("Dates", `${b.check_in || "?"} → ${b.check_out || "?"}`)}${row("Amount", thb(b.amount_thb))}</table>`;
+    ${row("Dates", `${b.check_in || "?"} → ${b.check_out || "?"}`)}
+    ${Object.entries(b.custom ?? {}).map(([k, v]) => row(LABEL[k] ?? k, Array.isArray(v) ? v.join(", ") : v)).join("")}
+    ${row("Amount", thb(b.amount_thb))}</table>`;
 }
 const btn = (href: string, label: string) =>
   `<p style="text-align:center;margin:26px 0"><a href="${href}" style="background:#1c1c1c;color:#fff;text-decoration:none;padding:14px 28px;font-size:12px;letter-spacing:3px;text-transform:uppercase">${label}</a></p>`;
@@ -201,15 +216,16 @@ Deno.serve(async (req) => {
         if (!data) return json({ error: "package_not_found" }, 400);
         pkg = data;
       }
+      const custom = pkg ? null : cleanCustom(b.custom);
       const member = await memberFrom(req, db);
       const row = {
         ref: newRef(), pay_token: randHex(24),
         user_id: member && member.email?.toLowerCase() === email ? member.id : null,
         email, name, phone: str(b.phone, 60) || null,
-        dest: pkg?.dest ?? (str(b.dest, 120) || null), goal: str(b.goal, 120) || null,
+        dest: pkg?.dest ?? (str(b.dest, 120) || null), goal: str(b.goal, 300) || null,
         package_id: pkg?.id ?? null, package_title: pkg?.title ?? null,
         guests, check_in, check_out, notes: str(b.notes, 2000) || null,
-        kind: pkg ? "package" : "request",
+        kind: pkg ? "package" : custom ? "private" : "request", custom,
         status: pkg ? "awaiting_payment" : "requested",
         amount_thb: pkg ? pkg.price_thb * guests : null,
       };

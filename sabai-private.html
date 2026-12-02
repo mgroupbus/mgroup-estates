@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customise Your Private Retreat — Sabai Retreat</title>
+<meta name="description" content="Design a private wellness retreat in Thailand: your goals, your villa or resort, your own therapists, chef and trainer. Sabai Retreat replies with a personal proposal within 24 hours.">
+<link rel="canonical" href="https://mgroupestates.com/sabai-private">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/sabai.css?v=2">
+<style>
+.hero-p{background:radial-gradient(90% 70% at 75% 20%,#4a4a4a 0%,transparent 60%),linear-gradient(170deg,#2a2a2a 0%,#111 70%,#000 100%);color:#fff;padding:90px 22px 70px;text-align:center}
+.hero-p .eyebrow{color:var(--gold)}
+.hero-p h1{font-size:clamp(24px,4vw,44px);margin:16px 0}
+.hero-p h1 em{font-style:normal;color:var(--gold)}
+.hero-p p{max-width:620px;margin:0 auto;opacity:.85}
+.steps-bar{display:flex;gap:6px;margin-bottom:34px}
+.steps-bar div{flex:1;height:2px;background:var(--line);transition:.3s}
+.steps-bar div.on{background:var(--gold-d)}
+.step-lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.step{display:none}.step.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:18px 0 8px}
+.opt{position:relative;border:1px solid var(--line);background:#fff;padding:16px 16px 16px 44px;cursor:pointer;font-size:13px;letter-spacing:.06em;line-height:1.5;transition:.2s;user-select:none}
+.opt small{display:block;color:var(--mute);font-size:12px;letter-spacing:.02em;margin-top:3px}
+.opt::before{content:"";position:absolute;left:16px;top:18px;width:14px;height:14px;border:1px solid #bbb}
+.opt.radio::before{border-radius:50%}
+.opt.on{border-color:var(--gold-d);background:#fcfaf6}
+.opt.on::before{background:var(--gold-d);border-color:var(--gold-d);box-shadow:inset 0 0 0 3px #fff}
+.opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nav-btns{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.hint{font-size:12px;color:var(--mute);letter-spacing:.06em}
+.field{margin-top:18px}
+.review .row span:last-child{max-width:62%}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.why div{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mute)}
+.why b{display:block;color:var(--ink);font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin-bottom:6px}
+@media(max-width:700px){.why{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/sabai-retreat"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M16 28c0-7 3.5-12.5 10-15-1.4 7-5 12-10 15z"/><path d="M16 28c0-7-3.5-12.5-10-15 1.4 7 5 12 10 15z"/><path d="M16 28c-2-6-2-13 0-22 2 9 2 16 0 22z"/></svg>Sabai Retreat</a>
+  <nav><a href="/sabai-retreat#destinations">Destinations</a><a href="/sabai-account">My bookings</a></nav>
+</header>
+
+<section class="hero-p">
+  <div class="eyebrow">Private &amp; bespoke</div>
+  <h1>Customise your <em>private retreat</em></h1>
+  <p>Your goals, your pace, your sanctuary. Build the retreat in five short steps — a wellness host replies with a personal proposal and price within 24 hours.</p>
+</section>
+
+<main class="wrap">
+  <div class="steps-bar" id="bar"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  <form id="pf" novalidate>
+
+    <div class="step on" data-step="1">
+      <div class="step-lbl"><span class="eyebrow">Step 1 of 6</span><span class="hint">Choose one or more</span></div>
+      <h1>Your wellness goals</h1>
+      <div class="opts" data-name="goals"></div>
+    </div>
+
+    <div class="step" data-step="2">
+      <div class="step-lbl"><span class="eyebrow">Step 2 of 6</span><span class="hint">Choose one or more</span></div>
+      <h1>Where in Thailand</h1>
+      <div class="opts" data-name="regions">
+        <div class="opt" data-v="Phuket & Andaman">Phuket &amp; Andaman<small>Beachfront sanctuaries, Phang Nga Bay</small></div>
+        <div class="opt" data-v="Koh Samui & Gulf">Koh Samui &amp; Gulf<small>Island detox and yoga retreats</small></div>
+        <div class="opt" data-v="Hua Hin">Hua Hin<small>Classic destination spas</small></div>
+        <div class="opt" data-v="Bangkok">Bangkok<small>Medical, longevity and day clinics</small></div>
+        <div class="opt" data-v="Chiang Mai & North">Chiang Mai &amp; North<small>Mountains, slow travel, Lanna rituals</small></div>
+        <div class="opt" data-v="Open to suggestion">Open to suggestion<small>Recommend what suits my goals</small></div>
+      </div>
+    </div>
+
+    <div class="step" data-step="3">
+      <div class="step-lbl"><span class="eyebrow">Step 3 of 6</span><span class="hint">Choose one</span></div>
+      <h1>Your stay</h1>
+      <div class="opts" data-name="stay" data-single>
+        <div class="opt radio" data-v="Private pool villa">Private pool villa<small>Fully private, staff on call</small></div>
+        <div class="opt radio" data-v="Luxury wellness resort">Luxury wellness resort<small>Resort facilities, private program</small></div>
+        <div class="opt radio" data-v="My own villa or condo">My own villa or condo<small>Everything comes to you</small></div>
+        <div class="opt radio" data-v="Advise me">Advise me<small>Match the stay to my goals</small></div>
+      </div>
+      <div class="grid2 field">
+        <div><label for="ci">Arrival</label><input id="ci" type="date"></div>
+        <div><label for="co">Departure</label><input id="co" type="date"></div>
+      </div>
+      <div class="grid2 field">
+        <div><label for="gs">Adults</label><input id="gs" type="number" min="1" max="20" value="2"></div>
+        <div><label for="kids">Children</label><input id="kids" type="number" min="0" max="10" value="0"></div>
+      </div>
+      <div class="opts" data-name="flexible" data-single style="margin-top:14px">
+        <div class="opt radio on" data-v="Fixed dates">My dates are fixed</div>
+        <div class="opt radio" data-v="Flexible ± a few days">Flexible ± a few days</div>
+        <div class="opt radio" data-v="Dates not set yet">Dates not set yet</div>
+      </div>
+    </div>
+
+    <div class="step" data-step="4">
+      <div class="step-lbl"><span class="eyebrow">Step 4 of 6</span><span class="hint">Choose any</span></div>
+      <h1>Private experiences</h1>
+      <div class="opts" data-name="experiences">
+        <div class="opt" data-v="Private chef & wellness menu">Private chef<small>Wellness menu cooked in-villa</small></div>
+        <div class="opt" data-v="In-villa spa therapist">In-villa spa therapist<small>Daily massage &amp; rituals</small></div>
+        <div class="opt" data-v="Personal trainer">Personal trainer<small>Strength, cardio, Pilates</small></div>
+        <div class="opt" data-v="Private yoga & meditation teacher">Yoga &amp; meditation teacher<small>Sunrise or sunset sessions</small></div>
+        <div class="opt" data-v="Muay Thai coach">Muay Thai coach<small>Private pad-work sessions</small></div>
+        <div class="opt" data-v="Nutritionist consultation">Nutritionist<small>Plan &amp; take-home guide</small></div>
+        <div class="opt" data-v="Doctor-led health check">Doctor-led health check<small>At an international hospital</small></div>
+        <div class="opt" data-v="IV therapy & longevity">IV therapy &amp; longevity<small>Licensed clinic or in-villa nurse</small></div>
+        <div class="opt" data-v="Thai traditional healing">Thai traditional healing<small>Herbal compress, Tok Sen</small></div>
+        <div class="opt" data-v="Sound healing & breathwork">Sound healing &amp; breathwork</div>
+        <div class="opt" data-v="Private yacht wellness day">Private yacht day<small>Yoga at sea, island swim</small></div>
+        <div class="opt" data-v="Private limousine transfers">Private transfers<small>Airport &amp; all appointments</small></div>
+        <div class="opt" data-v="Dedicated 24/7 wellness host">Dedicated 24/7 host</div>
+        <div class="opt" data-v="Digital detox support">Digital detox support</div>
+      </div>
+      <div class="opts" data-name="pace" data-single style="margin-top:20px">
+        <div class="opt radio" data-v="Restful — lots of free time">Restful<small>Lots of free time</small></div>
+        <div class="opt radio on" data-v="Balanced">Balanced<small>Morning program, free afternoons</small></div>
+        <div class="opt radio" data-v="Intensive — full daily schedule">Intensive<small>Full daily schedule</small></div>
+      </div>
+    </div>
+
+    <div class="step" data-step="5">
+      <div class="step-lbl"><span class="eyebrow">Step 5 of 6</span><span class="hint">Helps us propose the right options</span></div>
+      <h1>Budget &amp; details</h1>
+      <div class="opts" data-name="budget" data-single>
+        <div class="opt radio" data-v="Under ฿20,000 per person / night">Under ฿20,000<small>per person / night</small></div>
+        <div class="opt radio" data-v="฿20,000–40,000 per person / night">฿20,000 – 40,000<small>per person / night</small></div>
+        <div class="opt radio" data-v="฿40,000–80,000 per person / night">฿40,000 – 80,000<small>per person / night</small></div>
+        <div class="opt radio" data-v="Above ฿80,000 per person / night">Above ฿80,000<small>per person / night</small></div>
+        <div class="opt radio" data-v="Flexible — show me the best">Flexible<small>Show me the best</small></div>
+      </div>
+      <div class="field"><label for="diet">Dietary needs or health notes</label><input id="diet" placeholder="e.g. vegetarian, gluten-free, knee injury"></div>
+      <div class="field"><label for="notes">Anything else we should know?</label><textarea id="notes" rows="4" placeholder="Celebrating something? Travelling with a partner who prefers golf? Tell us."></textarea></div>
+    </div>
+
+    <div class="step" data-step="6">
+      <div class="step-lbl"><span class="eyebrow">Step 6 of 6</span><span class="hint">Review &amp; send</span></div>
+      <h1>Your private retreat</h1>
+      <div class="card review" id="review" style="margin-top:18px"></div>
+      <div class="grid2">
+        <div><label for="nm">Full name</label><input id="nm" autocomplete="name" required></div>
+        <div><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="ph">WhatsApp / phone</label><input id="ph" autocomplete="tel"></div>
+      <p class="hint" style="margin-top:14px">No payment now. You'll receive a personal proposal and price within 24 hours, and can pay securely online once you're happy with it.</p>
+    </div>
+
+    <div class="msg" id="msg" role="status"></div>
+    <div class="nav-btns">
+      <button type="button" class="btn ghost" id="back">Back</button>
+      <button type="button" class="btn" id="next">Next</button>
+    </div>
+  </form>
+
+  <div class="card center hide" id="done" style="padding:50px 30px">
+    <div class="eyebrow" id="doneRef"></div>
+    <h1>Thank you</h1>
+    <p class="sub" id="doneTxt"></p>
+    <a class="btn" href="/sabai-account">My bookings</a>
+  </div>
+
+  <div class="why">
+    <div><b>Truly private</b>Your own therapists, chef and trainer — on your schedule, at your villa or resort.</div>
+    <div><b>One host</b>A single wellness host plans everything and stays with you on WhatsApp.</div>
+    <div><b>Clear pricing</b>A full itinerary with one all-in price before you pay anything.</div>
+  </div>
+</main>
+
+<script src="assets/sabai.js?v=2"></script>
+<script>
+(function(){
+  var GOALS=['Detox & Weight Loss','Fitness & Sports','Slow Travel','Medical Spas & Clinics','Yoga & Meditation','Wellness Retreats',
+    'Anti-Aging & Longevity','Day Longevity Clinic','Stress Management & Burnout','Mental Health & Addictions','Ayurveda','Luxury Spas'];
+  var $=function(id){return document.getElementById(id);}, e=SABAI.esc, cur=1, N=6;
+  document.querySelector('[data-name="goals"]').innerHTML=GOALS.map(function(g){return '<div class="opt" data-v="'+e(g)+'">'+e(g)+'</div>';}).join('');
+  var pre=new URLSearchParams(location.search).get('goal');
+
+  document.querySelectorAll('.opts').forEach(function(box){
+    var single=box.hasAttribute('data-single');
+    box.querySelectorAll('.opt').forEach(function(o){
+      o.tabIndex=0; o.setAttribute('role',single?'radio':'checkbox');
+      if(pre&&box.dataset.name==='goals'&&o.dataset.v===pre)o.classList.add('on');
+      var tog=function(){
+        if(single)box.querySelectorAll('.opt').forEach(function(x){x.classList.toggle('on',x===o);});
+        else o.classList.toggle('on');
+        $('msg').textContent='';
+      };
+      o.onclick=tog; o.onkeydown=function(ev){if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();tog();}};
+    });
+  });
+  function vals(name){return [].map.call(document.querySelectorAll('[data-name="'+name+'"] .opt.on'),function(o){return o.dataset.v;});}
+  function val(name){return vals(name)[0]||'';}
+  function nights(){if(!$('ci').value||!$('co').value)return '';var n=(new Date($('co').value)-new Date($('ci').value))/864e5;return n>0?String(n):'';}
+
+  function brief(){
+    return {goals:vals('goals'),regions:vals('regions'),stay:val('stay'),nights:nights(),flexible:val('flexible'),
+      children:$('kids').value>0?$('kids').value:'',experiences:vals('experiences'),pace:val('pace'),budget:val('budget'),diet:$('diet').value.trim()};
+  }
+  function row(k,v){return v&&(!Array.isArray(v)||v.length)?'<div class="row"><span>'+k+'</span><span>'+e(Array.isArray(v)?v.join(', '):v)+'</span></div>':'';}
+  function review(){
+    var b=brief();
+    $('review').innerHTML=row('Wellness goals',b.goals)+row('Where',b.regions)+row('Stay',b.stay)+
+      row('Dates',($('ci').value||'?')+' → '+($('co').value||'?')+(b.nights?' · '+b.nights+' nights':'')+' · '+b.flexible)+
+      row('Guests',$('gs').value+' adult'+($('gs').value>1?'s':'')+(b.children?' · '+b.children+' children':''))+
+      row('Private experiences',b.experiences)+row('Pace',b.pace)+row('Budget',b.budget)+row('Dietary / health',b.diet)+row('Notes',$('notes').value.trim());
+  }
+  function check(){
+    var m='';
+    if(cur===1&&!vals('goals').length)m='Please choose at least one wellness goal.';
+    if(cur===2&&!vals('regions').length)m='Please choose where you would like to go.';
+    if(cur===3&&!val('stay'))m='Please choose the kind of stay.';
+    if(cur===3&&$('ci').value&&$('co').value&&$('co').value<$('ci').value)m='Departure must be after arrival.';
+    if(m){$('msg').className='msg err';$('msg').textContent=m;}
+    return !m;
+  }
+  function go(n){
+    cur=n;
+    document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('on',+s.dataset.step===n);});
+    document.querySelectorAll('#bar div').forEach(function(d,i){d.classList.toggle('on',i<n);});
+    $('back').style.visibility=n===1?'hidden':'visible';
+    $('next').textContent=n===N?'Send my brief':'Next';
+    if(n===N)review();
+    $('msg').textContent='';
+    document.querySelector('.steps-bar').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('back').onclick=function(){if(cur>1)go(cur-1);};
+  $('next').onclick=function(){
+    if(!check())return;
+    if(cur<N)return go(cur+1);
+    var name=$('nm').value.trim(), email=$('em').value.trim();
+    if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('msg').className='msg err';$('msg').textContent='Please enter your name and a valid email.';return;}
+    var btn=$('next');btn.disabled=true;btn.textContent='Sending…';
+    var b=brief();
+    SABAI.api('create',{name:name,email:email,phone:$('ph').value.trim(),dest:b.regions.join(', '),goal:b.goals.join(', '),
+      guests:$('gs').value,check_in:$('ci').value,check_out:$('co').value,notes:$('notes').value.trim(),custom:b})
+    .then(function(r){
+      $('pf').classList.add('hide');$('bar').classList.add('hide');$('done').classList.remove('hide');
+      $('doneRef').textContent='Reference '+r.booking.ref;
+      $('doneTxt').textContent='Your private retreat brief is with our wellness hosts. We will email a personal proposal and price to '+r.booking.email+' within 24 hours.';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }).catch(function(){
+      $('msg').className='msg err';$('msg').textContent='Sorry, we could not send your brief. Please try again or message us on WhatsApp.';
+      btn.disabled=false;btn.textContent='Send my brief';
+    });
+  };
+  go(1);
+})();
+</script>
+</body>
+</html>

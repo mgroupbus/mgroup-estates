@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Sabai Retreat — Bookings admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/sabai.css?v=1">
+<link rel="stylesheet" href="../assets/sabai.css?v=2">
 <style>
 .wrap{max-width:1180px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:13px}
@@ -60,7 +60,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   <option>Rosewood Phuket</option><option>Four Seasons Chiang Mai</option><option>The Dawn Wellness Centre</option><option>BDMS Wellness Clinic</option>
 </datalist>
 
-<script src="../assets/sabai.js?v=1"></script>
+<script src="../assets/sabai.js?v=2"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);}, e=SABAI.esc, DATA={bookings:[],packages:[]}, F='all', cur=null;
@@ -74,14 +74,17 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   }
   function load(){return call('admin_list').then(function(d){DATA=d;render();});}
 
+  var CL={stay:'Stay',nights:'Nights',flexible:'Dates',children:'Children',experiences:'Experiences',pace:'Pace',budget:'Budget',diet:'Diet / health'};
+  function customHtml(c){if(!c)return '';return Object.keys(CL).filter(function(k){return c[k]&&(!Array.isArray(c[k])||c[k].length);})
+    .map(function(k){return '<small><b>'+CL[k]+':</b> '+e(Array.isArray(c[k])?c[k].join(', '):c[k])+'</small>';}).join('');}
   function render(){
     var counts={all:DATA.bookings.length};
-    DATA.bookings.forEach(function(b){counts[b.status]=(counts[b.status]||0)+1;});
-    $('filters').innerHTML=['all','requested','awaiting_payment','paid','cancelled'].map(function(k){
-      return '<button class="'+(F===k?'on':'')+'" data-f="'+k+'">'+(k==='all'?'All':SABAI.STATUS[k])+' ('+(counts[k]||0)+')</button>';}).join('');
+    DATA.bookings.forEach(function(b){counts[b.status]=(counts[b.status]||0)+1;if(b.kind==='private')counts.private=(counts.private||0)+1;});
+    $('filters').innerHTML=['all','private','requested','awaiting_payment','paid','cancelled'].map(function(k){
+      return '<button class="'+(F===k?'on':'')+'" data-f="'+k+'">'+(k==='all'?'All':k==='private'?'Private':SABAI.STATUS[k])+' ('+(counts[k]||0)+')</button>';}).join('');
     $('filters').querySelectorAll('button').forEach(function(b){b.onclick=function(){F=b.dataset.f;render();};});
 
-    var list=DATA.bookings.filter(function(b){return F==='all'||b.status===F;});
+    var list=DATA.bookings.filter(function(b){return F==='all'||(F==='private'?b.kind==='private':b.status===F);});
     $('rows').innerHTML=list.length?list.map(function(b){
       var acts=[];
       if(b.status==='requested'||b.status==='awaiting_payment')acts.push('<button class="btn mini" data-a="quote" data-id="'+b.id+'">'+(b.amount_thb?'Re-quote':'Quote')+'</button>');
@@ -89,7 +92,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       if(b.status!=='paid'&&b.status!=='cancelled')acts.push('<button class="btn ghost mini" data-a="cancel" data-id="'+b.id+'">Cancel</button>');
       return '<tr><td><b>'+e(b.ref)+'</b><small>'+new Date(b.created_at).toLocaleString()+'</small><small>'+e(b.kind)+'</small></td>'+
         '<td>'+e(b.name)+'<small>'+e(b.email)+'</small><small>'+e(b.phone||'')+'</small></td>'+
-        '<td>'+e(b.dest||'—')+'<small>'+e(b.package_title||'Custom request')+'</small><small>'+e(b.goal||'')+' · '+b.guests+' pax</small>'+(b.notes?'<small title="'+e(b.notes)+'">“'+e(b.notes.slice(0,80))+'”</small>':'')+'</td>'+
+        '<td>'+(b.kind==='private'?'<span class="badge awaiting_payment">Private</span> ':'')+e(b.dest||'—')+'<small>'+e(b.package_title||(b.kind==='private'?'Private bespoke retreat':'Custom request'))+'</small>'+customHtml(b.custom)+'<small>'+e(b.goal||'')+' · '+b.guests+' pax</small>'+(b.notes?'<small title="'+e(b.notes)+'">“'+e(b.notes.slice(0,80))+'”</small>':'')+'</td>'+
         '<td>'+e(b.check_in||'?')+'<small>→ '+e(b.check_out||'?')+'</small></td>'+
         '<td>'+SABAI.thb(b.amount_thb)+(b.paid_at?'<small>'+e(b.payment_method)+' · '+new Date(b.paid_at).toLocaleDateString()+'</small>':'')+'</td>'+
         '<td><span class="badge '+b.status+'">'+SABAI.STATUS[b.status]+'</span></td>'+

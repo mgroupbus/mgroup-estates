@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/sabai.css?v=1">
+<link rel="stylesheet" href="assets/sabai.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -68,7 +68,7 @@
 </main>
 
 <script src="https://cdn.omise.co/omise.js"></script>
-<script src="assets/sabai.js?v=1"></script>
+<script src="assets/sabai.js?v=2"></script>
 <script>
 (function(){
   var q=new URLSearchParams(location.search), T=q.get('t')||'', B=null, poll=null;
@@ -80,7 +80,7 @@
   function render(){
     $('refLbl').textContent='Reference '+B.ref;
     $('summary').innerHTML=
-      row('Guest',B.name)+row('Destination',B.dest||'To be advised')+row('Package',B.package_title||'Custom itinerary')+
+      row('Guest',B.name)+row('Destination',B.dest||'To be advised')+row('Package',B.package_title||(B.kind==='private'?'Private bespoke retreat':'Custom itinerary'))+
       row('Wellness goal',B.goal||'—')+row('Guests',B.guests)+row('Dates',(B.check_in||'?')+' → '+(B.check_out||'?'))+
       '<div class="total"><span class="eyebrow">Total</span><b>'+SABAI.thb(B.amount_thb)+'</b></div>';
     show('payCard',B.status==='awaiting_payment'); show('doneCard',B.status==='paid'); show('waitCard',B.status==='requested');

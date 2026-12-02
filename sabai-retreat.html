@@ -201,6 +201,17 @@ footer a:hover{opacity:1}
 .done-box h3{font-size:20px;margin-bottom:12px}
 .done-box p{text-align:center;color:var(--mute)}
 .from-price{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay-d);margin-bottom:10px}
+.private-sec{background:#fff;border-top:1px solid var(--line)}
+.pv{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.pv h2{font-size:clamp(22px,2.8vw,34px);margin:14px 0 18px}
+.pv p{color:var(--mute)}
+.pv-list{list-style:none;margin-top:20px}
+.pv-list li{padding:10px 0 10px 24px;position:relative;border-bottom:1px solid var(--line);font-size:14px}
+.pv-list li::before{content:"";position:absolute;left:2px;top:19px;width:10px;height:1px;background:var(--clay)}
+.pv-steps{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.pv-steps div{background:var(--sand);padding:26px 22px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.pv-steps b{display:block;font-weight:200;font-size:30px;color:var(--clay);letter-spacing:.05em;margin-bottom:8px}
+@media(max-width:900px){.pv{grid-template-columns:1fr;gap:36px}}
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
 .wa-float svg{width:28px;height:28px}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
@@ -217,6 +228,7 @@ footer a:hover{opacity:1}
   <div class="nav-links">
     <a href="#categories" data-i18n="nav_cat">Wellness Goal</a>
     <a href="#destinations" data-i18n="nav_prog">Thailand</a>
+    <a href="/sabai-private">Private Retreat</a>
     <a href="#how" data-i18n="nav_how">How it works</a>
     <a href="#faq" data-i18n="nav_faq">FAQ</a>
     <a href="/sabai-account">My bookings</a>
@@ -233,7 +245,7 @@ footer a:hover{opacity:1}
     <p data-i18n="hero_p">Sabai Retreat designs personal wellness journeys across Thailand — from Phuket and Koh Samui to Bangkok and Chiang Mai. Choose your wellness goal; we match you with the right sanctuary or clinic and take care of every detail.</p>
     <div class="hero-cta">
       <a href="#categories" class="btn btn-solid" style="background:#fff;color:var(--leaf-d)" data-i18n="hero_b1">Explore wellness</a>
-      <a href="#enquire" class="btn btn-ghost" data-i18n="hero_b2">Talk to a wellness host</a>
+      <a href="/sabai-private" class="btn btn-ghost">Customise a private retreat</a>
     </div>
     <div class="hero-stats">
       <div><b>12</b><span data-i18n="st1">Wellness goals</span></div>
@@ -280,6 +292,27 @@ footer a:hover{opacity:1}
     <div class="chips region-chips" id="regions"></div>
     <div class="chips" id="chips"></div>
     <div class="prog-grid" id="progGrid"></div>
+  </div>
+</section>
+
+<section class="private-sec" id="private">
+  <div class="wrap pv reveal">
+    <div>
+      <div class="eyebrow">Private &amp; bespoke</div>
+      <h2>Customise your <em>private retreat</em></h2>
+      <p>Prefer your own villa, your own therapists and a schedule that is entirely yours? Design a private retreat in six short steps — goals, destination, stay, private experiences and budget — and a wellness host replies with a personal proposal and one all-in price within 24 hours.</p>
+      <ul class="pv-list">
+        <li>Private pool villa, luxury resort or your own home</li>
+        <li>In-villa chef, spa therapist, trainer and yoga teacher</li>
+        <li>Doctor-led check-ups, IV therapy and longevity care</li>
+        <li>Private transfers, yacht days and a 24/7 wellness host</li>
+      </ul>
+      <a href="/sabai-private" class="btn btn-solid" style="margin-top:26px">Start customising</a>
+    </div>
+    <div class="pv-steps">
+      <div><b>01</b>Wellness goals</div><div><b>02</b>Where in Thailand</div><div><b>03</b>Your stay &amp; dates</div>
+      <div><b>04</b>Private experiences</div><div><b>05</b>Budget &amp; details</div><div><b>06</b>Personal proposal</div>
+    </div>
   </div>
 </section>
 
@@ -353,6 +386,8 @@ footer a:hover{opacity:1}
       </div>
       <div class="f-col"><h5 data-i18n="ft_c">Wellness Goal</h5><div id="ftCats"></div></div>
       <div class="f-col"><h5 data-i18n="ft_k">Contact</h5>
+        <a href="/sabai-private">Customise a private retreat</a>
+        <a href="/sabai-account">My bookings</a>
         <a href="https://wa.me/66899723321" target="_blank" rel="noopener">WhatsApp</a>
         <a href="mailto:contact@mgroupestates.com">contact@mgroupestates.com</a>
         <p style="margin-top:10px">63/202 Thepkasattri Road, Kohkaew,<br>Muang, Phuket 83000</p>
@@ -366,7 +401,7 @@ footer a:hover{opacity:1}
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
 </a>
 
-<script src="assets/sabai.js?v=1"></script>
+<script src="assets/sabai.js?v=2"></script>
 <script>
 const ICON = {
   spa:'<path d="M12 21c0-5 2.5-9 7-11-1 5-3.5 8.5-7 11z"/><path d="M12 21c0-5-2.5-9-7-11 1 5 3.5 8.5 7 11z"/><path d="M12 21c-1.5-4-1.5-9 0-15 1.5 6 1.5 11 0 15z"/>',
