@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabai Retreat — Wellness in Thailand</title>
+<meta name="description" content="Sabai Retreat curates wellness across Thailand by goal: detox, fitness, longevity, yoga, Ayurveda, burnout recovery and luxury spas — arranged privately.">
+<link rel="canonical" href="https://mgroupestates.com/sabai-retreat">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sabai Retreat">
+<meta property="og:title" content="Sabai Retreat — Wellness in Thailand">
+<meta property="og:description" content="Wellness journeys across Thailand, arranged privately by Sabai Retreat.">
+<meta property="og:url" content="https://mgroupestates.com/sabai-retreat">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Noto+Sans+Thai:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#f7f7f5; --cream:#ffffff; --stone:#ececea; --clay:#c2a36b; --clay-d:#a88a52;
+  --leaf:#3a3a3a; --leaf-d:#1c1c1c; --ink:#2b2b2b; --mute:#6e6e6e; --line:#e2e2e0;
+  --serif:'Montserrat','Noto Sans Thai',sans-serif; --sans:'Montserrat','Noto Sans Thai',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;font-weight:300;-webkit-font-smoothing:antialiased}
+html[lang=th] body{font-family:'Noto Sans Thai','Montserrat',sans-serif}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-d);font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.25;text-transform:uppercase;letter-spacing:.18em}
+html[lang=th] h1,html[lang=th] h2,html[lang=th] h3{letter-spacing:.04em}
+h1 em,h2 em{font-style:normal;color:var(--clay-d)}
+body{letter-spacing:.04em}
+p{text-align:justify;text-justify:inter-word}
+.eyebrow{letter-spacing:.32em;color:var(--mute)}
+.btn,.tag{border-radius:0!important;text-transform:uppercase;letter-spacing:.2em!important;font-size:11px!important;font-weight:400!important}
+html[lang=th] p{text-align:left}
+.price b{font-family:var(--sans)!important;font-size:15px!important;font-weight:400!important;letter-spacing:.12em;text-transform:uppercase}
+.chip{border-radius:0!important;text-transform:uppercase;letter-spacing:.14em;font-size:11px!important}
+.cat,.prog,.dest,form,input,select,textarea{border-radius:0!important}
+.cat h3{font-size:19px!important;line-height:1.35}
+.prog h3{font-size:17px!important}
+summary{font-family:var(--sans)!important;font-size:15px!important;text-transform:uppercase;letter-spacing:.14em;font-weight:400}
+.step b{font-family:var(--sans)!important;font-weight:200!important;color:var(--clay)!important}
+.step h4,.pillar h4{font-family:var(--sans)!important;font-size:14px!important;text-transform:uppercase;letter-spacing:.2em;font-weight:500!important}
+.hero-stats b{font-family:var(--sans)!important;font-weight:200!important}
+.brand{font-family:var(--sans)!important;font-size:15px!important;text-transform:uppercase;letter-spacing:.32em;font-weight:400}
+.hero{filter:none}
+.hero .eyebrow,.hero h1 em,.how .eyebrow{color:var(--clay)!important}
+.gtag{border:1px solid var(--line);background:none;font:inherit;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;margin:0 6px 6px 0;cursor:pointer;color:var(--mute)}
+.gtag.on,.gtag:hover{border-color:var(--clay);color:var(--clay-d)}
+.tags{margin-bottom:18px}
+.region-chips{margin-bottom:12px}
+.region-chips .chip.on{background:var(--clay-d);border-color:var(--clay-d)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-size:14px;letter-spacing:.04em;font-weight:500;cursor:pointer;border:1px solid transparent;transition:.25s}
+.btn-solid{background:var(--leaf-d);color:#fff}
+.btn-solid:hover{background:var(--leaf)}
+.btn-ghost{border-color:currentColor}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;transition:.3s;color:#fff}
+.nav.solid{background:rgba(251,248,243,.96);backdrop-filter:blur(8px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:26px;letter-spacing:.02em}
+.brand svg{width:30px;height:30px}
+.nav-links{display:flex;gap:28px;font-size:14px;letter-spacing:.04em}
+.nav-links a{opacity:.85}.nav-links a:hover{opacity:1}
+.nav-r{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid currentColor;border-radius:999px;overflow:hidden;font-size:12px}
+.lang button{background:none;border:0;color:inherit;padding:6px 11px;cursor:pointer;font:inherit;letter-spacing:.08em}
+.lang button.on{background:currentColor}
+.lang button.on span{color:var(--leaf-d)}
+.nav.solid .lang button.on span{color:#fff}
+.nav:not(.solid) .lang button.on span{color:var(--leaf-d)}
+.nav .btn{padding:10px 18px}
+.nav:not(.solid) .btn-solid{background:var(--clay);color:#fff}
+@media(max-width:900px){.nav-links{display:none}.nav .btn{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;
+  background:radial-gradient(90% 70% at 75% 20%,#4a4a4a 0%,transparent 60%),linear-gradient(170deg,#2a2a2a 0%,#111 70%,#000 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M80 20c0 30-20 50-50 60 30 10 50 30 50 60 0-30 20-50 50-60-30-10-50-30-50-60z' fill='none' stroke='%23ffffff' stroke-opacity='.06'/%3E%3C/svg%3E");pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-bottom:12vh;padding-top:140px}
+.hero h1{font-size:clamp(30px,5vw,60px);max-width:22ch;margin:18px 0 24px}
+.hero h1 em{color:#f1d7b8}
+.hero p{max-width:560px;font-size:18px;opacity:.9;margin-bottom:36px}
+.hero .eyebrow{color:#f1d7b8}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
+.hero-stats b{display:block;font-family:var(--serif);font-size:40px;font-weight:400}
+.hero-stats span{font-size:13px;opacity:.75;letter-spacing:.06em}
+
+/* intro */
+section{padding:110px 0}
+.intro{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
+.intro h2{font-size:clamp(22px,2.8vw,34px);margin-top:14px}
+.intro p{color:var(--mute);font-size:17px;margin-bottom:18px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.pillar{border-top:1px solid var(--line);padding-top:18px}
+.pillar h4{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:6px}
+.pillar p{font-size:14px;margin:0}
+@media(max-width:900px){.intro{grid-template-columns:1fr;gap:30px}.pillars{grid-template-columns:1fr}}
+
+/* categories */
+.cats{background:var(--sand)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(22px,2.8vw,34px);margin-top:14px}
+.sec-head p{max-width:420px;color:var(--mute)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.chip{border:1px solid var(--line);background:var(--cream);padding:9px 18px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink);transition:.2s}
+.chip:hover{border-color:var(--clay)}
+.chip.on{background:var(--leaf-d);border-color:var(--leaf-d);color:#fff}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cat-grid{grid-template-columns:1fr}}
+.cat{position:relative;border-radius:18px;overflow:hidden;min-height:340px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;cursor:pointer;transition:transform .35s}
+.cat:hover{transform:translateY(-4px)}
+.cat .ico{position:absolute;top:24px;left:24px;width:46px;height:46px;border:1px solid rgba(255,255,255,.4);border-radius:50%;display:grid;place-items:center}
+.cat .ico svg{width:22px;height:22px}
+.cat .n{position:absolute;top:28px;right:26px;font-family:var(--serif);font-size:15px;opacity:.7}
+.cat h3{font-size:30px;margin-bottom:8px}
+.cat p{font-size:14px;opacity:.88;margin-bottom:14px}
+.cat .more{font-size:13px;letter-spacing:.06em;display:flex;gap:8px;align-items:center}
+.cat .cnt{font-size:12px;opacity:.75;letter-spacing:.06em;margin-bottom:6px;text-transform:uppercase}
+
+/* programs */
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:1000px){.prog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.prog-grid{grid-template-columns:1fr}}
+.prog{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.prog:hover{box-shadow:0 18px 40px -22px rgba(42,39,34,.35)}
+.prog-top{height:150px;position:relative;padding:18px;color:#fff;display:flex;align-items:flex-start;justify-content:space-between}
+.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);padding:6px 11px;border-radius:999px}
+.prog-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.prog h3{font-size:26px;margin-bottom:8px}
+.prog p{color:var(--mute);font-size:14px;margin-bottom:16px}
+.meta{display:flex;gap:18px;font-size:13px;color:var(--mute);margin-bottom:16px;flex-wrap:wrap}
+.meta span{display:flex;gap:6px;align-items:center}
+.incl{list-style:none;font-size:14px;margin-bottom:22px}
+.incl li{padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed var(--stone)}
+.incl li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--clay)}
+.prog-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-size:13px;color:var(--mute)}
+.price b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:500}
+.prog .btn{padding:10px 18px;font-size:13px}
+.empty{display:none}
+
+/* how */
+.how{background:var(--leaf-d);color:#fff}
+.how .eyebrow{color:#f1d7b8}
+.how h2{font-size:clamp(22px,2.8vw,34px);margin:14px 0 56px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{border-top:1px solid rgba(255,255,255,.25);padding-top:22px}
+.step b{font-family:var(--serif);font-size:44px;font-weight:300;color:#f1d7b8}
+.step h4{font-family:var(--serif);font-size:24px;font-weight:400;margin:8px 0}
+.step p{font-size:14px;opacity:.8}
+
+/* destinations */
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.dest-grid{grid-template-columns:1fr}}
+.dest{border:1px solid var(--line);border-radius:16px;padding:28px;background:#fff}
+.dest h3{font-size:28px;margin:10px 0 8px}
+.dest p{color:var(--mute);font-size:14px}
+
+/* faq */
+.faq{background:var(--sand)}
+.faq-list{max-width:820px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{list-style:none;cursor:pointer;font-family:var(--serif);font-size:24px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:300;color:var(--clay-d);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:12px;max-width:680px}
+
+/* enquiry */
+.enq{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start}
+@media(max-width:900px){.enq{grid-template-columns:1fr}}
+.enq h2{font-size:clamp(22px,2.8vw,34px);margin:14px 0 18px}
+.enq .lead{color:var(--mute);margin-bottom:28px}
+.contact-line{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.contact-line svg{width:20px;height:20px;color:var(--clay-d)}
+form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--clay);outline-offset:1px}
+textarea{min-height:110px;resize:vertical}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){form{grid-template-columns:1fr;padding:24px}}
+
+footer{background:#111;color:#d8d2c6;padding:70px 0 34px}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:50px}
+@media(max-width:800px){.f-top{grid-template-columns:1fr}}
+footer .brand{color:#fff;margin-bottom:14px}
+footer p,footer a{font-size:14px;opacity:.8}
+footer a:hover{opacity:1}
+.f-col h5{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#f1d7b8;font-weight:500;margin-bottom:14px}
+.f-col a{display:block;padding:4px 0}
+.f-bot{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;font-size:12px;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.wa-float svg{width:28px;height:28px}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="Sabai Retreat">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M16 28c0-7 3.5-12.5 10-15-1.4 7-5 12-10 15z"/><path d="M16 28c0-7-3.5-12.5-10-15 1.4 7 5 12 10 15z"/><path d="M16 28c-2-6-2-13 0-22 2 9 2 16 0 22z"/></svg>
+    Sabai Retreat
+  </a>
+  <div class="nav-links">
+    <a href="#categories" data-i18n="nav_cat">Wellness Goal</a>
+    <a href="#destinations" data-i18n="nav_prog">Thailand</a>
+    <a href="#how" data-i18n="nav_how">How it works</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+  </div>
+  <div class="nav-r">
+    <div class="lang"><button class="on" data-lang="en"><span>EN</span></button><button data-lang="th"><span>TH</span></button></div>
+    <a href="#enquire" class="btn btn-solid" data-i18n="nav_cta">Plan my retreat</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="hero_eye">Wellness · Thailand</div>
+    <h1 data-i18n-html="hero_h">Find your <em>sabai</em>.</h1>
+    <p data-i18n="hero_p">Sabai Retreat designs personal wellness journeys across Thailand — from Phuket and Koh Samui to Bangkok and Chiang Mai. Choose your wellness goal; we match you with the right sanctuary or clinic and take care of every detail.</p>
+    <div class="hero-cta">
+      <a href="#categories" class="btn btn-solid" style="background:#fff;color:var(--leaf-d)" data-i18n="hero_b1">Explore wellness</a>
+      <a href="#enquire" class="btn btn-ghost" data-i18n="hero_b2">Talk to a wellness host</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>12</b><span data-i18n="st1">Wellness goals</span></div>
+      <div><b>12</b><span data-i18n="st2">Thailand destinations</span></div>
+      <div><b>24/7</b><span data-i18n="st3">Personal host on WhatsApp</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap intro reveal">
+    <div>
+      <div class="eyebrow" data-i18n="in_eye">The Sabai way</div>
+      <h2 data-i18n-html="in_h">Wellness that fits <em>you</em>, not a brochure.</h2>
+    </div>
+    <div>
+      <p data-i18n="in_p1">In Thai, <i>sabai</i> means a feeling of ease — body relaxed, mind at rest. It is the state every Sabai Retreat journey is built around.</p>
+      <p data-i18n="in_p2">Tell us your goal, your dates and how you like to live. We shortlist the programs that suit you, explain the differences honestly, and book everything: treatments, accommodation, transfers and meals.</p>
+      <div class="pillars">
+        <div class="pillar"><h4 data-i18n="p1h">Curated</h4><p data-i18n="p1p">Only venues and practitioners we have visited and trust.</p></div>
+        <div class="pillar"><h4 data-i18n="p2h">Personal</h4><p data-i18n="p2p">Every itinerary is built around your goals and pace.</p></div>
+        <div class="pillar"><h4 data-i18n="p3h">Effortless</h4><p data-i18n="p3p">One host, one message thread, everything arranged.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cats" id="categories">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i18n="cat_eye">Wellness Goal</div><h2 data-i18n-html="cat_h">Choose your <em>wellness goal</em></h2></div>
+      <p data-i18n="cat_p">Twelve ways to restore. Pick a goal to see the Thailand destinations that specialise in it.</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<section id="destinations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i18n="pr_eye">Destinations · Thailand</div><h2 data-i18n-html="pr_h">Wellness in <em>Thailand</em></h2></div>
+      <p data-i18n="pr_p">Filter by region and wellness goal. Every stay is tailored — length, treatments and room type.</p>
+    </div>
+    <div class="chips region-chips" id="regions"></div>
+    <div class="chips" id="chips"></div>
+    <div class="prog-grid" id="progGrid"></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="how_eye">How it works</div>
+    <h2 data-i18n-html="how_h">From first message to <em style="color:#f1d7b8">deep rest</em></h2>
+    <div class="steps">
+      <div class="step"><b>01</b><h4 data-i18n="s1h">Share your goal</h4><p data-i18n="s1p">A short chat or form about what you want to feel, your dates and budget.</p></div>
+      <div class="step"><b>02</b><h4 data-i18n="s2h">Receive a proposal</h4><p data-i18n="s2p">Within 24 hours, two or three tailored options with clear pricing.</p></div>
+      <div class="step"><b>03</b><h4 data-i18n="s3h">We book everything</h4><p data-i18n="s3p">Treatments, stay, transfers and dietary needs — confirmed in one itinerary.</p></div>
+      <div class="step"><b>04</b><h4 data-i18n="s4h">Your host stays close</h4><p data-i18n="s4p">A personal host on WhatsApp for changes and extras, before and during your stay.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal" style="justify-content:center;text-align:center">
+      <div><div class="eyebrow" data-i18n="fq_eye">Good to know</div><h2 data-i18n-html="fq_h">Questions, <em>answered</em></h2></div>
+    </div>
+    <div class="faq-list">
+      <details><summary data-i18n="q1">How much does a retreat cost?</summary><p data-i18n="a1">It depends on the venue, length and treatments. Day experiences start from a few thousand baht; full residential programs are quoted individually. Every proposal shows a clear, all-in price before you confirm.</p></details>
+      <details><summary data-i18n="q2">Can I combine categories?</summary><p data-i18n="a2">Yes — most guests do. A week might mix morning Muay Thai, an afternoon spa ritual and a clean-food plan. We build it as one itinerary.</p></details>
+      <details><summary data-i18n="q3">Are medical programs supervised?</summary><p data-i18n="a3">Medical and longevity programs take place in licensed clinics and hospitals, with doctor consultation before any treatment. We arrange the booking; the clinical decisions are always the doctor's.</p></details>
+      <details><summary data-i18n="q4">Can treatments happen at my villa?</summary><p data-i18n="a4">Massage, yoga, personal training, private chefs and many therapies can be delivered at your villa or condo.</p></details>
+      <details><summary data-i18n="q5">How far ahead should I book?</summary><p data-i18n="a5">Two to four weeks is ideal, especially in high season (November–April). Shorter notice is often possible — just ask.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="enquire">
+  <div class="wrap enq">
+    <div class="reveal">
+      <div class="eyebrow" data-i18n="eq_eye">Begin your journey</div>
+      <h2 data-i18n-html="eq_h">Let's plan your <em>retreat</em></h2>
+      <p class="lead" data-i18n="eq_p">Tell us a little about what you're looking for. A wellness host will reply within 24 hours with tailored options.</p>
+      <a class="contact-line" href="https://wa.me/66899723321?text=Hello%20Sabai%20Retreat%2C%20I%27d%20like%20to%20plan%20a%20wellness%20retreat." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6L3 21z"/></svg> WhatsApp +66 89 972 3321</a>
+      <a class="contact-line" href="mailto:contact@mgroupestates.com?subject=Sabai%20Retreat%20enquiry">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> contact@mgroupestates.com</a>
+    </div>
+    <form id="enqForm" class="reveal">
+      <div><label for="f_name" data-i18n="f_name">Name</label><input id="f_name" required></div>
+      <div><label for="f_contact" data-i18n="f_contact">Email or WhatsApp</label><input id="f_contact" required></div>
+      <div><label for="f_cat" data-i18n="f_cat">Wellness goal</label><select id="f_cat"></select></div>
+      <div><label for="f_guests" data-i18n="f_guests">Guests</label><input id="f_guests" type="number" min="1" value="1"></div>
+      <div><label for="f_from" data-i18n="f_from">Arrival</label><input id="f_from" type="date"></div>
+      <div><label for="f_to" data-i18n="f_to">Departure</label><input id="f_to" type="date"></div>
+      <div class="full"><label for="f_msg" data-i18n="f_msg">Your goals</label><textarea id="f_msg" data-i18n-ph="f_msg_ph" placeholder="e.g. better sleep, lose 3 kg, a quiet spa week…"></textarea></div>
+      <div class="full form-actions">
+        <button type="submit" class="btn btn-solid" data-act="wa" data-i18n="f_wa">Send via WhatsApp</button>
+        <button type="submit" class="btn btn-ghost" style="color:var(--leaf-d)" data-act="mail" data-i18n="f_mail">Send by email</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" style="width:28px;height:28px"><path d="M16 28c0-7 3.5-12.5 10-15-1.4 7-5 12-10 15z"/><path d="M16 28c0-7-3.5-12.5-10-15 1.4 7 5 12 10 15z"/><path d="M16 28c-2-6-2-13 0-22 2 9 2 16 0 22z"/></svg>Sabai Retreat</div>
+        <p data-i18n="ft_p">Personal wellness journeys across Thailand, arranged with care.</p>
+      </div>
+      <div class="f-col"><h5 data-i18n="ft_c">Wellness Goal</h5><div id="ftCats"></div></div>
+      <div class="f-col"><h5 data-i18n="ft_k">Contact</h5>
+        <a href="https://wa.me/66899723321" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:contact@mgroupestates.com">contact@mgroupestates.com</a>
+        <p style="margin-top:10px">63/202 Thepkasattri Road, Kohkaew,<br>Muang, Phuket 83000</p>
+      </div>
+    </div>
+    <div class="f-bot"><span>© 2026 Sabai Retreat · M GROUP BUSINESS CO.,LTD</span><span data-i18n="ft_d">Wellness services are not a substitute for medical advice.</span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/66899723321?text=Hello%20Sabai%20Retreat" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+</a>
+
+<script>
+const ICON = {
+  spa:'<path d="M12 21c0-5 2.5-9 7-11-1 5-3.5 8.5-7 11z"/><path d="M12 21c0-5-2.5-9-7-11 1 5 3.5 8.5 7 11z"/><path d="M12 21c-1.5-4-1.5-9 0-15 1.5 6 1.5 11 0 15z"/>',
+  detox:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+  yoga:'<circle cx="12" cy="5" r="2"/><path d="M4 12c3 0 5-1 8-1s5 1 8 1"/><path d="M12 11v4l-4 5M12 15l4 5"/>',
+  fit:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',
+  weight:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9a4 4 0 0 1 6 0l-2 3"/>',
+  long:'<path d="M12 3v18M7 7c0 3 10 3 10 6s-10 3-10 6M7 5c0 1 10 1 10 2"/>',
+  sleep:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  thai:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'
+};
+Object.assign(ICON, {
+  slow:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+  med:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
+  retreat:'<path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M10 20v-5h4v5"/>',
+  day:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',
+  mind:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
+  ayur:'<path d="M6 14c0 3.3 2.7 6 6 6s6-2.7 6-6H6z"/><path d="M12 14V8M9 6c1 1 2 2 3 2s2-1 3-2"/>',
+  lux:'<path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.4-.9z"/>'
+});
+const CATS = [
+ {id:'detox',ic:'detox',bg:'linear-gradient(165deg,#2b2b2b,#111)',en:['Detox & Weight Loss','Cleanses, clean-food plans and coached programs to reset body and weight.'],th:['ดีท็อกซ์และลดน้ำหนัก','ล้างพิษ อาหารคลีน และโปรแกรมมีโค้ช เพื่อรีเซ็ตร่างกายและน้ำหนัก']},
+ {id:'fit',ic:'fit',bg:'linear-gradient(165deg,#3a3a3a,#1a1a1a)',en:['Fitness & Sports','Muay Thai, triathlon, tennis and personal training at sports-focused resorts.'],th:['ฟิตเนสและกีฬา','มวยไทย ไตรกีฬา เทนนิส และเทรนเนอร์ส่วนตัว ในรีสอร์ตสายกีฬา']},
+ {id:'slow',ic:'slow',bg:'linear-gradient(165deg,#4a4a48,#232322)',en:['Slow Travel','Unhurried island and mountain stays that let you reconnect with nature.'],th:['ท่องเที่ยวแบบช้าๆ','พักผ่อนบนเกาะและภูเขาอย่างไม่เร่งรีบ ใกล้ชิดธรรมชาติ']},
+ {id:'med',ic:'med',bg:'linear-gradient(165deg,#30302e,#0f0f0f)',en:['Medical Spas & Clinics','Doctor-led diagnostics and treatments combined with spa recovery.'],th:['เมดิคอลสปาและคลินิก','การตรวจวินิจฉัยและการรักษาโดยแพทย์ ผสานกับการฟื้นฟูแบบสปา']},
+ {id:'yoga',ic:'yoga',bg:'linear-gradient(165deg,#2b2b2b,#111)',en:['Yoga & Meditation','Daily practice, breathwork and silent retreats with experienced teachers.'],th:['โยคะและสมาธิ','ฝึกทุกวัน ฝึกลมหายใจ และรีทรีตเงียบกับครูผู้มีประสบการณ์']},
+ {id:'retreat',ic:'retreat',bg:'linear-gradient(165deg,#3a3a3a,#1a1a1a)',en:['Wellness Retreats','All-inclusive residential programs built around a personal health goal.'],th:['เวลเนสรีทรีต','โปรแกรมพักค้างแบบครบวงจร ออกแบบตามเป้าหมายสุขภาพของคุณ']},
+ {id:'long',ic:'long',bg:'linear-gradient(165deg,#4a4a48,#232322)',en:['Anti-Aging & Longevity','Biomarker testing, regenerative therapies and long-term healthspan plans.'],th:['ชะลอวัยและลองเจวิตี้','ตรวจไบโอมาร์กเกอร์ การบำบัดฟื้นฟู และแผนสุขภาพระยะยาว']},
+ {id:'day',ic:'day',bg:'linear-gradient(165deg,#30302e,#0f0f0f)',en:['Day Longevity Clinic','Check-ups, IV drips and longevity treatments without an overnight stay.'],th:['คลินิกลองเจวิตี้รายวัน','ตรวจสุขภาพ IV drip และทรีตเมนต์ลองเจวิตี้ แบบไม่ต้องค้างคืน']},
+ {id:'stress',ic:'sleep',bg:'linear-gradient(165deg,#2b2b2b,#111)',en:['Stress Management & Burnout','Programs that calm the nervous system, restore sleep and rebuild energy.'],th:['จัดการความเครียดและภาวะหมดไฟ','โปรแกรมช่วยให้ระบบประสาทสงบ ฟื้นการนอน และเติมพลัง']},
+ {id:'mind',ic:'mind',bg:'linear-gradient(165deg,#3a3a3a,#1a1a1a)',en:['Mental Health & Addictions','Confidential, clinically staffed residential care and recovery.'],th:['สุขภาพจิตและการเลิกสารเสพติด','การดูแลและฟื้นฟูแบบพักค้าง เป็นความลับ โดยทีมแพทย์']},
+ {id:'ayur',ic:'ayur',bg:'linear-gradient(165deg,#4a4a48,#232322)',en:['Ayurveda','Dosha-based consultations, oil therapies and diet from Ayurvedic doctors.'],th:['อายุรเวท','ปรึกษาตามธาตุ การบำบัดด้วยน้ำมัน และอาหาร โดยแพทย์อายุรเวท']},
+ {id:'lux',ic:'lux',bg:'linear-gradient(165deg,#30302e,#0f0f0f)',en:['Luxury Spas','Signature Thai rituals and world-class spa journeys in exceptional settings.'],th:['ลักชัวรีสปา','พิธีสปาไทยและสปาระดับโลก ในสถานที่อันงดงาม']}
+];
+// Thailand destinations: [name, {en,th} location, region, goals[], en desc, th desc]
+const DESTS = [
+ ['Chiva-Som',{en:'Hua Hin',th:'หัวหิน'},'gulf',['retreat','detox','stress','lux','yoga','ayur'],'One of Asia\'s pioneering destination spas, with tailored programs across fitness, nutrition, physiotherapy and holistic therapies.','หนึ่งในเดสติเนชันสปาผู้บุกเบิกของเอเชีย โปรแกรมเฉพาะบุคคลด้านฟิตเนส โภชนาการ กายภาพบำบัด และการบำบัดแบบองค์รวม'],
+ ['Kamalaya Koh Samui',{en:'Koh Samui',th:'เกาะสมุย'},'gulf',['retreat','detox','stress','yoga','ayur','slow'],'Hillside sanctuary built around a monks\' cave, known for detox, burnout and emotional-balance programs.','สถานพักฟื้นบนเนินเขารอบถ้ำที่พระเคยใช้ปฏิบัติธรรม โดดเด่นด้านดีท็อกซ์ ภาวะหมดไฟ และสมดุลทางอารมณ์'],
+ ['RAKxa Integrative Wellness',{en:'Bang Krachao, Bangkok',th:'บางกะเจ้า กรุงเทพฯ'},'central',['med','long','retreat','stress','lux'],'Integrative medical wellness in Bangkok\'s green lung, blending clinical diagnostics with Thai and holistic therapies.','เวลเนสเชิงการแพทย์แบบผสมผสานในปอดสีเขียวของกรุงเทพฯ รวมการตรวจทางคลินิกกับศาสตร์ไทยและองค์รวม'],
+ ['Absolute Sanctuary',{en:'Koh Samui',th:'เกาะสมุย'},'gulf',['detox','yoga','fit','retreat'],'Moroccan-style retreat focused on detox, yoga teacher training and active wellness.','รีทรีตสไตล์โมร็อกโก เน้นดีท็อกซ์ ฝึกครูโยคะ และเวลเนสแบบแอคทีฟ'],
+ ['Thanyapura Health & Sports',{en:'Thalang, Phuket',th:'ถลาง ภูเก็ต'},'andaman',['fit','detox','retreat'],'Sports resort with an Olympic-size pool, tennis, triathlon coaching and weight-loss programs.','รีสอร์ตกีฬาพร้อมสระขนาดโอลิมปิก เทนนิส โค้ชไตรกีฬา และโปรแกรมลดน้ำหนัก'],
+ ['Amatara Welleisure Resort',{en:'Cape Panwa, Phuket',th:'แหลมพันวา ภูเก็ต'},'andaman',['lux','retreat','stress','slow'],'Secluded oceanfront resort with a large Thai-inspired spa and hydrotherapy.','รีสอร์ตริมทะเลสุดเงียบสงบ พร้อมสปาสไตล์ไทยขนาดใหญ่และไฮโดรเทอราพี'],
+ ['Six Senses Yao Noi',{en:'Koh Yao Noi, Phang Nga',th:'เกาะยาวน้อย พังงา'},'andaman',['slow','lux','yoga','stress'],'Hilltop pool villas over Phang Nga Bay with sleep and wellness screening programs.','พูลวิลล่าบนเนินเขาเหนืออ่าวพังงา พร้อมโปรแกรมการนอนและตรวจคัดกรองสุขภาพ'],
+ ['Banyan Tree Phuket',{en:'Laguna, Phuket',th:'ลากูน่า ภูเก็ต'},'andaman',['lux','slow','retreat'],'Pool-villa resort known for its signature spa and wellbeing sanctuary.','รีสอร์ตพูลวิลล่าที่มีชื่อเสียงด้านสปาซิกเนเจอร์และพื้นที่เวลเนส'],
+ ['Rosewood Phuket',{en:'Emerald Bay, Patong',th:'อ่าวมรกต ป่าตอง'},'andaman',['lux','slow','yoga'],'Beachfront estate whose Asaya spa pairs treatments with movement and nutrition.','รีสอร์ตริมหาดที่สปา Asaya ผสานทรีตเมนต์กับการเคลื่อนไหวและโภชนาการ'],
+ ['Four Seasons Chiang Mai',{en:'Mae Rim, Chiang Mai',th:'แม่ริม เชียงใหม่'},'north',['slow','lux','yoga'],'Rice-terrace valley retreat with Lanna-inspired spa rituals.','รีสอร์ตกลางหุบเขานาขั้นบันได พร้อมพิธีสปาแรงบันดาลใจจากล้านนา'],
+ ['The Dawn Wellness Centre',{en:'Chiang Mai',th:'เชียงใหม่'},'north',['mind','stress'],'Residential mental-health and addiction treatment in a riverside setting.','ศูนย์บำบัดสุขภาพจิตและการเลิกสารเสพติดแบบพักค้าง ริมแม่น้ำ'],
+ ['BDMS Wellness Clinic',{en:'Ploenchit, Bangkok',th:'เพลินจิต กรุงเทพฯ'},'central',['day','long','med'],'Day clinic in central Bangkok for longevity check-ups, IV therapy and preventive medicine.','คลินิกรายวันใจกลางกรุงเทพฯ สำหรับตรวจลองเจวิตี้ IV therapy และเวชศาสตร์ป้องกัน']
+];
+const REGIONS = {all:{en:'All Thailand',th:'ทั่วไทย'},andaman:{en:'Phuket & Andaman',th:'ภูเก็ตและอันดามัน'},gulf:{en:'Samui & Gulf',th:'สมุยและอ่าวไทย'},central:{en:'Bangkok',th:'กรุงเทพฯ'},north:{en:'Chiang Mai & North',th:'เชียงใหม่และภาคเหนือ'}};
+const T = {
+ en:{nav_cat:'Wellness Goal',nav_prog:'Thailand',nav_how:'How it works',nav_faq:'FAQ',nav_cta:'Plan my retreat',all:'All goals',dests:'destinations',view:'View destinations',enquire:'Enquire',on_req:'Price on request',none:'No destination matches this goal in this region yet — ask us, we arrange more.'},
+ th:{nav_cat:'เป้าหมายสุขภาพ',nav_prog:'ประเทศไทย',nav_how:'ขั้นตอน',nav_faq:'คำถาม',nav_cta:'วางแผนรีทรีต',all:'ทุกเป้าหมาย',dests:'จุดหมาย',view:'ดูจุดหมาย',enquire:'สอบถาม',on_req:'สอบถามราคา',none:'ยังไม่มีจุดหมายที่ตรงกับเป้าหมายนี้ในภูมิภาคนี้ สอบถามเราได้ เรามีตัวเลือกเพิ่มเติม',
+ hero_eye:'เวลเนส · ประเทศไทย',hero_h:'ค้นพบความ<em>สบาย</em>ของคุณ',hero_p:'Sabai Retreat ออกแบบเส้นทางเวลเนสเฉพาะบุคคลทั่วประเทศไทย ตั้งแต่ภูเก็ต เกาะสมุย ไปจนถึงกรุงเทพฯ และเชียงใหม่ เลือกเป้าหมายสุขภาพของคุณ เราจับคู่กับสถานที่หรือคลินิกที่ใช่ และดูแลทุกรายละเอียดให้',hero_b1:'สำรวจเวลเนส',hero_b2:'คุยกับโฮสต์เวลเนส',st1:'เป้าหมายสุขภาพ',st2:'จุดหมายในประเทศไทย',st3:'โฮสต์ส่วนตัวทาง WhatsApp',
+ in_eye:'วิถีแห่งความสบาย',in_h:'เวลเนสที่เหมาะกับ<em>คุณ</em> ไม่ใช่โบรชัวร์',in_p1:'คำว่า "สบาย" คือความรู้สึกผ่อนคลาย ร่างกายเบาสบาย จิตใจสงบ ทุกเส้นทางของ Sabai Retreat ถูกสร้างขึ้นเพื่อพาคุณไปถึงจุดนั้น',in_p2:'บอกเราถึงเป้าหมาย วันเดินทาง และไลฟ์สไตล์ของคุณ เราจะคัดโปรแกรมที่เหมาะ อธิบายความแตกต่างอย่างตรงไปตรงมา และจองทุกอย่างให้ ทั้งทรีตเมนต์ ที่พัก รถรับส่ง และอาหาร',p1h:'คัดสรร',p1p:'เฉพาะสถานที่และผู้เชี่ยวชาญที่เราไปมาแล้วและไว้วางใจ',p2h:'เฉพาะตัว',p2p:'ทุกแผนการเดินทางสร้างจากเป้าหมายและจังหวะของคุณ',p3h:'ไร้กังวล',p3p:'โฮสต์คนเดียว แชตเดียว จัดการให้ครบ',
+ cat_eye:'เป้าหมายสุขภาพ',cat_h:'เลือก<em>เป้าหมายสุขภาพ</em>ของคุณ',cat_p:'สิบสองวิธีในการฟื้นฟู เลือกเป้าหมายเพื่อดูจุดหมายในประเทศไทยที่เชี่ยวชาญด้านนั้น',
+ pr_eye:'จุดหมาย · ประเทศไทย',pr_h:'เวลเนสใน<em>ประเทศไทย</em>',pr_p:'กรองตามภูมิภาคและเป้าหมายสุขภาพ ทุกการเข้าพักปรับได้ทั้งระยะเวลา ทรีตเมนต์ และประเภทห้อง',
+ how_eye:'ขั้นตอน',how_h:'จากข้อความแรกสู่<em style="color:#f1d7b8">การพักผ่อนอย่างลึกซึ้ง</em>',s1h:'บอกเป้าหมาย',s1p:'แชตสั้นๆ หรือกรอกฟอร์ม ว่าอยากรู้สึกอย่างไร วันเดินทาง และงบประมาณ',s2h:'รับข้อเสนอ',s2p:'ภายใน 24 ชั่วโมง รับ 2–3 ตัวเลือกพร้อมราคาที่ชัดเจน',s3h:'เราจองทุกอย่าง',s3p:'ทรีตเมนต์ ที่พัก รถรับส่ง และอาหารพิเศษ ยืนยันในแผนเดียว',s4h:'โฮสต์อยู่ใกล้คุณเสมอ',s4p:'โฮสต์ส่วนตัวทาง WhatsApp สำหรับการเปลี่ยนแปลงและบริการเสริม ก่อนและระหว่างการเข้าพัก',
+ ds_eye:'จุดหมายของเรา',ds_h:'ภูเก็ตและ<em>ที่อื่นๆ</em>',d1e:'ฝั่งตะวันตก',d1h:'สถานพักผ่อนริมหาด',d1p:'สปารีสอร์ตชมพระอาทิตย์ตกแถวกมลา สุรินทร์ และบางเทา เหมาะกับสปา โยคะ และโปรแกรมการนอน',d2e:'เนินเขาและทางใต้',d2h:'ศูนย์ฝึกและดีท็อกซ์',d2p:'ค่ายฟิตเนสย่านฉลองและราไวย์ ครัวอาหารคลีน และศูนย์ดีท็อกซ์โดยเฉพาะ',d3e:'วิลล่าของคุณ',d3h:'เวลเนสถึงที่พัก',d3p:'นักบำบัด เทรนเนอร์ เชฟ และพยาบาล IV มาหาคุณถึงที่ เป็นส่วนตัวที่สุด',
+ fq_eye:'ข้อควรรู้',fq_h:'คำถาม<em>ที่พบบ่อย</em>',q1:'รีทรีตราคาเท่าไร?',a1:'ขึ้นอยู่กับสถานที่ ระยะเวลา และทรีตเมนต์ ประสบการณ์รายวันเริ่มต้นไม่กี่พันบาท ส่วนโปรแกรมพักค้างจะเสนอราคาเป็นรายบุคคล ทุกข้อเสนอแสดงราคารวมชัดเจนก่อนยืนยัน',q2:'รวมหลายหมวดได้ไหม?',a2:'ได้ แขกส่วนใหญ่ก็ทำเช่นนั้น เช่น มวยไทยตอนเช้า สปาตอนบ่าย และแผนอาหารคลีน เราจัดเป็นแผนเดียว',q3:'โปรแกรมการแพทย์มีแพทย์ดูแลไหม?',a3:'โปรแกรมการแพทย์และลองเจวิตี้จัดในคลินิกและโรงพยาบาลที่ได้รับใบอนุญาต มีการปรึกษาแพทย์ก่อนทุกการรักษา เราดูแลการจอง ส่วนการตัดสินใจทางการแพทย์เป็นของแพทย์เสมอ',q4:'ทำทรีตเมนต์ที่วิลล่าได้ไหม?',a4:'นวด โยคะ เทรนเนอร์ส่วนตัว เชฟส่วนตัว และการบำบัดหลายอย่าง สามารถให้บริการที่วิลล่าหรือคอนโดของคุณได้',q5:'ควรจองล่วงหน้านานแค่ไหน?',a5:'2–4 สัปดาห์กำลังดี โดยเฉพาะช่วงไฮซีซัน (พ.ย.–เม.ย.) แจ้งล่วงหน้าสั้นกว่านั้นก็มักทำได้ สอบถามได้เลย',
+ eq_eye:'เริ่มต้นการเดินทาง',eq_h:'มาวางแผน<em>รีทรีต</em>ของคุณ',eq_p:'เล่าให้เราฟังสักนิดว่าคุณกำลังมองหาอะไร โฮสต์เวลเนสจะตอบกลับภายใน 24 ชั่วโมง พร้อมตัวเลือกเฉพาะคุณ',f_name:'ชื่อ',f_contact:'อีเมลหรือ WhatsApp',f_cat:'เป้าหมายสุขภาพ',f_guests:'จำนวนผู้เข้าพัก',f_from:'วันมาถึง',f_to:'วันเดินทางกลับ',f_msg:'เป้าหมายของคุณ',f_msg_ph:'เช่น นอนหลับดีขึ้น ลด 3 กก. สัปดาห์สปาเงียบๆ…',f_wa:'ส่งทาง WhatsApp',f_mail:'ส่งทางอีเมล',
+ ft_p:'เส้นทางเวลเนสเฉพาะบุคคลทั่วประเทศไทย ดูแลด้วยใจ',ft_c:'เป้าหมายสุขภาพ',ft_k:'ติดต่อ',ft_d:'บริการเวลเนสไม่ใช่สิ่งทดแทนคำแนะนำทางการแพทย์'}
+};
+let lang = 'en', active = 'all';
+const EN = {}; // cache of original English text
+document.querySelectorAll('[data-i18n]').forEach(e=>EN[e.dataset.i18n]=e.textContent);
+document.querySelectorAll('[data-i18n-html]').forEach(e=>EN[e.dataset.i18nHtml]=e.innerHTML);
+document.querySelectorAll('[data-i18n-ph]').forEach(e=>EN[e.dataset.i18nPh]=e.placeholder);
+const tr = k => (T[lang][k] ?? T.en[k] ?? EN[k] ?? k);
+const svg = id => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>`;
+const catOf = id => CATS.find(c=>c.id===id);
+
+let region='all';
+function renderCats(){
+  catGrid.innerHTML = CATS.map((c,i)=>{const n=DESTS.filter(d=>d[3].includes(c.id)).length;return `
+   <a class="cat reveal in" style="background:${c.bg}" href="#destinations" data-cat="${c.id}">
+     <span class="ico">${svg(c.ic)}</span><span class="n">${String(i+1).padStart(2,'0')}</span>
+     <div class="cnt">${n} ${tr('dests')}</div>
+     <h3>${c[lang][0]}</h3><p>${c[lang][1]}</p>
+     <span class="more">${tr('view')} →</span></a>`}).join('');
+  const pick=a=>a.onclick=()=>{active=a.dataset.cat;region='all';renderProgs();};
+  catGrid.querySelectorAll('.cat').forEach(pick);
+  ftCats.innerHTML = CATS.map(c=>`<a href="#destinations" data-cat="${c.id}">${c[lang][0]}</a>`).join('');
+  ftCats.querySelectorAll('a').forEach(pick);
+  f_cat.innerHTML = `<option value="">—</option>`+CATS.map(c=>`<option>${c[lang][0]}</option>`).join('');
+}
+function renderProgs(){
+  regions.innerHTML = Object.entries(REGIONS).map(([k,v])=>`<button class="chip ${region===k?'on':''}" data-r="${k}">${v[lang]}</button>`).join('');
+  regions.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{region=b.dataset.r;renderProgs();});
+  chips.innerHTML = [`<button class="chip ${active==='all'?'on':''}" data-c="all">${tr('all')}</button>`]
+    .concat(CATS.map(c=>`<button class="chip ${active===c.id?'on':''}" data-c="${c.id}">${c[lang][0]}</button>`)).join('');
+  chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{active=b.dataset.c;renderProgs();});
+  const list = DESTS.filter(d=>(active==='all'||d[3].includes(active))&&(region==='all'||d[2]===region));
+  progGrid.innerHTML = list.length ? list.map(d=>{const main=catOf(active!=='all'?active:d[3][0]);return `
+   <article class="prog">
+     <div class="prog-top" style="background:${main.bg}"><span class="tag">📍 ${d[1][lang]}</span><span style="opacity:.85;width:30px">${svg(main.ic)}</span></div>
+     <div class="prog-body">
+       <h3>${d[0]}</h3><p>${lang==='th'?d[5]:d[4]}</p>
+       <div class="tags">${d[3].map(g=>`<button class="gtag ${g===active?'on':''}" data-g="${g}">${catOf(g)[lang][0]}</button>`).join('')}</div>
+       <div class="prog-foot"><div class="price">${REGIONS[d[2]][lang]}<b>${tr('on_req')}</b></div>
+       <a class="btn btn-solid" href="#enquire" data-prog="${d[0]}">${tr('enquire')}</a></div>
+     </div></article>`}).join('') : `<p style="color:var(--mute)">${tr('none')}</p>`;
+  progGrid.querySelectorAll('.gtag').forEach(b=>b.onclick=()=>{active=b.dataset.g;renderProgs();});
+  progGrid.querySelectorAll('[data-prog]').forEach(a=>a.onclick=()=>{if(active!=='all')f_cat.value=catOf(active)[lang][0];f_msg.value=(lang==='th'?'สนใจ: ':'Interested in: ')+a.dataset.prog+'\n';});
+}
+function applyLang(l){
+  lang=l; document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=tr(e.dataset.i18nHtml));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=tr(e.dataset.i18nPh));
+  renderCats(); renderProgs();
+  try{localStorage.setItem('sabai_lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
+
+let act='wa';
+enqForm.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act=b.dataset.act);
+enqForm.onsubmit=e=>{
+  e.preventDefault();
+  const body=`Sabai Retreat enquiry\nName: ${f_name.value}\nContact: ${f_contact.value}\nFocus: ${f_cat.value||'-'}\nGuests: ${f_guests.value}\nDates: ${f_from.value||'?'} → ${f_to.value||'?'}\nGoals: ${f_msg.value}`;
+  if(act==='wa') window.open('https://wa.me/66899723321?text='+encodeURIComponent(body),'_blank','noopener');
+  else location.href='mailto:contact@mgroupestates.com?subject='+encodeURIComponent('Sabai Retreat enquiry — '+f_name.value)+'&body='+encodeURIComponent(body);
+};
+
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+let saved='en';try{saved=localStorage.getItem('sabai_lang')||'en'}catch(e){}
+applyLang(saved);
+</script>
+</body>
+</html>
