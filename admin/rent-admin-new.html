@@ -1123,9 +1123,10 @@
     if(a.is_direct){alert('“Direct — MGROUP” is the built-in option for bookings with no co-agent. It cannot be edited.');return;}
     AGE.id=id||'';
     var deals=DATA.bk.filter(function(b){return b.agent_id===id;}).length;
-    document.getElementById('agEdTitle').textContent=id?'Edit agency':'Add agency';
+    document.getElementById('agEdTitle').textContent=id?(a.name||'Agency'):'Add agency';
     document.getElementById('agEdSub').textContent=id
-      ? (deals?deals+' booking'+(deals===1?'':'s'):'no bookings yet')
+      ? 'Agency · '+(deals?deals+' booking'+(deals===1?'':'s'):'no bookings yet')
+        +(a.company?' · '+a.company:'')
       : 'ชื่อบังคับอย่างเดียว — ที่เหลือใส่ทีหลังได้';
     document.getElementById('agEdBody').innerHTML=
       (id?agBookingsBlock(a)+agPortalBlock(a):'')+
