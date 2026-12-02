@@ -313,6 +313,22 @@
     white-space:nowrap;background:#8b98a8;color:#fff}
   .crst.new{background:#e0921a}.crst.confirmed{background:#1a7fe0}.crst.done{background:#12a150}
   .crst.declined{background:#e03b2f}.crst.cancelled{background:#7c8a83}
+  /* attaching a document to a booking that already exists */
+  .upbox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end;
+    border:1px solid var(--line);border-radius:11px;background:#faf9f5;padding:13px 15px;margin-bottom:14px}
+  .upbox label{display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+  .upbox select{width:100%;font-family:var(--font);font-size:12.5px;padding:7px 9px;
+    border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+  .upfile{display:flex;align-items:center;gap:8px;min-height:33px;font-size:12.5px;padding:7px 9px;
+    border:1px dashed var(--line);border-radius:7px;background:#fff;color:var(--muted);cursor:pointer}
+  .upfile:hover{border-color:var(--g600);color:var(--ink)}
+  .upwho{display:flex;gap:13px;flex-wrap:wrap;align-items:center;min-height:33px}
+  .upwho label{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;
+    color:var(--ink);text-transform:none;letter-spacing:0;margin:0;cursor:pointer}
+  .upwho input{width:16px;height:16px;accent-color:var(--g600);cursor:pointer}
+  .upnote2{grid-column:1/-1;font-size:11.5px;color:var(--faint);line-height:1.6}
+  @media(max-width:760px){.upbox{grid-template-columns:1fr}}
   /* per-document visibility */
   .dvis{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
   .dvis .hdr,.dvis .row{display:grid;grid-template-columns:1fr 78px 78px 78px;gap:10px;align-items:center;
@@ -1380,6 +1396,7 @@
       ['house','Housekeeper',houseCount()?String(houseCount()):''],
       ['util','Utilities',utilCount()?String(utilCount()):''],
       ['extras','Extras',(MNG.extras||[]).length?String((MNG.extras||[]).length):''],
+      ['files','Documents',(MNG.docs||[]).length?String((MNG.docs||[]).length):''],
       ['share','Shared views','']
     ];
     document.getElementById('mngTabs').innerHTML=defs.map(function(d){
@@ -1405,6 +1422,7 @@
     if(MNG.tab==='house'){renderHouse();ov.scrollTop=sy;return;}
     if(MNG.tab==='util'){renderUtil();ov.scrollTop=sy;return;}
     if(MNG.tab==='extras'){renderExtras();ov.scrollTop=sy;return;}
+    if(MNG.tab==='files'){renderFiles();ov.scrollTop=sy;return;}
     if(MNG.tab==='share'){renderShare();ov.scrollTop=sy;return;}
     renderChecklist();
     ov.scrollTop=sy;
@@ -1956,9 +1974,94 @@
       +'<b>'+ex.length+'</b> extra request'+(ex.length===1?'':'s')
       +(wait?' &middot; <b style="color:#9a7b3a">'+wait+' waiting for your approval</b>':'')
       +'<br>Edit what they see on the <b>Checklist</b> and <b>Extras</b> tabs.</div>'
-      +'<div class="sechd" style="margin-top:20px"><h4>Documents on this booking</h4>'
+      +'<div class="crcard" style="margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.7">'
+      +'Paperwork lives on the <b>Documents</b> tab \u2014 attach a file there and choose who may open it.</div>';
+  }
+
+  // Attach paperwork to a booking that already exists. The New Booking form
+  // queues files until the booking is written; here it exists already, so a
+  // file goes up the moment it is chosen.
+  var UPTYPES=[
+    ['owner_agreement','Owner agreement · MGROUP & owner',{o:1,a:0,g:0}],
+    ['agent_agreement','Co-agent agreement · MGROUP & co-agent',{o:0,a:1,g:0}],
+    ['rental_agreement','Rental agreement · with the tenant',{o:1,a:0,g:1}],
+    ['booking_confirmation','Booking confirmation',{o:1,a:1,g:1}],
+    ['invoice','Invoice',{o:0,a:1,g:1}],
+    ['receipt','Receipt',{o:0,a:1,g:1}],
+    ['tm30','TM30',{o:1,a:0,g:0}],
+    ['passport','Passport',{o:1,a:0,g:0}],
+    ['visa','Visa',{o:1,a:0,g:0}],
+    ['inventory','Inventory list',{o:1,a:0,g:1}],
+    ['other','Other document',{o:0,a:0,g:0}]
+  ];
+  function renderFiles(){
+    var box=document.getElementById('mngBody');
+    box.innerHTML=
+      '<div class="sechd"><h4>Attach a document</h4>'
+      +'<span class="sub">PDF, JPG or PNG &middot; up to 15 MB</span></div>'
+      +'<div class="upbox">'
+        +'<div><label>Document type</label><select id="up_cat" onchange="upType()">'
+          +UPTYPES.map(function(t){return '<option value="'+t[0]+'">'+esc(t[1])+'</option>';}).join('')
+        +'</select></div>'
+        +'<div><label>File</label>'
+          +'<label class="upfile" for="up_file">&#128206; <b>Choose a file</b></label>'
+          +'<input type="file" id="up_file" accept="application/pdf,image/jpeg,image/png" '
+          +'onchange="upGo(this)" hidden></div>'
+        +'<div><label>Who may open it</label><div class="upwho">'
+          +'<label><input type="checkbox" id="up_o"> Owner</label>'
+          +'<label><input type="checkbox" id="up_a"> Co-agent</label>'
+          +'<label><input type="checkbox" id="up_g"> Guest</label>'
+        +'</div></div>'
+        +'<div class="upnote2" id="up_msg">The type sets who may open it; change the ticks before you choose the file.</div>'
+      +'</div>'
+      +'<div class="sechd"><h4>On this booking</h4>'
       +'<span class="sub">tick who may open each one</span></div>'
       +docVisHtml();
+    upType();
+  }
+  function upType(){
+    var c=document.getElementById('up_cat');
+    if(!c)return;
+    var t=UPTYPES.filter(function(x){return x[0]===c.value;})[0];
+    if(!t)return;
+    document.getElementById('up_o').checked=!!t[2].o;
+    document.getElementById('up_a').checked=!!t[2].a;
+    document.getElementById('up_g').checked=!!t[2].g;
+  }
+  function upMsg(t,bad){
+    var e=document.getElementById('up_msg');
+    if(e){e.textContent=t;e.style.color=bad?'var(--red)':'var(--faint)';}
+  }
+  function upB64(f){
+    return new Promise(function(res,rej){
+      var r=new FileReader();
+      r.onload=function(){res(String(r.result).split(',').pop());};
+      r.onerror=function(){rej(new Error('could not read the file'));};
+      r.readAsDataURL(f);
+    });
+  }
+  async function upGo(inp){
+    var f=(inp.files||[])[0]; inp.value='';
+    if(!f)return;
+    var OK=['application/pdf','image/jpeg','image/jpg','image/png'];
+    if(OK.indexOf((f.type||'').toLowerCase())<0)return upMsg('"'+f.name+'" is not a PDF, JPG or PNG.',true);
+    if(f.size>15*1024*1024)return upMsg('"'+f.name+'" is over 15 MB.',true);
+    var code=adminCode(); if(!code)return;
+    upMsg('Uploading '+f.name+'\u2026');
+    try{
+      var r=await fetch(SB_URL+'/functions/v1/admin-upload',{method:'POST',
+        headers:Object.assign({'Content-Type':'application/json'},H),
+        body:JSON.stringify({passcode:code,entity_type:'booking',entity_id:MNG.id,
+          category:document.getElementById('up_cat').value,title:f.name,
+          mime:(f.type||'').toLowerCase(),data_base64:await upB64(f),
+          visible_to_owner:document.getElementById('up_o').checked,
+          visible_to_agent:document.getElementById('up_a').checked,
+          visible_to_guest:document.getElementById('up_g').checked})});
+      var d=await r.json();
+      if(!r.ok||!d.ok)throw new Error(d.detail||d.error||('HTTP '+r.status));
+      await loadTasks();
+      upMsg(f.name+' attached.');
+    }catch(e){ upMsg('Could not attach it: '+e.message,true); }
   }
 
   // A booking sits behind separate agreements: MGROUP with the owner, MGROUP with
@@ -1974,8 +2077,7 @@
     var list=MNG.docs||[];
     if(!list.length)
       return '<div class="crcard" style="color:var(--muted);font-size:12.5px;line-height:1.7">'
-        +'No files attached to this booking yet. Once a contract, invoice or receipt is uploaded '
-        +'it appears here and you choose who may open it.</div>';
+        +'No files attached to this booking yet. Attach one above and it appears here.</div>';
     var leak=list.filter(function(a){return a.visible_to_agent&&PRIVATE_CATS.indexOf(a.category)>=0;}).length;
     return '<div class="dvis">'
       +'<div class="hdr"><span>File</span><span>Owner</span><span>Co-agent</span><span>Guest</span></div>'
