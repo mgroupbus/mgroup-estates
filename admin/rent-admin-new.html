@@ -361,6 +361,10 @@
   }
   /* the Agents table: buttons on one wrapping line, not three stacked blocks */
   .agacts{display:flex;gap:5px;flex-wrap:wrap}
+  .agrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:9px 0;border-top:1px solid var(--line)}
+  .agrow:first-of-type{border-top:none}
+  .agrow b{font-size:13px}
   .agacts .rowbtn{padding:3px 8px}
   #agRows td{padding-top:10px;padding-bottom:10px;vertical-align:middle}
   #agRows .sub{font-size:11px;line-height:1.4}
@@ -994,24 +998,20 @@
     }).join(''):'<tr><td colspan="5" class="state">No agencies yet</td></tr>';
   }
 
+  // Two buttons here: look at the portal, and get the link. Revoking and the
+  // account are rarer, so they live in the agency itself — click the name.
   function agAccessCell(a){
     var live=agLive(a.id), lg=agLogin(a.id);
-    var b=['<button class="rowbtn" onclick="agPreview(\''+a.id+'\',this)">Portal</button>'];
-    b.push(live
-      ? '<button class="rowbtn" onclick="agCopyLink(\''+live.token+'\',this)">Copy</button>'
-        +'<button class="rowbtn" onclick="window.open(\''+agUrl(live.token)+'\',\'_blank\')">Open</button>'
-        +'<button class="rowbtn" style="color:var(--red);border-color:#e6c3b8" onclick="agRevokeLink(\''+live.token+'\',this)">Revoke</button>'
-      : '<button class="rowbtn" onclick="agCreateLink(\''+a.id+'\',this)">+ Link</button>');
-    b.push(lg
-      ? '<button class="rowbtn" onclick="agSetLogin(\''+a.id+'\',this)">Login</button>'
-        +'<button class="rowbtn" style="color:var(--red);border-color:#e6c3b8" onclick="agDelLogin(\''+a.id+'\',this)">&times;</button>'
-      : '<button class="rowbtn" onclick="agSetLogin(\''+a.id+'\',this)">+ Account</button>');
+    var b='<button class="rowbtn" onclick="agPreview(\''+a.id+'\',this)">Open</button>'
+      +(live
+        ? '<button class="rowbtn" onclick="agCopyLink(\''+live.token+'\',this)">Copy link</button>'
+        : '<button class="rowbtn" onclick="agCreateLink(\''+a.id+'\',this)">+ Link</button>');
     var note=[];
     if(live)note.push('link to '+fmtD(String(live.expires_at||'').slice(0,10))
       +' &middot; '+(live.opened_count||0)+'&times;');
-    if(lg)note.push('account '+esc(lg.username||''));
-    if(!live&&!lg)note.push('no link, no account');
-    return '<div class="agacts">'+b.join('')+'</div>'
+    if(lg)note.push('account');
+    if(!live&&!lg)note.push('no link yet');
+    return '<div class="agacts">'+b+'</div>'
       +'<div class="sub" style="margin-top:4px">'+note.join(' &middot; ')+'</div>';
   }
 
@@ -1049,7 +1049,14 @@
     if(res&&res.ok){DATA.aglinks=res.data.rows||[];DATA.aglogins=res.data.logins||[];}
     renderAgents();
   }
-  async function agReload(){DATA.agents=null;renderAgents();}
+  async function agReload(){
+    DATA.agents=null; renderAgents();
+    // the agency panel is built from the same data, so refresh it if it is open
+    if(AGE.id&&document.getElementById('agEdOv').classList.contains('open')){
+      var keep=AGE.id;
+      setTimeout(function(){ if(AGE.id===keep)openAgentEdit(keep); },350);
+    }
+  }
 
   // Only the name is required — it is what the booking form offers. Everything
   // else is there when you have it and empty when you don't.
@@ -1066,6 +1073,7 @@
       ? (a.name||'')+(deals?' · '+deals+' booking'+(deals===1?'':'s'):' · no bookings yet')
       : 'ชื่อบังคับอย่างเดียว — ที่เหลือใส่ทีหลังได้';
     document.getElementById('agEdBody').innerHTML=
+      (id?agPortalBlock(a):'')+
       '<div class="frm">'+
         '<div class="r"><div><label>Name *</label>'+
           '<input id="ag_name" type="text" value="'+esc(a.name||'Khun ')+'" placeholder="Khun Andrew">'+
@@ -1102,6 +1110,36 @@
     var f=document.getElementById('ag_name'); if(f)f.focus();
   }
   function closeAgentEdit(){document.getElementById('agEdOv').classList.remove('open');AGE.id='';}
+
+  // Everything about this agency's access, in the one place you manage them.
+  function agPortalBlock(a){
+    var live=agLive(a.id), lg=agLogin(a.id);
+    return '<div class="frm">'+
+      '<div class="sechd"><h4>Portal access</h4></div>'+
+      '<div class="agrow">'+
+        '<div><b>View link</b><div class="sub">read-only, no sign-in'+
+          (live?' &middot; to '+fmtD(String(live.expires_at||'').slice(0,10))
+                +' &middot; opened '+(live.opened_count||0)+'&times;':'')+'</div></div>'+
+        '<div class="agacts">'+
+          (live
+            ? '<button class="rowbtn" onclick="agCopyLink(\''+live.token+'\',this)">Copy</button>'
+              +'<button class="rowbtn" onclick="window.open(\''+agUrl(live.token)+'\',\'_blank\')">Open</button>'
+              +'<button class="rowbtn" style="color:var(--red);border-color:#e6c3b8" onclick="agRevokeLink(\''+live.token+'\',this)">Revoke</button>'
+            : '<button class="rowbtn" onclick="agCreateLink(\''+a.id+'\',this)">Create link</button>')+
+        '</div>'+
+      '</div>'+
+      '<div class="agrow">'+
+        '<div><b>Account</b><div class="sub">'+
+          (lg?esc(lg.username||'')+(lg.last_login?' &middot; last in '+fmtD(String(lg.last_login).slice(0,10)):' &middot; never signed in')
+             :'lets them ask for services')+'</div></div>'+
+        '<div class="agacts">'+
+          (lg
+            ? '<button class="rowbtn" onclick="agSetLogin(\''+a.id+'\',this)">Change</button>'
+              +'<button class="rowbtn" style="color:var(--red);border-color:#e6c3b8" onclick="agDelLogin(\''+a.id+'\',this)">Remove</button>'
+            : '<button class="rowbtn" onclick="agSetLogin(\''+a.id+'\',this)">Create account</button>')+
+        '</div>'+
+      '</div></div>';
+  }
 
   async function agSave(btn){
     var name=vv('ag_name').trim().replace(/\s+/g,' ');
