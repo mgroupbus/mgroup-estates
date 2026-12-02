@@ -361,6 +361,15 @@
   }
   /* the Agents table: buttons on one wrapping line, not three stacked blocks */
   .agacts{display:flex;gap:5px;flex-wrap:wrap}
+  .bkfilter{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;
+    background:var(--green-tint);color:var(--g600);border:1px solid #e6d3ad;border-radius:20px;
+    padding:6px 8px 6px 14px}
+  .bkfilter .x{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;
+    border-radius:50%;background:rgba(169,126,66,.16);cursor:pointer;font-weight:800;line-height:1}
+  .bkfilter .x:hover{background:var(--g600);color:#fff}
+  .dealink{color:var(--g600);font-weight:700;cursor:pointer;text-decoration:underline;
+    text-underline-offset:3px;text-decoration-thickness:1px}
+  .dealink:hover{color:var(--g700)}
   .agrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
     padding:9px 0;border-top:1px solid var(--line)}
   .agrow:first-of-type{border-top:none}
@@ -464,6 +473,7 @@
         <div class="tile"><div class="l">Total bookings</div><div class="v" id="bk-total">—</div><div class="s">all time</div></div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <span id="bkFilter" style="display:none"></span>
         <label style="font-size:12px;font-weight:600;color:var(--muted)">Year</label>
         <select id="bkYear" onchange="renderBookings()" class="st-select" style="background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;font-weight:600"></select>
       </div>
@@ -671,7 +681,10 @@
   var OFIELDS='id,name,email,phone,line_id,notes';
   var VFIELDS='id,name,slug,area,location,villa_type,bedrooms,bathrooms,max_guests,price_per_night,price_per_month,min_nights,cleaning_fee,security_deposit,owner_id,description,is_active,landing_url,features_included,features_excluded';
 
-  function go(v,el){document.querySelectorAll('.nav button').forEach(function(b){b.classList.remove('active');});el.classList.add('active');
+  function go(v,el){
+    el=el||document.querySelector('.nav button[data-v="'+v+'"]');
+    document.querySelectorAll('.nav button').forEach(function(b){b.classList.remove('active');});
+    if(el)el.classList.add('active');
     document.querySelectorAll('.view').forEach(function(x){x.classList.remove('on');});document.getElementById('v-'+v).classList.add('on');window.scrollTo(0,0);}
 
   async function loadAll(){
@@ -711,6 +724,17 @@
       if(cur==='all')ysel.value='all';
     }
     var rows=(DATA.bk||[]).filter(function(b){return !cur||cur==='all'||(b.check_in&&String(b.check_in).slice(0,4)===cur);});
+    if(DATA.bkAgent)rows=rows.filter(function(b){return b.agent_id===DATA.bkAgent;});
+    var chip=document.getElementById('bkFilter');
+    if(chip){
+      if(DATA.bkAgent){
+        var ag=(DATA.agents||[]).filter(function(x){return x.id===DATA.bkAgent;})[0];
+        chip.style.display='';
+        chip.innerHTML='<span class="bkfilter">'+esc((ag&&ag.name)||'This agency')
+          +' &middot; '+rows.length+' booking'+(rows.length===1?'':'s')
+          +'<span class="x" onclick="agClearDeals()" title="Show every booking">&times;</span></span>';
+      }else{ chip.style.display='none'; chip.innerHTML=''; }
+    }
     document.getElementById('bkRows').innerHTML=rows.map(function(b){
       var opts=ST.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===b.status?' selected':'')+'>'+o[1]+'</option>';}).join('');
       return '<tr>'+
@@ -723,7 +747,8 @@
         '<td style="white-space:nowrap;text-align:right">'+
         '<button class="rowbtn" title="Owner, co-agent and guest links" onclick="openMng(\''+b.id+'\',\'share\')">Share links</button> '+
         '<span class="rowgo" onclick="openMng(\''+b.id+'\')">Open &#8594;</span></td></tr>';
-    }).join('')||'<tr><td colspan="8" class="state">No bookings</td></tr>';
+    }).join('')||'<tr><td colspan="8" class="state">'
+      +(DATA.bkAgent?'No bookings for this agency in this year.':'No bookings')+'</td></tr>';
     renderBkSummary();
   }
   function renderBkSummary(){
@@ -989,7 +1014,10 @@
         +(sub?'<div class="sub">'+esc(sub)+'</div>':'')
         +(a.is_active===false?'<div class="sub" style="color:var(--red)">inactive</div>':'')
         +'</td>'
-        +'<td class="num" data-l="Deals">'+st.n+'</td>'
+        +'<td class="num" data-l="Deals">'
+          +(st.n?'<span class="dealink" onclick="agDeals(\''+a.id+'\')" '
+                +'title="Show these bookings">'+st.n+'</span>':'0')
+        +'</td>'
         +'<td class="money" data-l="Value">'+money(st.val)+'</td>'
         +'<td class="money" data-l="Commission">'+money(st.comm)+'</td>'
         +'<td data-l="Portal">'
@@ -1018,6 +1046,16 @@
   // Open an agency's portal as the admin, without having to mint a link to send
   // anyone. Their own link is reused when they have one, so what you see is
   // exactly what they see.
+  // Show every booking this agency closed, in the bookings list where they can
+  // be opened and edited.
+  function agDeals(agentId){
+    DATA.bkAgent=agentId;
+    var y=document.getElementById('bkYear'); if(y)y.value='all';
+    go('bookings',document.querySelector('.nav button[data-v="bookings"]'));
+    renderBookings();
+  }
+  function agClearDeals(){ DATA.bkAgent=null; renderBookings(); }
+
   async function agPreview(agentId,btn){
     var t=btn.textContent; btn.textContent='Opening…'; btn.disabled=true;
     var res=await agApi({action:'admin_preview',agent_id:agentId});
