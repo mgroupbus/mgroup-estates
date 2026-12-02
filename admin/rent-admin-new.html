@@ -360,6 +360,11 @@
     #agTable .agacts .rowbtn{padding:3px 7px;font-size:10.5px}
   }
   /* the Agents table: buttons on one wrapping line, not three stacked blocks */
+  .paywarn{border:1px solid #eed0c6;background:#fdf3f0;border-radius:11px;padding:12px 15px;
+    margin-bottom:14px;font-size:12.5px;color:var(--ink);line-height:1.6}
+  .paywarn b{color:var(--red)}
+  .paywarn ul{margin:6px 0 0;padding-left:18px}
+  .paywarn li{margin-top:3px}
   .agacts{display:flex;gap:5px;flex-wrap:wrap}
   .bkfilter{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;
     background:var(--green-tint);color:var(--g600);border:1px solid #e6d3ad;border-radius:20px;
@@ -1955,7 +1960,8 @@
     var cliBal=Math.max(0,cliTotal-cliPaid);
     var ownTotal=(b.owner_net!=null&&b.owner_net!=='')?N(b.owner_net):own;
     var ownBal=Math.max(0,ownTotal-ownPaid);
-    html+='<div class="paysum-h">Client — to guest</div>'+
+    html+=payCheck(cli,cliPaid,cliTotal,own,ownTotal,ps)+
+      '<div class="paysum-h">Client — to guest</div>'+
       '<div class="sumbar sb3">'+
         '<div><div class="l">Total</div><div class="v">'+money(cliTotal)+'</div></div>'+
         '<div><div class="l">Paid</div><div class="v paid">'+money(cliPaid)+'</div></div>'+
@@ -1968,6 +1974,33 @@
       (noOwn?'<div class="sub" style="margin-top:9px;color:var(--red)">'+noOwn+' installment'+(noOwn>1?'s have':' has')+' no owner net set — the owner portal cannot show '+(noOwn>1?'them':'it')+'.</div>':'');
     document.getElementById('mngBody').innerHTML=html;
     if(MNG.payForm)paySplit();
+  }
+  // The installments are the plan; the booking total is the deal. When they
+  // disagree, something was entered twice or left out — say so rather than
+  // quietly showing a paid figure larger than the booking.
+  function payCheck(cli,cliPaid,cliTotal,own,ownTotal,ps){
+    var msgs=[];
+    if(cliTotal>0&&Math.abs(cli-cliTotal)>1)
+      msgs.push('The installments add up to <b>'+money(cli)+'</b>, but the booking total is <b>'
+        +money(cliTotal)+'</b>.');
+    if(cliPaid>cliTotal+1)
+      msgs.push('Marked paid <b>'+money(cliPaid)+'</b>, which is more than the booking total <b>'
+        +money(cliTotal)+'</b>.');
+    if(ownTotal>0&&own>0&&Math.abs(own-ownTotal)>1)
+      msgs.push('The owner parts add up to <b>'+money(own)+'</b>, but owner net is <b>'
+        +money(ownTotal)+'</b>.');
+    var seen={},dupes=[];
+    (ps||[]).forEach(function(p){
+      var k=String(p.label||'').trim().toLowerCase().replace(/\s+/g,' ')+'|'+N(p.amount);
+      if(seen[k]&&dupes.indexOf(p.label)<0)dupes.push(p.label||'(no label)');
+      seen[k]=1;
+    });
+    if(dupes.length)
+      msgs.push('Two rows look the same: <b>'+dupes.map(esc).join('</b>, <b>')
+        +'</b> \u2014 remove the extra one with \u2715.');
+    if(!msgs.length)return '';
+    return '<div class="paywarn"><b>Check these payments</b><ul><li>'
+      +msgs.join('</li><li>')+'</li></ul></div>';
   }
   function paySplit(){
     var el=document.getElementById('pySplit'); if(!el)return;
