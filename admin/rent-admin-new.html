@@ -374,6 +374,23 @@
     padding:9px 0;border-top:1px solid var(--line)}
   .agrow:first-of-type{border-top:none}
   .agrow b{font-size:13px}
+  .agbk{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .agbk .it{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:11px 13px;
+    border-top:1px solid var(--line);cursor:pointer}
+  .agbk .it:first-child{border-top:none}
+  .agbk .it:hover{background:#faf9f5}
+  .agbk .ref{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+  .agbk .vn{font-size:13.5px;font-weight:700;margin-top:1px}
+  .agbk .wh{font-size:11.5px;color:var(--faint);margin-top:2px}
+  .agbk .rt{text-align:right;white-space:nowrap}
+  .agbk .amt{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+  .agbk .pg{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin-top:7px}
+  .agbk .bar{flex:1;height:6px;border-radius:4px;background:#efece4;overflow:hidden;min-width:70px}
+  .agbk .bar i{display:block;height:100%;background:var(--g600);border-radius:4px}
+  .agbk .bar i.full{background:#12a150}
+  .agbk .pct{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;
+    white-space:nowrap;min-width:86px;text-align:right}
+  .agbk .none{padding:14px 13px;font-size:12.5px;color:var(--faint)}
   .agacts .rowbtn{padding:3px 8px}
   #agRows td{padding-top:10px;padding-bottom:10px;vertical-align:middle}
   #agRows .sub{font-size:11px;line-height:1.4}
@@ -1108,10 +1125,10 @@
     var deals=DATA.bk.filter(function(b){return b.agent_id===id;}).length;
     document.getElementById('agEdTitle').textContent=id?'Edit agency':'Add agency';
     document.getElementById('agEdSub').textContent=id
-      ? (a.name||'')+(deals?' · '+deals+' booking'+(deals===1?'':'s'):' · no bookings yet')
+      ? (deals?deals+' booking'+(deals===1?'':'s'):'no bookings yet')
       : 'ชื่อบังคับอย่างเดียว — ที่เหลือใส่ทีหลังได้';
     document.getElementById('agEdBody').innerHTML=
-      (id?agPortalBlock(a):'')+
+      (id?agBookingsBlock(a)+agPortalBlock(a):'')+
       '<div class="frm">'+
         '<div class="r"><div><label>Name *</label>'+
           '<input id="ag_name" type="text" value="'+esc(a.name||'Khun ')+'" placeholder="Khun Andrew">'+
@@ -1148,6 +1165,36 @@
     var f=document.getElementById('ag_name'); if(f)f.focus();
   }
   function closeAgentEdit(){document.getElementById('agEdOv').classList.remove('open');AGE.id='';}
+
+  // Their bookings, each with where it stands and how far the checklist has
+  // got. Clicking one opens it, which is where the figures are edited.
+  function agBookingsBlock(a){
+    var mine=(DATA.bk||[]).filter(function(b){return b.agent_id===a.id;})
+      .sort(function(x,y){return String(y.check_in||'').localeCompare(String(x.check_in||''));});
+    var rows=mine.map(function(b){
+      var c=DATA.tk[b.id]||{n:0,d:0};
+      var pct=c.n?Math.round(c.d*100/c.n):0;
+      var lbl=(BKST.filter(function(x){return x[0]===b.status;})[0]||[0,nice(b.status)])[1];
+      return '<div class="it" onclick="closeAgentEdit();openMng(\''+b.id+'\')">'
+        +'<div><div class="ref">'+esc(b.booking_ref||'—')+'</div>'
+          +'<div class="vn">'+esc(vname(b.villa_id))+'</div>'
+          +'<div class="wh">'+fmtD(b.check_in)+' \u2192 '+fmtD(b.check_out)
+            +' &middot; '+esc(gname(b.guest_id))+'</div></div>'
+        +'<div class="rt"><span class="st-select '+stCls(b.status)
+          +'" style="display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;'
+          +'font-weight:700;color:#fff">'+esc(lbl)+'</span>'
+          +'<div class="amt" style="margin-top:5px">'+money(b.total)+'</div></div>'
+        +'<div class="pg"><span class="bar"><i class="'+(c.n&&c.d===c.n?'full':'')
+          +'" style="width:'+pct+'%"></i></span>'
+          +'<span class="pct">'+(c.n?c.d+' / '+c.n+' steps':'no checklist')+'</span></div>'
+        +'</div>';
+    }).join('');
+    return '<div class="frm">'
+      +'<div class="sechd"><h4>Bookings</h4><span class="sub">'
+        +(mine.length?mine.length+' closed by '+esc(a.name):'none yet')+'</span></div>'
+      +'<div class="agbk">'+(rows||'<div class="none">No booking is set to this agency yet. '
+        +'Open a booking and choose them under Agency.</div>')+'</div></div>';
+  }
 
   // Everything about this agency's access, in the one place you manage them.
   function agPortalBlock(a){
