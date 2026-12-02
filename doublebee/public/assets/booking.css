@@ -49,8 +49,7 @@ body{background:var(--ivory);padding-bottom:112px;font-size:.94rem}
 
 /* ── segmented controls ── */
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--ivory);padding:5px;border-radius:14px}
-#ports.seg{grid-template-columns:repeat(4,1fr)}
-@media(max-width:520px){#ports.seg{grid-template-columns:repeat(2,1fr)}}
+#ports.seg{grid-template-columns:repeat(2,1fr)}
 #dirs.seg{grid-template-columns:repeat(3,1fr)}
 .seg button{border:0;background:transparent;cursor:pointer;border-radius:10px;padding:11px 4px;text-align:center;transition:all .3s var(--ease);line-height:1.25}
 .seg button:hover{background:rgba(255,255,255,.6)}

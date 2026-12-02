@@ -195,10 +195,10 @@
 .cta__row{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
 /* ── Double Bee additions ── */
-.ports{grid-template-columns:repeat(4,1fr)}
-.port--lg{grid-column:span 2;min-height:300px}
+.ports{grid-template-columns:repeat(2,1fr)}
+.port--lg{min-height:340px}
 @media(max-width:860px){.ports{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.ports{grid-template-columns:1fr}.port--lg{grid-column:auto}}
+@media(max-width:620px){.ports{grid-template-columns:1fr}.port--lg{min-height:240px}}
 .port__code small{font-family:var(--font-body);font-size:.75rem;letter-spacing:.2em;opacity:.8;margin-left:8px}
 .pkg__price{display:flex;align-items:baseline;gap:10px;margin:2px 0 18px}
 .pkg__price b{font-family:var(--font-body);font-weight:400;font-size:1.7rem;color:var(--brand);letter-spacing:.01em}
@@ -209,5 +209,5 @@
 .trust b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.6rem;color:var(--espresso);line-height:1.1;margin-bottom:6px}
 .trust span{font-size:.85rem}
 @media(max-width:860px){.trust{grid-template-columns:1fr 1fr}}
-.hero__mark{position:absolute;right:6%;top:18%;width:min(34vw,420px);opacity:.13;z-index:2;filter:brightness(3)}
+.hero__mark{position:absolute;right:6%;top:18%;width:min(30vw,380px);opacity:.07;z-index:2;filter:brightness(3)}
 @media(max-width:860px){.hero__mark{display:none}}

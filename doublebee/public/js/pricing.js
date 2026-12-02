@@ -107,13 +107,8 @@
     ],
 
     airports: [
-      { code: "BKK", name: "Suvarnabhumi International Airport", city: "Bangkok", photo: "/assets/img/bkk-suvarnabhumi.jpg", tint: "#57534E", emoji: "🏙️" },
-      { code: "DMK", name: "Don Mueang International Airport", city: "Bangkok", tint: "#44403C", emoji: "✈️" },
       { code: "HKT", name: "Phuket International Airport", city: "Phuket", photo: "/assets/img/hkt-laem-promthep.jpg", tint: "#9A6B2F", emoji: "🏖️" },
-      { code: "CNX", name: "Chiang Mai International Airport", city: "Chiang Mai", tint: "#4D5B3A", emoji: "⛰️" },
-      { code: "CEI", name: "Mae Fah Luang – Chiang Rai International Airport", city: "Chiang Rai", tint: "#3F5A4E", emoji: "🍃" },
-      { code: "HDY", name: "Hat Yai International Airport", city: "Hat Yai", tint: "#5B4A3A", emoji: "🌴" },
-      { code: "UTH", name: "Udon Thani International Airport", city: "Udon Thani", tint: "#4A4E5B", emoji: "🌾" }
+      { code: "KBV", name: "Krabi International Airport", city: "Krabi", photo: "/assets/img/kbv-phi-phi.jpg", tint: "#0F766E", emoji: "⛰️" }
     ],
 
     extras: {

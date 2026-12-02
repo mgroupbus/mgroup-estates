@@ -8,11 +8,11 @@ document.getElementById('slides').innerHTML = HERO.map(function (a, i) {
 }).join('');
 
 /* ── airport cards: photo airports large, the rest on their tint ── */
-/* lead with Phuket as the one wide card, so seven cards fill two rows of four */
+/* Phuket first, then Krabi: two wide photo cards side by side */
 var LEAD = 'HKT';
 var PORTS = C.airports.filter(function (a) { return a.code === LEAD; }).concat(C.airports.filter(function (a) { return a.code !== LEAD; }));
 document.getElementById('ports').innerHTML = PORTS.map(function (a) {
-  return '<a class="port' + (a.code === LEAD ? ' port--lg' : '') + '" href="/booking?port=' + a.code + '" style="background-image:' + DBC.portBg(a) + '">'
+  return '<a class="port' + ' port--lg' + '" href="/booking?port=' + a.code + '" style="background-image:' + DBC.portBg(a) + '">'
     + '<div class="port__code">' + esc(a.city) + '<small>' + a.code + '</small></div>'
     + '<div class="port__name">' + esc(a.name) + '</div>'
     + '<div class="port__go">Book this airport ›</div></a>';

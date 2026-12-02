@@ -6,7 +6,7 @@
   var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
   var links = [
     ["/booking", "Book", "Start a booking"],
-    ["/#airports", "Airports", C.airports.length + " Thai airports"],
+    ["/#airports", "Airports", "Phuket & Krabi"],
     ["/#services", "Services", "Packages & prices"],
     ["/#how", "How it works", "Before, arrival, departure"],
     ["/track", "Track booking", "Check your reservation"],
@@ -29,14 +29,14 @@
   if (foot) foot.outerHTML =
     '<footer class="foot"><div class="shell"><div class="foot__grid">' +
     '<div><img class="foot__mark" src="/img/logo.png" alt="Double Bee"><h4>Double Bee Concierge</h4>' +
-    "<p>VIP airport meet &amp; greet and fast-track immigration at " + C.airports.length + " airports across Thailand.</p></div>" +
+    "<p>VIP airport meet &amp; greet and fast-track immigration at Phuket and Krabi airports.</p></div>" +
     "<div><h4>Airports</h4>" + C.airports.map(function (x) { return "<p>" + x.city + " — " + x.code + "</p>"; }).join("") + "</div>" +
     "<div><h4>Contact</h4><p><a href='mailto:" + ct.email + "'>" + ct.email + "</a></p>" +
     "<p><a href='https://wa.me/" + ct.whatsapp + "'>WhatsApp " + ct.phone + "</a></p><p>LINE " + ct.line + "</p>" +
     '<p style="margin-top:14px;color:var(--ivory)">' + co.name + "</p><p>" + co.addr + "</p>" +
     "<p style='margin-top:14px'><a href='/terms'>Terms &amp; cancellation</a> · <a href='/track'>Track booking</a></p></div></div>" +
     '<div class="foot__legal">© ' + new Date().getFullYear() + " " + co.name + ". All rights reserved. Prices include 7% VAT. Service delivery subject to airport authority approval.<br>" +
-    "Destination photography via Wikimedia Commons — Laem Phromthep by Mark Fischer (CC BY 2.0) · Suvarnabhumi Terminal by Kwanchai Khammuean (CC BY 4.0).</div></div></footer>";
+    "Destination photography via Wikimedia Commons — Laem Phromthep by Mark Fischer (CC BY 2.0) · Ko Phi Phi Don by Diego Delso (CC BY-SA 3.0).</div></div></footer>";
 
   function mob(open) {
     var d = document.getElementById("drawer"), h = document.getElementById("ham");
