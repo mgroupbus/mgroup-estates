@@ -13,29 +13,26 @@
 <meta property="og:url" content="https://mgroupestates.com/sabai-retreat">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Noto+Sans+Thai:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --sand:#f7f7f5; --cream:#ffffff; --stone:#ececea; --clay:#c2a36b; --clay-d:#a88a52;
   --leaf:#3a3a3a; --leaf-d:#1c1c1c; --ink:#2b2b2b; --mute:#6e6e6e; --line:#e2e2e0;
-  --serif:'Montserrat','Noto Sans Thai',sans-serif; --sans:'Montserrat','Noto Sans Thai',sans-serif;
+  --serif:'Montserrat',sans-serif; --sans:'Montserrat',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;font-weight:300;-webkit-font-smoothing:antialiased}
-html[lang=th] body{font-family:'Noto Sans Thai','Montserrat',sans-serif}
 a{color:inherit;text-decoration:none}
 img,svg{display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-d);font-weight:500}
 h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.25;text-transform:uppercase;letter-spacing:.18em}
-html[lang=th] h1,html[lang=th] h2,html[lang=th] h3{letter-spacing:.04em}
 h1 em,h2 em{font-style:normal;color:var(--clay-d)}
 body{letter-spacing:.04em}
 p{text-align:justify;text-justify:inter-word}
 .eyebrow{letter-spacing:.32em;color:var(--mute)}
 .btn,.tag{border-radius:0!important;text-transform:uppercase;letter-spacing:.2em!important;font-size:11px!important;font-weight:400!important}
-html[lang=th] p{text-align:left}
 .price b{font-family:var(--sans)!important;font-size:15px!important;font-weight:400!important;letter-spacing:.12em;text-transform:uppercase}
 .chip{border-radius:0!important;text-transform:uppercase;letter-spacing:.14em;font-size:11px!important}
 .cat,.prog,.dest,form,input,select,textarea{border-radius:0!important}
@@ -67,12 +64,6 @@ summary{font-family:var(--sans)!important;font-size:15px!important;text-transfor
 .nav-links{display:flex;gap:28px;font-size:14px;letter-spacing:.04em}
 .nav-links a{opacity:.85}.nav-links a:hover{opacity:1}
 .nav-r{display:flex;align-items:center;gap:14px}
-.lang{display:flex;border:1px solid currentColor;border-radius:999px;overflow:hidden;font-size:12px}
-.lang button{background:none;border:0;color:inherit;padding:6px 11px;cursor:pointer;font:inherit;letter-spacing:.08em}
-.lang button.on{background:currentColor}
-.lang button.on span{color:var(--leaf-d)}
-.nav.solid .lang button.on span{color:#fff}
-.nav:not(.solid) .lang button.on span{color:var(--leaf-d)}
 .nav .btn{padding:10px 18px}
 .nav:not(.solid) .btn-solid{background:var(--clay);color:#fff}
 @media(max-width:900px){.nav-links{display:none}.nav .btn{display:none}}
@@ -221,8 +212,7 @@ footer a:hover{opacity:1}
     <a href="#faq" data-i18n="nav_faq">FAQ</a>
   </div>
   <div class="nav-r">
-    <div class="lang"><button class="on" data-lang="en"><span>EN</span></button><button data-lang="th"><span>TH</span></button></div>
-    <a href="#enquire" class="btn btn-solid" data-i18n="nav_cta">Plan my retreat</a>
+        <a href="#enquire" class="btn btn-solid" data-i18n="nav_cta">Plan my retreat</a>
   </div>
 </nav>
 
@@ -381,47 +371,37 @@ Object.assign(ICON, {
   lux:'<path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.4-.9z"/>'
 });
 const CATS = [
- {id:'detox',ic:'detox',bg:'linear-gradient(165deg,#2b2b2b,#111)',en:['Detox & Weight Loss','Cleanses, clean-food plans and coached programs to reset body and weight.'],th:['ดีท็อกซ์และลดน้ำหนัก','ล้างพิษ อาหารคลีน และโปรแกรมมีโค้ช เพื่อรีเซ็ตร่างกายและน้ำหนัก']},
- {id:'fit',ic:'fit',bg:'linear-gradient(165deg,#3a3a3a,#1a1a1a)',en:['Fitness & Sports','Muay Thai, triathlon, tennis and personal training at sports-focused resorts.'],th:['ฟิตเนสและกีฬา','มวยไทย ไตรกีฬา เทนนิส และเทรนเนอร์ส่วนตัว ในรีสอร์ตสายกีฬา']},
- {id:'slow',ic:'slow',bg:'linear-gradient(165deg,#4a4a48,#232322)',en:['Slow Travel','Unhurried island and mountain stays that let you reconnect with nature.'],th:['ท่องเที่ยวแบบช้าๆ','พักผ่อนบนเกาะและภูเขาอย่างไม่เร่งรีบ ใกล้ชิดธรรมชาติ']},
- {id:'med',ic:'med',bg:'linear-gradient(165deg,#30302e,#0f0f0f)',en:['Medical Spas & Clinics','Doctor-led diagnostics and treatments combined with spa recovery.'],th:['เมดิคอลสปาและคลินิก','การตรวจวินิจฉัยและการรักษาโดยแพทย์ ผสานกับการฟื้นฟูแบบสปา']},
- {id:'yoga',ic:'yoga',bg:'linear-gradient(165deg,#2b2b2b,#111)',en:['Yoga & Meditation','Daily practice, breathwork and silent retreats with experienced teachers.'],th:['โยคะและสมาธิ','ฝึกทุกวัน ฝึกลมหายใจ และรีทรีตเงียบกับครูผู้มีประสบการณ์']},
- {id:'retreat',ic:'retreat',bg:'linear-gradient(165deg,#3a3a3a,#1a1a1a)',en:['Wellness Retreats','All-inclusive residential programs built around a personal health goal.'],th:['เวลเนสรีทรีต','โปรแกรมพักค้างแบบครบวงจร ออกแบบตามเป้าหมายสุขภาพของคุณ']},
- {id:'long',ic:'long',bg:'linear-gradient(165deg,#4a4a48,#232322)',en:['Anti-Aging & Longevity','Biomarker testing, regenerative therapies and long-term healthspan plans.'],th:['ชะลอวัยและลองเจวิตี้','ตรวจไบโอมาร์กเกอร์ การบำบัดฟื้นฟู และแผนสุขภาพระยะยาว']},
- {id:'day',ic:'day',bg:'linear-gradient(165deg,#30302e,#0f0f0f)',en:['Day Longevity Clinic','Check-ups, IV drips and longevity treatments without an overnight stay.'],th:['คลินิกลองเจวิตี้รายวัน','ตรวจสุขภาพ IV drip และทรีตเมนต์ลองเจวิตี้ แบบไม่ต้องค้างคืน']},
- {id:'stress',ic:'sleep',bg:'linear-gradient(165deg,#2b2b2b,#111)',en:['Stress Management & Burnout','Programs that calm the nervous system, restore sleep and rebuild energy.'],th:['จัดการความเครียดและภาวะหมดไฟ','โปรแกรมช่วยให้ระบบประสาทสงบ ฟื้นการนอน และเติมพลัง']},
- {id:'mind',ic:'mind',bg:'linear-gradient(165deg,#3a3a3a,#1a1a1a)',en:['Mental Health & Addictions','Confidential, clinically staffed residential care and recovery.'],th:['สุขภาพจิตและการเลิกสารเสพติด','การดูแลและฟื้นฟูแบบพักค้าง เป็นความลับ โดยทีมแพทย์']},
- {id:'ayur',ic:'ayur',bg:'linear-gradient(165deg,#4a4a48,#232322)',en:['Ayurveda','Dosha-based consultations, oil therapies and diet from Ayurvedic doctors.'],th:['อายุรเวท','ปรึกษาตามธาตุ การบำบัดด้วยน้ำมัน และอาหาร โดยแพทย์อายุรเวท']},
- {id:'lux',ic:'lux',bg:'linear-gradient(165deg,#30302e,#0f0f0f)',en:['Luxury Spas','Signature Thai rituals and world-class spa journeys in exceptional settings.'],th:['ลักชัวรีสปา','พิธีสปาไทยและสปาระดับโลก ในสถานที่อันงดงาม']}
+ {id:'detox',ic:'detox',bg:'linear-gradient(165deg,#2b2b2b,#111)',en:['Detox & Weight Loss','Cleanses, clean-food plans and coached programs to reset body and weight.']},
+ {id:'fit',ic:'fit',bg:'linear-gradient(165deg,#3a3a3a,#1a1a1a)',en:['Fitness & Sports','Muay Thai, triathlon, tennis and personal training at sports-focused resorts.']},
+ {id:'slow',ic:'slow',bg:'linear-gradient(165deg,#4a4a48,#232322)',en:['Slow Travel','Unhurried island and mountain stays that let you reconnect with nature.']},
+ {id:'med',ic:'med',bg:'linear-gradient(165deg,#30302e,#0f0f0f)',en:['Medical Spas & Clinics','Doctor-led diagnostics and treatments combined with spa recovery.']},
+ {id:'yoga',ic:'yoga',bg:'linear-gradient(165deg,#2b2b2b,#111)',en:['Yoga & Meditation','Daily practice, breathwork and silent retreats with experienced teachers.']},
+ {id:'retreat',ic:'retreat',bg:'linear-gradient(165deg,#3a3a3a,#1a1a1a)',en:['Wellness Retreats','All-inclusive residential programs built around a personal health goal.']},
+ {id:'long',ic:'long',bg:'linear-gradient(165deg,#4a4a48,#232322)',en:['Anti-Aging & Longevity','Biomarker testing, regenerative therapies and long-term healthspan plans.']},
+ {id:'day',ic:'day',bg:'linear-gradient(165deg,#30302e,#0f0f0f)',en:['Day Longevity Clinic','Check-ups, IV drips and longevity treatments without an overnight stay.']},
+ {id:'stress',ic:'sleep',bg:'linear-gradient(165deg,#2b2b2b,#111)',en:['Stress Management & Burnout','Programs that calm the nervous system, restore sleep and rebuild energy.']},
+ {id:'mind',ic:'mind',bg:'linear-gradient(165deg,#3a3a3a,#1a1a1a)',en:['Mental Health & Addictions','Confidential, clinically staffed residential care and recovery.']},
+ {id:'ayur',ic:'ayur',bg:'linear-gradient(165deg,#4a4a48,#232322)',en:['Ayurveda','Dosha-based consultations, oil therapies and diet from Ayurvedic doctors.']},
+ {id:'lux',ic:'lux',bg:'linear-gradient(165deg,#30302e,#0f0f0f)',en:['Luxury Spas','Signature Thai rituals and world-class spa journeys in exceptional settings.']}
 ];
 // Thailand destinations: [name, {en,th} location, region, goals[], en desc, th desc]
 const DESTS = [
- ['Chiva-Som',{en:'Hua Hin',th:'หัวหิน'},'gulf',['retreat','detox','stress','lux','yoga','ayur'],'One of Asia\'s pioneering destination spas, with tailored programs across fitness, nutrition, physiotherapy and holistic therapies.','หนึ่งในเดสติเนชันสปาผู้บุกเบิกของเอเชีย โปรแกรมเฉพาะบุคคลด้านฟิตเนส โภชนาการ กายภาพบำบัด และการบำบัดแบบองค์รวม'],
- ['Kamalaya Koh Samui',{en:'Koh Samui',th:'เกาะสมุย'},'gulf',['retreat','detox','stress','yoga','ayur','slow'],'Hillside sanctuary built around a monks\' cave, known for detox, burnout and emotional-balance programs.','สถานพักฟื้นบนเนินเขารอบถ้ำที่พระเคยใช้ปฏิบัติธรรม โดดเด่นด้านดีท็อกซ์ ภาวะหมดไฟ และสมดุลทางอารมณ์'],
- ['RAKxa Integrative Wellness',{en:'Bang Krachao, Bangkok',th:'บางกะเจ้า กรุงเทพฯ'},'central',['med','long','retreat','stress','lux'],'Integrative medical wellness in Bangkok\'s green lung, blending clinical diagnostics with Thai and holistic therapies.','เวลเนสเชิงการแพทย์แบบผสมผสานในปอดสีเขียวของกรุงเทพฯ รวมการตรวจทางคลินิกกับศาสตร์ไทยและองค์รวม'],
- ['Absolute Sanctuary',{en:'Koh Samui',th:'เกาะสมุย'},'gulf',['detox','yoga','fit','retreat'],'Moroccan-style retreat focused on detox, yoga teacher training and active wellness.','รีทรีตสไตล์โมร็อกโก เน้นดีท็อกซ์ ฝึกครูโยคะ และเวลเนสแบบแอคทีฟ'],
- ['Thanyapura Health & Sports',{en:'Thalang, Phuket',th:'ถลาง ภูเก็ต'},'andaman',['fit','detox','retreat'],'Sports resort with an Olympic-size pool, tennis, triathlon coaching and weight-loss programs.','รีสอร์ตกีฬาพร้อมสระขนาดโอลิมปิก เทนนิส โค้ชไตรกีฬา และโปรแกรมลดน้ำหนัก'],
- ['Amatara Welleisure Resort',{en:'Cape Panwa, Phuket',th:'แหลมพันวา ภูเก็ต'},'andaman',['lux','retreat','stress','slow'],'Secluded oceanfront resort with a large Thai-inspired spa and hydrotherapy.','รีสอร์ตริมทะเลสุดเงียบสงบ พร้อมสปาสไตล์ไทยขนาดใหญ่และไฮโดรเทอราพี'],
- ['Six Senses Yao Noi',{en:'Koh Yao Noi, Phang Nga',th:'เกาะยาวน้อย พังงา'},'andaman',['slow','lux','yoga','stress'],'Hilltop pool villas over Phang Nga Bay with sleep and wellness screening programs.','พูลวิลล่าบนเนินเขาเหนืออ่าวพังงา พร้อมโปรแกรมการนอนและตรวจคัดกรองสุขภาพ'],
- ['Banyan Tree Phuket',{en:'Laguna, Phuket',th:'ลากูน่า ภูเก็ต'},'andaman',['lux','slow','retreat'],'Pool-villa resort known for its signature spa and wellbeing sanctuary.','รีสอร์ตพูลวิลล่าที่มีชื่อเสียงด้านสปาซิกเนเจอร์และพื้นที่เวลเนส'],
- ['Rosewood Phuket',{en:'Emerald Bay, Patong',th:'อ่าวมรกต ป่าตอง'},'andaman',['lux','slow','yoga'],'Beachfront estate whose Asaya spa pairs treatments with movement and nutrition.','รีสอร์ตริมหาดที่สปา Asaya ผสานทรีตเมนต์กับการเคลื่อนไหวและโภชนาการ'],
- ['Four Seasons Chiang Mai',{en:'Mae Rim, Chiang Mai',th:'แม่ริม เชียงใหม่'},'north',['slow','lux','yoga'],'Rice-terrace valley retreat with Lanna-inspired spa rituals.','รีสอร์ตกลางหุบเขานาขั้นบันได พร้อมพิธีสปาแรงบันดาลใจจากล้านนา'],
- ['The Dawn Wellness Centre',{en:'Chiang Mai',th:'เชียงใหม่'},'north',['mind','stress'],'Residential mental-health and addiction treatment in a riverside setting.','ศูนย์บำบัดสุขภาพจิตและการเลิกสารเสพติดแบบพักค้าง ริมแม่น้ำ'],
- ['BDMS Wellness Clinic',{en:'Ploenchit, Bangkok',th:'เพลินจิต กรุงเทพฯ'},'central',['day','long','med'],'Day clinic in central Bangkok for longevity check-ups, IV therapy and preventive medicine.','คลินิกรายวันใจกลางกรุงเทพฯ สำหรับตรวจลองเจวิตี้ IV therapy และเวชศาสตร์ป้องกัน']
+ ['Chiva-Som',{en:'Hua Hin'},'gulf',['retreat','detox','stress','lux','yoga','ayur'],'One of Asia\'s pioneering destination spas, with tailored programs across fitness, nutrition, physiotherapy and holistic therapies.'],
+ ['Kamalaya Koh Samui',{en:'Koh Samui'},'gulf',['retreat','detox','stress','yoga','ayur','slow'],'Hillside sanctuary built around a monks\' cave, known for detox, burnout and emotional-balance programs.'],
+ ['RAKxa Integrative Wellness',{en:'Bang Krachao, Bangkok'},'central',['med','long','retreat','stress','lux'],'Integrative medical wellness in Bangkok\'s green lung, blending clinical diagnostics with Thai and holistic therapies.'],
+ ['Absolute Sanctuary',{en:'Koh Samui'},'gulf',['detox','yoga','fit','retreat'],'Moroccan-style retreat focused on detox, yoga teacher training and active wellness.'],
+ ['Thanyapura Health & Sports',{en:'Thalang, Phuket'},'andaman',['fit','detox','retreat'],'Sports resort with an Olympic-size pool, tennis, triathlon coaching and weight-loss programs.'],
+ ['Amatara Welleisure Resort',{en:'Cape Panwa, Phuket'},'andaman',['lux','retreat','stress','slow'],'Secluded oceanfront resort with a large Thai-inspired spa and hydrotherapy.'],
+ ['Six Senses Yao Noi',{en:'Koh Yao Noi, Phang Nga'},'andaman',['slow','lux','yoga','stress'],'Hilltop pool villas over Phang Nga Bay with sleep and wellness screening programs.'],
+ ['Banyan Tree Phuket',{en:'Laguna, Phuket'},'andaman',['lux','slow','retreat'],'Pool-villa resort known for its signature spa and wellbeing sanctuary.'],
+ ['Rosewood Phuket',{en:'Emerald Bay, Patong'},'andaman',['lux','slow','yoga'],'Beachfront estate whose Asaya spa pairs treatments with movement and nutrition.'],
+ ['Four Seasons Chiang Mai',{en:'Mae Rim, Chiang Mai'},'north',['slow','lux','yoga'],'Rice-terrace valley retreat with Lanna-inspired spa rituals.'],
+ ['The Dawn Wellness Centre',{en:'Chiang Mai'},'north',['mind','stress'],'Residential mental-health and addiction treatment in a riverside setting.'],
+ ['BDMS Wellness Clinic',{en:'Ploenchit, Bangkok'},'central',['day','long','med'],'Day clinic in central Bangkok for longevity check-ups, IV therapy and preventive medicine.']
 ];
-const REGIONS = {all:{en:'All Thailand',th:'ทั่วไทย'},andaman:{en:'Phuket & Andaman',th:'ภูเก็ตและอันดามัน'},gulf:{en:'Samui & Gulf',th:'สมุยและอ่าวไทย'},central:{en:'Bangkok',th:'กรุงเทพฯ'},north:{en:'Chiang Mai & North',th:'เชียงใหม่และภาคเหนือ'}};
+const REGIONS = {all:{en:'All Thailand'},andaman:{en:'Phuket & Andaman'},gulf:{en:'Samui & Gulf'},central:{en:'Bangkok'},north:{en:'Chiang Mai & North'}};
 const T = {
- en:{nav_cat:'Wellness Goal',nav_prog:'Thailand',nav_how:'How it works',nav_faq:'FAQ',nav_cta:'Plan my retreat',all:'All goals',dests:'destinations',view:'View destinations',enquire:'Enquire',on_req:'Price on request',none:'No destination matches this goal in this region yet — ask us, we arrange more.'},
- th:{nav_cat:'เป้าหมายสุขภาพ',nav_prog:'ประเทศไทย',nav_how:'ขั้นตอน',nav_faq:'คำถาม',nav_cta:'วางแผนรีทรีต',all:'ทุกเป้าหมาย',dests:'จุดหมาย',view:'ดูจุดหมาย',enquire:'สอบถาม',on_req:'สอบถามราคา',none:'ยังไม่มีจุดหมายที่ตรงกับเป้าหมายนี้ในภูมิภาคนี้ สอบถามเราได้ เรามีตัวเลือกเพิ่มเติม',
- hero_eye:'เวลเนส · ประเทศไทย',hero_h:'ค้นพบความ<em>สบาย</em>ของคุณ',hero_p:'Sabai Retreat ออกแบบเส้นทางเวลเนสเฉพาะบุคคลทั่วประเทศไทย ตั้งแต่ภูเก็ต เกาะสมุย ไปจนถึงกรุงเทพฯ และเชียงใหม่ เลือกเป้าหมายสุขภาพของคุณ เราจับคู่กับสถานที่หรือคลินิกที่ใช่ และดูแลทุกรายละเอียดให้',hero_b1:'สำรวจเวลเนส',hero_b2:'คุยกับโฮสต์เวลเนส',st1:'เป้าหมายสุขภาพ',st2:'จุดหมายในประเทศไทย',st3:'โฮสต์ส่วนตัวทาง WhatsApp',
- in_eye:'วิถีแห่งความสบาย',in_h:'เวลเนสที่เหมาะกับ<em>คุณ</em> ไม่ใช่โบรชัวร์',in_p1:'คำว่า "สบาย" คือความรู้สึกผ่อนคลาย ร่างกายเบาสบาย จิตใจสงบ ทุกเส้นทางของ Sabai Retreat ถูกสร้างขึ้นเพื่อพาคุณไปถึงจุดนั้น',in_p2:'บอกเราถึงเป้าหมาย วันเดินทาง และไลฟ์สไตล์ของคุณ เราจะคัดโปรแกรมที่เหมาะ อธิบายความแตกต่างอย่างตรงไปตรงมา และจองทุกอย่างให้ ทั้งทรีตเมนต์ ที่พัก รถรับส่ง และอาหาร',p1h:'คัดสรร',p1p:'เฉพาะสถานที่และผู้เชี่ยวชาญที่เราไปมาแล้วและไว้วางใจ',p2h:'เฉพาะตัว',p2p:'ทุกแผนการเดินทางสร้างจากเป้าหมายและจังหวะของคุณ',p3h:'ไร้กังวล',p3p:'โฮสต์คนเดียว แชตเดียว จัดการให้ครบ',
- cat_eye:'เป้าหมายสุขภาพ',cat_h:'เลือก<em>เป้าหมายสุขภาพ</em>ของคุณ',cat_p:'สิบสองวิธีในการฟื้นฟู เลือกเป้าหมายเพื่อดูจุดหมายในประเทศไทยที่เชี่ยวชาญด้านนั้น',
- pr_eye:'จุดหมาย · ประเทศไทย',pr_h:'เวลเนสใน<em>ประเทศไทย</em>',pr_p:'กรองตามภูมิภาคและเป้าหมายสุขภาพ ทุกการเข้าพักปรับได้ทั้งระยะเวลา ทรีตเมนต์ และประเภทห้อง',
- how_eye:'ขั้นตอน',how_h:'จากข้อความแรกสู่<em style="color:#f1d7b8">การพักผ่อนอย่างลึกซึ้ง</em>',s1h:'บอกเป้าหมาย',s1p:'แชตสั้นๆ หรือกรอกฟอร์ม ว่าอยากรู้สึกอย่างไร วันเดินทาง และงบประมาณ',s2h:'รับข้อเสนอ',s2p:'ภายใน 24 ชั่วโมง รับ 2–3 ตัวเลือกพร้อมราคาที่ชัดเจน',s3h:'เราจองทุกอย่าง',s3p:'ทรีตเมนต์ ที่พัก รถรับส่ง และอาหารพิเศษ ยืนยันในแผนเดียว',s4h:'โฮสต์อยู่ใกล้คุณเสมอ',s4p:'โฮสต์ส่วนตัวทาง WhatsApp สำหรับการเปลี่ยนแปลงและบริการเสริม ก่อนและระหว่างการเข้าพัก',
- ds_eye:'จุดหมายของเรา',ds_h:'ภูเก็ตและ<em>ที่อื่นๆ</em>',d1e:'ฝั่งตะวันตก',d1h:'สถานพักผ่อนริมหาด',d1p:'สปารีสอร์ตชมพระอาทิตย์ตกแถวกมลา สุรินทร์ และบางเทา เหมาะกับสปา โยคะ และโปรแกรมการนอน',d2e:'เนินเขาและทางใต้',d2h:'ศูนย์ฝึกและดีท็อกซ์',d2p:'ค่ายฟิตเนสย่านฉลองและราไวย์ ครัวอาหารคลีน และศูนย์ดีท็อกซ์โดยเฉพาะ',d3e:'วิลล่าของคุณ',d3h:'เวลเนสถึงที่พัก',d3p:'นักบำบัด เทรนเนอร์ เชฟ และพยาบาล IV มาหาคุณถึงที่ เป็นส่วนตัวที่สุด',
- fq_eye:'ข้อควรรู้',fq_h:'คำถาม<em>ที่พบบ่อย</em>',q1:'รีทรีตราคาเท่าไร?',a1:'ขึ้นอยู่กับสถานที่ ระยะเวลา และทรีตเมนต์ ประสบการณ์รายวันเริ่มต้นไม่กี่พันบาท ส่วนโปรแกรมพักค้างจะเสนอราคาเป็นรายบุคคล ทุกข้อเสนอแสดงราคารวมชัดเจนก่อนยืนยัน',q2:'รวมหลายหมวดได้ไหม?',a2:'ได้ แขกส่วนใหญ่ก็ทำเช่นนั้น เช่น มวยไทยตอนเช้า สปาตอนบ่าย และแผนอาหารคลีน เราจัดเป็นแผนเดียว',q3:'โปรแกรมการแพทย์มีแพทย์ดูแลไหม?',a3:'โปรแกรมการแพทย์และลองเจวิตี้จัดในคลินิกและโรงพยาบาลที่ได้รับใบอนุญาต มีการปรึกษาแพทย์ก่อนทุกการรักษา เราดูแลการจอง ส่วนการตัดสินใจทางการแพทย์เป็นของแพทย์เสมอ',q4:'ทำทรีตเมนต์ที่วิลล่าได้ไหม?',a4:'นวด โยคะ เทรนเนอร์ส่วนตัว เชฟส่วนตัว และการบำบัดหลายอย่าง สามารถให้บริการที่วิลล่าหรือคอนโดของคุณได้',q5:'ควรจองล่วงหน้านานแค่ไหน?',a5:'2–4 สัปดาห์กำลังดี โดยเฉพาะช่วงไฮซีซัน (พ.ย.–เม.ย.) แจ้งล่วงหน้าสั้นกว่านั้นก็มักทำได้ สอบถามได้เลย',
- eq_eye:'เริ่มต้นการเดินทาง',eq_h:'มาวางแผน<em>รีทรีต</em>ของคุณ',eq_p:'เล่าให้เราฟังสักนิดว่าคุณกำลังมองหาอะไร โฮสต์เวลเนสจะตอบกลับภายใน 24 ชั่วโมง พร้อมตัวเลือกเฉพาะคุณ',f_name:'ชื่อ',f_contact:'อีเมลหรือ WhatsApp',f_cat:'เป้าหมายสุขภาพ',f_guests:'จำนวนผู้เข้าพัก',f_from:'วันมาถึง',f_to:'วันเดินทางกลับ',f_msg:'เป้าหมายของคุณ',f_msg_ph:'เช่น นอนหลับดีขึ้น ลด 3 กก. สัปดาห์สปาเงียบๆ…',f_wa:'ส่งทาง WhatsApp',f_mail:'ส่งทางอีเมล',
- ft_p:'เส้นทางเวลเนสเฉพาะบุคคลทั่วประเทศไทย ดูแลด้วยใจ',ft_c:'เป้าหมายสุขภาพ',ft_k:'ติดต่อ',ft_d:'บริการเวลเนสไม่ใช่สิ่งทดแทนคำแนะนำทางการแพทย์'}
+ en:{nav_cat:'Wellness Goal',nav_prog:'Thailand',nav_how:'How it works',nav_faq:'FAQ',nav_cta:'Plan my retreat',all:'All goals',dests:'destinations',view:'View destinations',enquire:'Enquire',on_req:'Price on request',none:'No destination matches this goal in this region yet — ask us, we arrange more.'}
 };
 let lang = 'en', active = 'all';
 const EN = {}; // cache of original English text
@@ -457,13 +437,13 @@ function renderProgs(){
    <article class="prog">
      <div class="prog-top" style="background:${main.bg}"><span class="tag">📍 ${d[1][lang]}</span><span style="opacity:.85;width:30px">${svg(main.ic)}</span></div>
      <div class="prog-body">
-       <h3>${d[0]}</h3><p>${lang==='th'?d[5]:d[4]}</p>
+       <h3>${d[0]}</h3><p>${d[4]}</p>
        <div class="tags">${d[3].map(g=>`<button class="gtag ${g===active?'on':''}" data-g="${g}">${catOf(g)[lang][0]}</button>`).join('')}</div>
        <div class="prog-foot"><div class="price">${REGIONS[d[2]][lang]}<b>${tr('on_req')}</b></div>
        <a class="btn btn-solid" href="#enquire" data-prog="${d[0]}">${tr('enquire')}</a></div>
      </div></article>`}).join('') : `<p style="color:var(--mute)">${tr('none')}</p>`;
   progGrid.querySelectorAll('.gtag').forEach(b=>b.onclick=()=>{active=b.dataset.g;renderProgs();});
-  progGrid.querySelectorAll('[data-prog]').forEach(a=>a.onclick=()=>{if(active!=='all')f_cat.value=catOf(active)[lang][0];f_msg.value=(lang==='th'?'สนใจ: ':'Interested in: ')+a.dataset.prog+'\n';});
+  progGrid.querySelectorAll('[data-prog]').forEach(a=>a.onclick=()=>{if(active!=='all')f_cat.value=catOf(active)[lang][0];f_msg.value='Interested in: '+a.dataset.prog+'\n';});
 }
 function applyLang(l){
   lang=l; document.documentElement.lang=l;
@@ -472,9 +452,7 @@ function applyLang(l){
   document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=tr(e.dataset.i18nHtml));
   document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=tr(e.dataset.i18nPh));
   renderCats(); renderProgs();
-  try{localStorage.setItem('sabai_lang',l)}catch(e){}
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
 
 let act='wa';
 enqForm.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act=b.dataset.act);
@@ -490,8 +468,7 @@ addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-let saved='en';try{saved=localStorage.getItem('sabai_lang')||'en'}catch(e){}
-applyLang(saved);
+applyLang('en');
 </script>
 </body>
 </html>
