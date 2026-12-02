@@ -32,6 +32,7 @@
     '<a class="btn light" href="https://line.me/R/ti/p/' + encodeURIComponent(ct.line) + '" target="_blank" rel="noopener">LINE ' + esc(ct.line) + "</a>" +
     '<a class="btn light" href="mailto:' + ct.email + '">' + esc(ct.email) + "</a>";
   $("yr").textContent = new Date().getFullYear();
+  $("co").textContent = C.company.name;
   $("bagHint").textContent = C.extras.bagsIncludedPerPax + " per person included";
   $("petHint").textContent = fmt(C.extras.pet) + " each";
 
@@ -64,7 +65,7 @@
     var svc = f.querySelector("input[name=service]:checked");
     return {
       service: svc ? svc.value : "", airport: f.airport.value, flightNo: f.flightNo.value, date: f.date.value, time: f.time.value,
-      route: f.route.value, adults: counts.adults, children: counts.children, infants: counts.infants, bags: counts.bags, pets: counts.pets,
+      route: f.route.value, retFlightNo: f.retFlightNo.value, retDate: f.retDate.value, retTime: f.retTime.value, adults: counts.adults, children: counts.children, infants: counts.infants, bags: counts.bags, pets: counts.pets,
       name: f.name.value, email: f.email.value, phone: f.phone.value, hotel: f.hotel.value, notes: f.notes.value
     };
   }
@@ -73,13 +74,18 @@
     Object.keys(counts).forEach(function (k) { $(k).textContent = counts[k]; });
     var d = data(), q = DBC.quote(d);
     var svc = C.services.filter(function (s) { return s.id === d.service; })[0];
-    var isArr = d.service === "arrival";
+    var isArr = d.service === "arrival" || d.service === "combo";
+    var rt = !!(svc && svc.roundTrip);
+    $("retLeg").hidden = !rt;
+    ["retFlightNo", "retDate", "retTime"].forEach(function (k) { $(k).required = rt; });
+    if (d.date) $("retDate").min = d.date;
     $("dateLbl").textContent = isArr ? "Landing date" : "Departure date";
     $("timeLbl").textContent = isArr ? "Landing time" : "Departure time";
     $("flightLbl").textContent = svc ? svc.flightLabel : "Flight number";
     var ap = C.airports.filter(function (a) { return a.code === d.airport; })[0];
     $("sumMeta").innerHTML = svc ? esc(svc.name) + "<br>" + (ap ? esc(ap.city) + " (" + ap.code + ")" : "Airport —") +
-      (d.date ? " · " + esc(d.date) : "") + (d.time ? " " + esc(d.time) : "") + (d.flightNo ? " · " + esc(d.flightNo.toUpperCase()) : "") : "Choose a service to begin.";
+      (d.date ? " · " + esc(d.date) : "") + (d.time ? " " + esc(d.time) : "") + (d.flightNo ? " · " + esc(d.flightNo.toUpperCase()) : "") +
+      (rt && d.retDate ? "<br>Return " + esc(d.retDate) + " " + esc(d.retTime) + " · " + esc(d.retFlightNo.toUpperCase()) : "") : "Choose a service to begin.";
     if (!q.ok) { $("sumLines").innerHTML = ""; $("sumTotal").textContent = fmt(0); return; }
     $("sumLines").innerHTML = q.lines.map(function (l) {
       return "<tr><td>" + esc(l.label.replace(svc.name + " — ", "")) + " × " + l.qty + "</td><td>" + (l.amount ? fmt(l.amount) : "Free") + "</td></tr>";

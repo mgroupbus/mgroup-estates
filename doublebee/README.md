@@ -5,9 +5,9 @@
 
 ## โครงสร้าง
 ```
-public/                 หน้าเว็บ (index, success, terms)
+public/                 หน้าเว็บ (index, success, track = ลูกค้าเช็คสถานะการจอง, terms)
 public/js/pricing.js    ★ บริการ / ราคา / สนามบิน / เบอร์ติดต่อ — แก้ที่ไฟล์นี้ไฟล์เดียว
-netlify/functions/      checkout (เปิดหน้าจ่ายเงิน), stripe-webhook (ส่งอีเมล), booking (หน้า success)
+netlify/functions/      checkout (เปิดหน้าจ่ายเงิน), stripe-webhook (ส่งอีเมล), booking (หน้า success), track (ค้นหาการจอง)
 test/run.js             npm test — ทดสอบราคา การตรวจข้อมูล การจ่ายเงิน และอีเมล (ไม่ต้องต่อเน็ต)
 ```
 เซิร์ฟเวอร์คำนวณราคาใหม่เองทุกครั้ง ลูกค้าแก้ราคาจากหน้าเว็บไม่ได้
@@ -29,7 +29,11 @@ test/run.js             npm test — ทดสอบราคา การตร
 
 ## ก่อนเปิดใช้จริง ต้องแก้
 - `public/js/pricing.js` → `contact` (อีเมล, เบอร์, WhatsApp, LINE) — ตอนนี้เป็นค่าตัวอย่าง
-- ราคาในไฟล์เดียวกัน (ตั้งไว้: Arrival/Departure ผู้ใหญ่ 2,500 เด็ก 1,600, Departure Fast Track 1,500/1,000)
+- `company.taxId` เลขผู้เสียภาษี 13 หลัก (จะแสดงในอีเมลยืนยัน)
+- ราคาในไฟล์เดียวกัน รวม VAT 7% แล้ว (ตั้งไว้: Arrival/Departure ผู้ใหญ่ 2,500 เด็ก 1,600, Round Trip 4,800/3,000, Departure Fast Track 1,500/1,000)
+
+## ยกเลิก/คืนเงิน
+คืนเงินใน Stripe Dashboard → Payments → Refund แล้วหน้า Track booking จะแสดง "Cancelled · Refunded" ให้ลูกค้าเห็นเอง
 
 ## หลังลูกค้าจ่ายเงิน
 ทีมได้อีเมล `[NEW] DB-XXXXXX ...` → ส่งข้อมูลจองต่อให้ Coral (booking@coralthailand.com) ตามปกติ

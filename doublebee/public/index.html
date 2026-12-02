@@ -19,7 +19,7 @@
 <header class="hdr"><div class="wrap">
   <a class="brand" href="/"><img src="/img/mark.png" alt=""><span><b>DOUBLE BEE</b><small>CONCIERGE</small></span></a>
   <nav class="nav">
-    <a href="#services">Services</a><a href="#how">How it works</a><a href="#airports">Airports</a><a href="#faq">FAQ</a>
+    <a href="#services">Services</a><a href="#how">How it works</a><a href="#airports">Airports</a><a href="#faq">FAQ</a><a href="/track">Track booking</a>
     <a class="btn" href="#book">Book now</a>
   </nav>
 </div></header>
@@ -40,7 +40,7 @@
 
 <section id="services"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Services</span><h2>Choose your welcome</h2>
-  <p>Fixed prices per person. Children 2–11 at a reduced rate, infants under 2 travel free.</p></div>
+  <p>Fixed prices per person, VAT included. Children 2–11 at a reduced rate, infants under 2 travel free.</p></div>
   <div class="svc-grid" id="svcGrid"></div>
 </div></section>
 
@@ -75,6 +75,14 @@
           <div><label class="f" for="date" id="dateLbl">Flight date</label><input class="i" type="date" id="date" name="date" required></div>
           <div><label class="f" for="time" id="timeLbl">Scheduled time</label><input class="i" type="time" id="time" name="time" required></div>
           <div><label class="f" for="route">Route</label><input class="i" id="route" name="route" placeholder="e.g. London – Bangkok"></div>
+        </div>
+        <div id="retLeg" hidden>
+          <p class="hint" style="margin-top:18px;color:var(--ink)"><b>Return leg: departure flight</b></p>
+          <div class="row three" style="margin-top:8px">
+            <div><label class="f" for="retFlightNo">Departure flight</label><input class="i" id="retFlightNo" name="retFlightNo" placeholder="e.g. TG916" autocomplete="off"></div>
+            <div><label class="f" for="retDate">Departure date</label><input class="i" type="date" id="retDate" name="retDate"></div>
+            <div><label class="f" for="retTime">Departure time</label><input class="i" type="time" id="retTime" name="retTime"></div>
+          </div>
         </div>
         <p class="hint">Local Thai time, as printed on your ticket.</p>
       </div>
@@ -112,7 +120,7 @@
       <div class="tot"><span>Total</span><b id="sumTotal">THB 0</b></div>
       <button class="btn" id="payBtn" type="submit">Pay &amp; confirm</button>
       <div class="err" id="err" role="alert"></div>
-      <p class="secure">🔒 Secure payment by Stripe · Card · Apple Pay · Google Pay · PromptPay</p>
+      <p class="secure">Prices include 7% VAT<br>🔒 Secure payment by Stripe · Card · Apple Pay · Google Pay · PromptPay</p>
     </aside>
   </form>
 </div></section>
@@ -131,7 +139,10 @@
     <details><summary>How much luggage is included?</summary><p>Porter service covers 2 bags per passenger. Extra or oversize bags (over 56×36×23 cm) are THB 200 each and are added to your total when you book.</p></details>
     <details><summary>What is not included?</summary><p>Airline check-in rules, customs inspection, baggage packing and VAT refunds remain the passenger's responsibility. Our team assists wherever we can. Lounge access is not included.</p></details>
     <details><summary>Can I cancel or change?</summary><p>Free changes and cancellation up to 24 hours before the flight: reply to your confirmation e-mail. Within 24 hours the full fee is charged, and no-shows are non-refundable.</p></details>
-    <details><summary>Do I need the TDAC?</summary><p>Yes. All foreign passengers must complete the Thailand Digital Arrival Card online before arrival.</p></details>
+    <details><summary>Do I need the TDAC?</summary><p>Yes. Most foreign passengers must complete the free Thailand Digital Arrival Card on the official immigration website (tdac.immigration.go.th), usually within 72 hours before arrival. We don't submit it for you.</p></details>
+    <details><summary>Is Visa on Arrival included?</summary><p>No. Visa on Arrival is a separate immigration desk and fee. Your host meets you and continues the service once your visa is issued, so allow extra time.</p></details>
+    <details><summary>How do I check my booking?</summary><p>Use <a href="/track">Track booking</a> with your booking ID (DB-XXXXXX) and e-mail, or reply to your confirmation e-mail.</p></details>
+    <details><summary>Travelling with a group?</summary><p>For six or more passengers, message us on WhatsApp or LINE and we'll coordinate names and payment in one thread.</p></details>
   </div>
 </div></section>
 
@@ -144,7 +155,7 @@
 
 <footer><div class="wrap">
   <img src="/img/logo.png" alt="Double Bee">
-  <div>© <span id="yr"></span> Double Bee Concierge <a href="/terms">Terms</a><a href="#book">Book</a></div>
+  <div>© <span id="yr"></span> Double Bee Concierge · <span id="co"></span><a href="/terms">Terms</a><a href="/track">Track booking</a></div>
 </div></footer>
 
 <script src="/js/pricing.js"></script>

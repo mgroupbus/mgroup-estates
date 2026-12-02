@@ -2,7 +2,10 @@
 // everything that ends up on the invoice is re-checked and re-priced here.
 const { CONFIG, quote } = require("../../../public/js/pricing.js");
 
+const FLIGHT_RE = /^[A-Z0-9]{2}\d{1,5}[A-Z]?$/;
 const TH_OFFSET_MIN = 7 * 60; // Thailand is UTC+7, no DST
+
+const count = (v) => Math.max(0, parseInt(v, 10) || 0);
 
 function clean(v, max) {
   return String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, max);
@@ -27,13 +30,23 @@ function validate(body, now = new Date()) {
   if (!airport) return { ok: false, error: "Please choose an airport." };
 
   const flightNo = clean(b.flightNo, 12).toUpperCase().replace(/\s+/g, "");
-  if (!/^[A-Z0-9]{2}\d{1,5}[A-Z]?$/.test(flightNo)) return { ok: false, error: "Please enter a valid flight number (e.g. TG915)." };
+  if (!FLIGHT_RE.test(flightNo)) return { ok: false, error: "Please enter a valid flight number (e.g. TG915)." };
 
   const flightAt = thaiToDate(b.date, b.time);
   if (!flightAt) return { ok: false, error: "Please enter the flight date and time." };
   if (flightAt - now < CONFIG.minHoursAhead * 3600e3)
     return { ok: false, error: `Bookings must be made at least ${CONFIG.minHoursAhead} hours before the flight. Please contact us for urgent requests.` };
   if (flightAt - now > 365 * 864e5) return { ok: false, error: "Bookings open up to 12 months ahead." };
+
+  let ret = { retFlightNo: "", retDate: "", retTime: "" };
+  if (q.service.roundTrip) {
+    const rf = clean(b.retFlightNo, 12).toUpperCase().replace(/\s+/g, "");
+    if (!FLIGHT_RE.test(rf)) return { ok: false, error: "Please enter a valid departure flight number for the return leg." };
+    const retAt = thaiToDate(b.retDate, b.retTime);
+    if (!retAt) return { ok: false, error: "Please enter the departure date and time for the return leg." };
+    if (retAt <= flightAt) return { ok: false, error: "The departure flight must be after the arrival flight." };
+    ret = { retFlightNo: rf, retDate: b.retDate, retTime: b.retTime };
+  }
 
   const name = clean(b.name, 80);
   const email = clean(b.email, 120).toLowerCase();
@@ -54,11 +67,12 @@ function validate(body, now = new Date()) {
       time: b.time,
       flightNo,
       route: clean(b.route, 80),
-      adults: +b.adults || 0,
-      children: +b.children || 0,
-      infants: +b.infants || 0,
-      bags: +b.bags || 0,
-      pets: +b.pets || 0,
+      ...ret,
+      adults: count(b.adults),
+      children: count(b.children),
+      infants: count(b.infants),
+      bags: count(b.bags),
+      pets: count(b.pets),
       name,
       email,
       phone,
@@ -91,6 +105,7 @@ function fromMetadata(m) {
     service: m.service, serviceName: m.serviceName,
     airport: m.airport, airportName: m.airportName,
     date: m.date, time: m.time, flightNo: m.flightNo, route: m.route || "",
+    retFlightNo: m.retFlightNo || "", retDate: m.retDate || "", retTime: m.retTime || "",
     adults: n("adults"), children: n("children"), infants: n("infants"), bags: n("bags"), pets: n("pets"),
     name: m.name, email: m.email, phone: m.phone, hotel: m.hotel || "", notes: m.notes || "",
     total: n("total")

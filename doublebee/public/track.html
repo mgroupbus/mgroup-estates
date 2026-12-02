@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track your booking — Double Bee Concierge</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head><body>
+<header class="hdr"><div class="wrap"><a class="brand" href="/"><img src="/img/mark.png" alt=""><span><b>DOUBLE BEE</b><small>CONCIERGE</small></span></a>
+<nav class="nav"><a class="btn" href="/#book">Book now</a></nav></div></header>
+<main class="result"><div class="wrap"><div class="card" id="box" style="text-align:left">
+  <span class="eyebrow">Track booking</span><h2>Find your booking</h2>
+  <p class="hint">Enter the booking ID from your confirmation e-mail and the e-mail address you booked with.</p>
+  <form id="tf" novalidate>
+    <div class="row"><div><label class="f" for="bid">Booking ID</label><input class="i" id="bid" placeholder="DB-XXXXXX" autocomplete="off" required></div>
+    <div><label class="f" for="bem">E-mail</label><input class="i" type="email" id="bem" autocomplete="email" required></div></div>
+    <button class="btn" style="margin-top:20px" id="tb">Find booking</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <div id="res"></div>
+</div></div></main>
+<footer><div class="wrap"><img src="/img/logo.png" alt="Double Bee"><div>© Double Bee Concierge <a href="/terms">Terms</a><a href="/">Home</a></div></div></footer>
+<script src="/js/pricing.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, C=DBC.CONFIG.contact;
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var q=new URLSearchParams(location.search); if(q.get("id")) $("bid").value=q.get("id");
+  var LBL={confirmed:"Confirmed · Paid",processing:"Payment processing",unpaid:"Not paid",cancelled:"Cancelled · Refunded"};
+  $("tf").addEventListener("submit",function(e){
+    e.preventDefault(); var er=$("err"); er.classList.remove("on"); $("res").innerHTML="";
+    var id=$("bid").value.trim(), em=$("bem").value.trim();
+    if(!id||!em){er.textContent="Please enter both the booking ID and e-mail.";er.classList.add("on");return;}
+    $("tb").disabled=true;
+    fetch("/api/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,email:em})})
+      .then(function(r){return r.json()}).then(function(b){
+        $("tb").disabled=false;
+        if(b.error){er.textContent=b.error;er.classList.add("on");return;}
+        var pax=b.adults+" adult(s)"+(b.children?", "+b.children+" child(ren)":"")+(b.infants?", "+b.infants+" infant(s)":"");
+        $("res").innerHTML='<table><tr><td>Status</td><td><b style="color:var(--gold)">'+esc(LBL[b.status]||b.status)+'</b></td></tr>'+
+          '<tr><td>Booking ID</td><td>'+esc(b.id)+'</td></tr><tr><td>Name</td><td>'+esc(b.name)+'</td></tr><tr><td>Service</td><td>'+esc(b.serviceName)+'</td></tr>'+
+          '<tr><td>Airport</td><td>'+esc(b.airportName)+' ('+esc(b.airport)+')</td></tr><tr><td>Flight</td><td>'+esc(b.flightNo)+' · '+esc(b.date)+' '+esc(b.time)+'</td></tr>'+
+          (b.retFlightNo?'<tr><td>Return flight</td><td>'+esc(b.retFlightNo)+' · '+esc(b.retDate)+' '+esc(b.retTime)+'</td></tr>':'')+
+          '<tr><td>Passengers</td><td>'+esc(pax)+'</td></tr><tr><td>Luggage</td><td>'+esc(b.bags)+'</td></tr><tr><td>Total</td><td>'+DBC.fmt(b.total)+'</td></tr></table>'+
+          '<p class="hint">Need to change something? WhatsApp <a href="https://wa.me/'+C.whatsapp+'">'+esc(C.phone)+'</a> or reply to your confirmation e-mail.</p>';
+      }).catch(function(){$("tb").disabled=false;er.textContent="Connection problem, please try again.";er.classList.add("on");});
+  });
+})();
+</script></body></html>

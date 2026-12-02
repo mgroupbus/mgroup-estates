@@ -9,6 +9,12 @@
 (function (root) {
   var CONFIG = {
     brand: "Double Bee Concierge",
+    company: {
+      name: "M GROUP BUSINESS CO., LTD",
+      addr: "63/202 Thepkasattri Road, Kohkaew, Muang, Phuket 83000",
+      taxId: "" // >>> EDIT: add your 13-digit tax ID to show it on receipts
+    },
+    vatRate: 0.07, // prices below INCLUDE 7% VAT; e-mails show the split
     // >>> EDIT: your real contact details (shown on the site and in emails)
     contact: {
       email: "booking@doublebeeconcierge.com",
@@ -54,6 +60,24 @@
           "Check-in assistance (subject to airline rules)",
           "Fast-track immigration & security",
           "Escort toward your gate"
+        ]
+      },
+      {
+        id: "combo",
+        name: "VIP Round Trip",
+        nameTh: "บริการ VIP ไป-กลับ",
+        scope: "Arrival + Departure",
+        adult: 4800,
+        child: 3000,
+        flightLabel: "Arrival flight",
+        roundTrip: true,
+        summary:
+          "VIP Arrival on the way in and VIP Departure on the way out — one booking, one coordinator, one payment.",
+        includes: [
+          "Everything in VIP Arrival Fast Track",
+          "Everything in VIP Departure Fast Track",
+          "One coordinator for both legs",
+          "Save THB 200 per adult vs. booking separately"
         ]
       },
       {
@@ -124,11 +148,17 @@
     return { ok: true, service: svc, lines: lines, total: total, extraBags: extraBags };
   }
 
+  /** {net, vat} of a VAT-inclusive amount */
+  function vat(total) {
+    var net = Math.round((total / (1 + CONFIG.vatRate)) * 100) / 100;
+    return { net: net, vat: Math.round((total - net) * 100) / 100 };
+  }
+
   function fmt(n) {
     return "THB " + Number(n).toLocaleString("en-US");
   }
 
-  var api = { CONFIG: CONFIG, quote: quote, fmt: fmt };
+  var api = { CONFIG: CONFIG, quote: quote, fmt: fmt, vat: vat };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.DBC = api;
 })(this);

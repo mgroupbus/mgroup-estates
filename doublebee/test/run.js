@@ -10,9 +10,10 @@ process.env.OPS_EMAIL = "ops@example.com";
 process.env.SITE_URL = "https://doublebee.example";
 
 const realStripe = require("stripe");
-let created = null;
+let created = null, lastMeta = null;
 const fake = Object.assign((key) => {
   const s = realStripe(key);
+  s.paymentIntents = { search: async ({ query }) => ({ data: query.includes(lastMeta && lastMeta.booking_id) ? [{ status: "succeeded", amount: 660000, metadata: lastMeta, latest_charge: { refunded: false } }] : [] }) };
   s.checkout = { sessions: { create: async (p) => { created = p; return { url: "https://checkout.stripe.com/c/pay/x", id: "cs_test_1" }; } } };
   return s;
 }, realStripe);
@@ -52,6 +53,26 @@ const webhook = require("../netlify/functions/stripe-webhook");
   assert.equal(sum, 660000, "charged in satang");
   assert.equal(created.metadata.airport, "HKT");
   assert.match(created.success_url, /^https:\/\/doublebee\.example\/success\?session_id=\{CHECKOUT_SESSION_ID\}$/);
+  lastMeta = created.metadata;
+
+  // round trip: needs a later departure leg; priced as combo
+  const combo = { ...good, service: "combo", date: "2027-06-01", retFlightNo: "TG916", retDate: "2027-06-10", retTime: "21:00" };
+  assert.equal(quote(combo).total, 2 * 4800 + 3000);
+  assert.ok(validate(combo).ok);
+  assert.match(validate({ ...combo, retDate: "2027-05-30" }).error, /after the arrival/);
+  assert.match(validate({ ...combo, retFlightNo: "" }).error, /return leg/);
+  assert.equal(validate({ ...good, adults: "2.9abc" }, now).booking.adults, 2);
+
+  // track booking: right id + e-mail finds it, wrong e-mail does not
+  const track = require("../netlify/functions/track");
+  let t = await track.handler({ httpMethod: "POST", body: JSON.stringify({ id: lastMeta.booking_id.toLowerCase(), email: "GUEST@example.com" }) });
+  assert.equal(t.statusCode, 200, t.body);
+  assert.equal(JSON.parse(t.body).status, "confirmed");
+  t = await track.handler({ httpMethod: "POST", body: JSON.stringify({ id: lastMeta.booking_id, email: "someone@else.com" }) });
+  assert.equal(t.statusCode, 404);
+  t = await track.handler({ httpMethod: "POST", body: JSON.stringify({ id: "x' OR 1", email: "a@b.c" }) });
+  assert.equal(t.statusCode, 422);
+
   const bad = await checkout.handler({ httpMethod: "POST", body: JSON.stringify({ ...good, adults: 0 }) });
   assert.equal(bad.statusCode, 422);
 
@@ -67,6 +88,8 @@ const webhook = require("../netlify/functions/stripe-webhook");
   assert.deepEqual(sent[0].body.to, ["guest@example.com"]);
   assert.match(sent[0].body.subject, /^Booking confirmed DB-/);
   assert.match(sent[0].body.html, /THB 6,600/);
+  assert.match(sent[0].body.html, /Incl\. VAT 7%.*THB 431\.78/s);
+  assert.match(sent[0].body.html, /M GROUP BUSINESS CO\., LTD/);
   assert.deepEqual(sent[1].body.to, ["ops@example.com"]);
   assert.match(sent[1].body.text, /Number of luggage : 6/);
   assert.ok(sent[0].opt.headers["Idempotency-Key"].endsWith("-customer"));

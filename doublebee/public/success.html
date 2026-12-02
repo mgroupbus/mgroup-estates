@@ -26,7 +26,7 @@
         '<p>A confirmation with meeting instructions has been sent to <b>'+esc(b.email)+'</b>. Please check your spam folder if it is not there in a few minutes.</p>'+
         '<table><tr><td>Booking ID</td><td><b style="color:var(--gold)">'+esc(b.id)+'</b></td></tr><tr><td>Service</td><td>'+esc(b.serviceName)+'</td></tr>'+
         '<tr><td>Airport</td><td>'+esc(b.airportName)+' ('+esc(b.airport)+')</td></tr><tr><td>Flight</td><td>'+esc(b.flightNo)+' · '+esc(b.date)+' '+esc(b.time)+'</td></tr>'+
-        '<tr><td>Passengers</td><td>'+esc(pax)+'</td></tr><tr><td>Total paid</td><td><b>'+DBC.fmt(b.total)+'</b></td></tr></table>'+
+        (b.retFlightNo?'<tr><td>Return flight</td><td>'+esc(b.retFlightNo)+' · '+esc(b.retDate)+' '+esc(b.retTime)+'</td></tr>':'')+'<tr><td>Passengers</td><td>'+esc(pax)+'</td></tr><tr><td>Total paid</td><td><b>'+DBC.fmt(b.total)+'</b></td></tr></table>'+
         '<a class="btn" href="/">Done</a>';
     }).catch(function(){ if(++tries<8) setTimeout(load,2500); else fail("Connection problem"); });
   })();

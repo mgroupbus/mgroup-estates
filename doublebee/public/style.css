@@ -58,7 +58,7 @@ section{padding:110px 0}
 .cream{background:var(--cream)}
 
 /* services */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px}
 .svc{background:#fff;border:1px solid var(--line);padding:36px 32px;display:flex;flex-direction:column;border-radius:var(--r);transition:.3s}
 .svc:hover{box-shadow:var(--shadow);border-color:var(--gold-2)}
 .svc .tag{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
@@ -67,10 +67,11 @@ section{padding:110px 0}
 .svc ul{list-style:none;padding:0;margin:8px 0 26px;font-size:.92rem}
 .svc li{padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--line)}
 .svc li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;transform:rotate(45deg);background:var(--gold)}
-.svc .price{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px}
-.svc .price b{font-family:var(--serif);font-size:2rem;font-weight:500}
+.svc .price{margin-top:auto;display:flex;flex-direction:column;gap:16px;padding-top:12px}
+.svc .price .btn{width:100%}
+.svc .price b{font-family:var(--serif);font-size:2rem;font-weight:500;white-space:nowrap}
 .svc .price small{color:var(--muted);font-size:.8rem}
-@media(max-width:960px){.svc-grid{grid-template-columns:1fr}}
+
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;counter-reset:s}
@@ -87,7 +88,7 @@ section{padding:110px 0}
 .card + .card{margin-top:22px}
 .card h3{font-size:1.35rem;display:flex;align-items:center;gap:12px}
 .card h3 span{width:28px;height:28px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font:600 .8rem/28px var(--sans);text-align:center;flex:none}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(max-width:700px){.opts{grid-template-columns:1fr}}
 .opt{position:relative;cursor:pointer}
 .opt input{position:absolute;opacity:0}

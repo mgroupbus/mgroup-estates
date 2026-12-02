@@ -15,7 +15,7 @@ exports.handler = async (event) => {
         paid: s.payment_status === "paid",
         status: s.payment_status,
         id: b.id, serviceName: b.serviceName, airport: b.airport, airportName: b.airportName,
-        date: b.date, time: b.time, flightNo: b.flightNo, name: b.name, email: b.email,
+        date: b.date, time: b.time, flightNo: b.flightNo, retFlightNo: b.retFlightNo, retDate: b.retDate, retTime: b.retTime, name: b.name, email: b.email,
         adults: b.adults, children: b.children, infants: b.infants,
         total: Math.round((s.amount_total || 0) / 100)
       })

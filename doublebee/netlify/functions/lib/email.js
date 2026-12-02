@@ -1,5 +1,5 @@
 // Confirmation e-mails (customer + operations team), sent through Resend.
-const { CONFIG, quote, fmt } = require("../../../public/js/pricing.js");
+const { CONFIG, quote, fmt, vat } = require("../../../public/js/pricing.js");
 
 const GOLD = "#A6792F";
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -25,6 +25,8 @@ function serviceNotes(service) {
     return "Our staff will welcome you with a <b>name sign at the arrival area before immigration</b>. Please switch your phone on after landing; we track your flight and will adjust to delays.";
   if (service === "departure")
     return "Please <b>call or message our hotline about 15 minutes before you reach the airport</b>. Our staff will wait at the departure drop-off holding a name sign.";
+  if (service === "combo")
+    return "<b>Arrival:</b> our staff welcome you with a name sign in the arrival area before immigration.<br><b>Departure:</b> call or message our hotline about 15 minutes before you reach the airport; your host waits at the drop-off with a name sign.";
   return "After completing airline check-in, please proceed to the <b>reception counter</b> given in your pre-arrival message. Our staff will take you through fast-track immigration.";
 }
 
@@ -47,7 +49,8 @@ ${row("Booking ID", `<span style="color:${GOLD};font-size:16px">${esc(b.id)}</sp
 ${row("Service", esc(b.serviceName))}
 ${row("Airport", esc(b.airportName) + " (" + esc(b.airport) + ")")}
 ${row("Flight", esc(b.flightNo) + (b.route ? " · " + esc(b.route) : ""))}
-${row(b.service === "arrival" ? "Landing" : "Departure", esc(niceDate(b.date)) + " · " + esc(b.time) + " (Thai time)")}
+${row(b.service === "arrival" || b.service === "combo" ? "Landing" : "Departure", esc(niceDate(b.date)) + " · " + esc(b.time) + " (Thai time)")}
+${b.retFlightNo ? row("Return flight", esc(b.retFlightNo) + " · " + esc(niceDate(b.retDate)) + " · " + esc(b.retTime) + " (Thai time)") : ""}
 ${row("Passengers", esc(paxText(b)))}
 ${row("Luggage", esc(b.bags) + " piece(s)")}
 ${b.pets ? row("Pets", esc(b.pets)) : ""}
@@ -56,7 +59,8 @@ ${b.hotel ? row("Hotel / address", esc(b.hotel)) : ""}
 ${b.notes ? row("Notes", esc(b.notes)) : ""}
 </table></td></tr>
 <tr><td style="padding:0 36px 18px"><table width="100%" style="font-size:14px;border-top:1px solid #eee3cf;border-bottom:1px solid #eee3cf;padding:8px 0">${lines}
-<tr><td style="padding:10px 0 4px;font-weight:700">Total paid</td><td style="padding:10px 0 4px;text-align:right;font-weight:700;color:${GOLD};font-size:17px">${fmt(q.total)}</td></tr></table></td></tr>
+<tr><td style="padding:10px 0 0;color:#7a7266;font-size:12px">Incl. VAT ${Math.round(CONFIG.vatRate * 100)}%</td><td style="padding:10px 0 0;text-align:right;color:#7a7266;font-size:12px">THB ${vat(q.total).vat.toLocaleString("en-US", { minimumFractionDigits: 2 })}</td></tr>
+<tr><td style="padding:4px 0 4px;font-weight:700">Total paid</td><td style="padding:10px 0 4px;text-align:right;font-weight:700;color:${GOLD};font-size:17px">${fmt(q.total)}</td></tr></table></td></tr>
 <tr><td style="padding:0 36px 8px;color:#4a443c;font-size:14px;line-height:1.6">
 <p style="background:#faf5ea;border-left:3px solid ${GOLD};padding:12px 14px;margin:0 0 16px">${serviceNotes(b.service)}</p>
 <h3 style="font-family:Georgia,serif;font-weight:normal;color:#1f1b16;margin:18px 0 6px">Before you travel</h3>
@@ -71,20 +75,22 @@ ${b.notes ? row("Notes", esc(b.notes)) : ""}
 <li>Cancellations within 24 hours of the flight are charged 100%. No-shows are non-refundable.</li></ul></td></tr>
 <tr><td style="padding:20px 36px 30px;text-align:center;font-size:13px;color:#7a7266;border-top:1px solid #eee3cf">
 Hotline / WhatsApp <a href="https://wa.me/${esc(c.whatsapp)}" style="color:${GOLD}">${esc(c.phone)}</a> · LINE ${esc(c.line)}<br>
-<a href="mailto:${esc(c.email)}" style="color:${GOLD}">${esc(c.email)}</a> · <a href="${esc(siteUrl)}" style="color:${GOLD}">${esc(siteUrl.replace(/^https?:\/\//, ""))}</a></td></tr>
+<a href="mailto:${esc(c.email)}" style="color:${GOLD}">${esc(c.email)}</a> · <a href="${esc(siteUrl)}/track?id=${esc(b.id)}" style="color:${GOLD}">View booking online</a>
+<div style="margin-top:14px;font-size:11px;color:#a39a8c">${esc(CONFIG.company.name)} · ${esc(CONFIG.company.addr)}${CONFIG.company.taxId ? " · Tax ID " + esc(CONFIG.company.taxId) : ""}</div></td></tr>
 </table></td></tr></table></body></html>`;
 
   const text = [
     `BOOKING CONFIRMED — ${b.id}`,
     `${b.serviceName} · ${b.airportName} (${b.airport})`,
     `Flight ${b.flightNo} ${b.route} — ${b.date} ${b.time} (Thai time)`,
+    b.retFlightNo ? `Return flight ${b.retFlightNo} — ${b.retDate} ${b.retTime} (Thai time)` : null,
     `Passengers: ${paxText(b)} · Luggage: ${b.bags}`,
     `Total paid: ${fmt(q.total)}`,
     "",
     "All passengers must complete the Thailand Digital Arrival Card (TDAC) before arrival.",
     "Cancellations within 24 hours of the flight are charged 100%. No-shows are non-refundable.",
     `Hotline: ${c.phone} · LINE ${c.line} · ${c.email}`
-  ].join("\n");
+  ].filter((x) => x !== null).join("\n");
 
   return { subject: `Booking confirmed ${b.id} — ${b.serviceName}, ${b.airport} ${b.date}`, html, text };
 }
@@ -107,6 +113,7 @@ function opsEmail(b, extra) {
     `Flight : ${b.flightNo}`,
     `Flight route : ${b.route || "-"}`,
     `Flight time : ${b.time}`,
+    b.retFlightNo ? `Return (departure) : ${b.retFlightNo} on ${b.retDate} at ${b.retTime}` : null,
     b.hotel ? `Hotel / address : ${b.hotel}` : null,
     b.notes ? `Notes : ${b.notes}` : null,
     "",
