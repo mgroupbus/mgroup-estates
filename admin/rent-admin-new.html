@@ -345,6 +345,28 @@
   .dvis .warn{font-size:11.5px;color:var(--red);font-weight:600;padding:9px 14px;background:#fdf3f0;
     border-top:1px solid var(--line)}
   @media(max-width:700px){.dvis .hdr,.dvis .row{grid-template-columns:1fr 54px 54px 54px;gap:5px}}
+  /* on a narrow screen the Agents table stacks, so the name is never scrolled
+     off to the left */
+  @media(max-width:760px){
+    #agTable thead{display:none}
+    #agTable,#agTable tbody,#agTable tr,#agTable td{display:block;width:100%}
+    #agTable tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+    #agTable tr:last-child{border-bottom:none}
+    #agTable td{border:none;padding:2px 0;text-align:left!important;white-space:normal}
+    #agTable td[data-l]:not([data-l=""])::before{content:attr(data-l) " ";
+      color:var(--faint);font-size:10px;letter-spacing:.07em;
+      text-transform:uppercase;font-weight:700}
+    /* the three figures read across one line rather than three */
+    #agTable td[data-l="Deals"],#agTable td[data-l="Value"],#agTable td[data-l="Commission"]{
+      display:inline-block;width:auto;margin:2px 14px 2px 0;font-weight:600}
+    #agTable td[data-l="Portal"]{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+    #agTable td[data-l="Portal"]::before{display:block;margin-bottom:5px}
+  }
+  /* the Agents table: buttons on one wrapping line, not three stacked blocks */
+  .agacts{display:flex;gap:5px;flex-wrap:wrap}
+  .agacts .rowbtn{padding:3px 8px}
+  #agRows td{padding-top:10px;padding-bottom:10px;vertical-align:middle}
+  #agRows .sub{font-size:11px;line-height:1.4}
   /* shared views: one line each, so the whole tab fits a phone screen */
   .shlist{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
   .shrow{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;
@@ -518,7 +540,7 @@
       <p style="font-size:12px;color:var(--faint);margin:-6px 0 14px">ทุก booking ต้องระบุ agency &mdash;
         ถ้าไม่มีนายหน้าให้เลือก &ldquo;Direct &mdash; MGROUP&rdquo;. A view link needs no account;
         an account lets the co-agent ask for services too.</p>
-      <div class="tablecard"><table><thead><tr><th>Agent</th><th class="num">Deals</th><th class="money">Total value</th><th class="money">Co-agent commission</th><th>Portal link &mdash; no sign-in</th></tr></thead><tbody id="agRows"><tr><td colspan="5" class="state">Loading…</td></tr></tbody></table></div>
+      <div class="tablecard"><table id="agTable"><thead><tr><th>Agent</th><th class="num">Deals</th><th class="money">Total value</th><th class="money">Co-agent commission</th><th>Portal link &mdash; no sign-in</th></tr></thead><tbody id="agRows"><tr><td colspan="5" class="state">Loading…</td></tr></tbody></table></div>
     </div>
 
     <!-- DOCUMENTS -->
@@ -960,16 +982,16 @@
       var st=stat[a.id]||{n:0,val:0,comm:0};
       var sub=a.is_direct?'bookings MGROUP took itself'
              :[a.company,a.email,a.phone].filter(Boolean).join(' · ');
-      return '<tr><td>'
+      return '<tr><td data-l="">'
         +(a.is_direct?'<b>'+esc(a.name)+'</b>'
           :'<a class="reflink" onclick="openAgentEdit(\''+a.id+'\')"><b>'+esc(a.name)+'</b></a>')
         +(sub?'<div class="sub">'+esc(sub)+'</div>':'')
         +(a.is_active===false?'<div class="sub" style="color:var(--red)">inactive</div>':'')
         +'</td>'
-        +'<td class="num">'+st.n+'</td>'
-        +'<td class="money">'+money(st.val)+'</td>'
-        +'<td class="money">'+money(st.comm)+'</td>'
-        +'<td style="white-space:nowrap">'
+        +'<td class="num" data-l="Deals">'+st.n+'</td>'
+        +'<td class="money" data-l="Value">'+money(st.val)+'</td>'
+        +'<td class="money" data-l="Commission">'+money(st.comm)+'</td>'
+        +'<td data-l="Portal">'
           +(a.is_direct?'<span class="sub">no portal</span>':agAccessCell(a))
         +'</td></tr>';
     }).join(''):'<tr><td colspan="5" class="state">No agencies yet</td></tr>';
@@ -977,25 +999,23 @@
 
   function agAccessCell(a){
     var live=agLive(a.id), lg=agLogin(a.id);
-    var link=live
-      ? '<button class="rowbtn" onclick="agCopyLink(\''+live.token+'\',this)">Copy link</button> '
-        +'<button class="rowbtn" onclick="window.open(\''+agUrl(live.token)+'\',\'_blank\')">Open</button> '
+    var b=['<button class="rowbtn" onclick="agPreview(\''+a.id+'\',this)">Portal</button>'];
+    b.push(live
+      ? '<button class="rowbtn" onclick="agCopyLink(\''+live.token+'\',this)">Copy</button>'
+        +'<button class="rowbtn" onclick="window.open(\''+agUrl(live.token)+'\',\'_blank\')">Open</button>'
         +'<button class="rowbtn" style="color:var(--red);border-color:#e6c3b8" onclick="agRevokeLink(\''+live.token+'\',this)">Revoke</button>'
-        +'<div class="sub" style="margin-top:3px">View link &middot; to '
-        +fmtD(String(live.expires_at||'').slice(0,10))+' &middot; opened '+(live.opened_count||0)+'&times;</div>'
-      : '<button class="rowbtn" onclick="agCreateLink(\''+a.id+'\',this)">Create view link</button>'
-        +'<div class="sub" style="margin-top:3px">read-only, no sign-in</div>';
-    var login=lg
-      ? '<button class="rowbtn" onclick="agSetLogin(\''+a.id+'\',this)">Change login</button> '
-        +'<button class="rowbtn" style="color:var(--red);border-color:#e6c3b8" onclick="agDelLogin(\''+a.id+'\',this)">Remove</button>'
-        +'<div class="sub" style="margin-top:3px">Account '+esc(lg.username||'')
-        +(lg.last_login?' &middot; last in '+fmtD(String(lg.last_login).slice(0,10)):' &middot; never signed in')+'</div>'
-      : '<button class="rowbtn" onclick="agSetLogin(\''+a.id+'\',this)">Create account</button>'
-        +'<div class="sub" style="margin-top:3px">can ask for services</div>';
-    return '<div style="margin-bottom:9px">'
-        +'<button class="rowbtn" onclick="agPreview(\''+a.id+'\',this)">View portal</button>'
-        +'<div class="sub" style="margin-top:3px">see it as '+esc(a.name)+' does</div></div>'
-      +'<div style="margin-bottom:9px">'+link+'</div><div>'+login+'</div>';
+      : '<button class="rowbtn" onclick="agCreateLink(\''+a.id+'\',this)">+ Link</button>');
+    b.push(lg
+      ? '<button class="rowbtn" onclick="agSetLogin(\''+a.id+'\',this)">Login</button>'
+        +'<button class="rowbtn" style="color:var(--red);border-color:#e6c3b8" onclick="agDelLogin(\''+a.id+'\',this)">&times;</button>'
+      : '<button class="rowbtn" onclick="agSetLogin(\''+a.id+'\',this)">+ Account</button>');
+    var note=[];
+    if(live)note.push('link to '+fmtD(String(live.expires_at||'').slice(0,10))
+      +' &middot; '+(live.opened_count||0)+'&times;');
+    if(lg)note.push('account '+esc(lg.username||''));
+    if(!live&&!lg)note.push('no link, no account');
+    return '<div class="agacts">'+b.join('')+'</div>'
+      +'<div class="sub" style="margin-top:4px">'+note.join(' &middot; ')+'</div>';
   }
 
   // Open an agency's portal as the admin, without having to mint a link to send
