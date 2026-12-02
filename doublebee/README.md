@@ -5,7 +5,8 @@
 
 ## โครงสร้าง
 ```
-public/                 หน้าเว็บ (index, success, track = ลูกค้าเช็คสถานะการจอง, terms)
+public/                 หน้าเว็บ (index, booking = ฟอร์มจอง 5 ขั้นตอน, success, track = ลูกค้าเช็คสถานะการจอง, terms)
+public/assets/          ดีไซน์ (base.css สีหลักอยู่ที่ --brand), รูปสนามบิน, สคริปต์หน้าเว็บ
 public/js/pricing.js    ★ บริการ / ราคา / สนามบิน / เบอร์ติดต่อ — แก้ที่ไฟล์นี้ไฟล์เดียว
 netlify/functions/      checkout (เปิดหน้าจ่ายเงิน), stripe-webhook (ส่งอีเมล), booking (หน้า success), track (ค้นหาการจอง)
 test/run.js             npm test — ทดสอบราคา การตรวจข้อมูล การจ่ายเงิน และอีเมล (ไม่ต้องต่อเน็ต)

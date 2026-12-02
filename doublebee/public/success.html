@@ -1,33 +1,37 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Booking confirmed — Double Bee Concierge</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css"></head><body>
-<header class="hdr"><div class="wrap"><a class="brand" href="/"><img src="/img/mark.png" alt=""><span><b>DOUBLE BEE</b><small>CONCIERGE</small></span></a>
-<nav class="nav"><a class="btn" href="/#book">Book now</a></nav></div></header>
-<main class="result"><div class="wrap"><div class="card" id="box">
-  <div class="tick">…</div><h2>Checking your payment…</h2><p class="hint">This takes a few seconds.</p>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/base.css"></head><body>
+<div id="navSlot"></div>
+<main class="page"><div class="shell"><div class="pcard" id="box">
+  <div class="mark-ok is-wait">…</div><h1>Checking your payment…</h1><p class="sub">This takes a few seconds.</p>
 </div></div></main>
-<footer><div class="wrap"><img src="/img/logo.png" alt="Double Bee"><div>© Double Bee Concierge <a href="/terms">Terms</a><a href="/">Home</a></div></div></footer>
+<div id="footSlot"></div>
 <script src="/js/pricing.js"></script>
+<script src="/assets/site.js"></script>
 <script>
 (function(){
-  var box=document.getElementById("box"), id=new URLSearchParams(location.search).get("session_id"), tries=0;
-  var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-  var ct=DBC.CONFIG.contact;
-  function fail(msg){box.innerHTML='<div class="tick">!</div><h2>'+esc(msg)+'</h2><p>If you were charged, your confirmation e-mail is on its way. Questions? WhatsApp <a href="https://wa.me/'+ct.whatsapp+'">'+esc(ct.phone)+'</a> or <a href="mailto:'+ct.email+'">'+esc(ct.email)+'</a>.</p><a class="btn ghost" href="/">Back to home</a>';}
+  var box=document.getElementById("box"), id=new URLSearchParams(location.search).get("session_id"), tries=0, esc=DBC.esc, ct=DBC.CONFIG.contact;
+  function rows(b){
+    var pax=b.adults+" adult(s)"+(b.children?", "+b.children+" child(ren)":"")+(b.infants?", "+b.infants+" infant(s)":"");
+    var r=[["Booking ID",b.id],["Service",b.serviceName],["Airport",b.airportName+" ("+b.airport+")"],["Flight",b.flightNo+" · "+b.date+" "+b.time]];
+    if(b.retFlightNo) r.push(["Return flight",b.retFlightNo+" · "+b.retDate+" "+b.retTime]);
+    r.push(["Guests",pax]); if(b.bags!=null) r.push(["Luggage",b.bags+" piece(s)"]); r.push(["Total",DBC.fmt(b.total)]);
+    return '<div class="kv">'+r.map(function(x){return '<div><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>'}).join("")+'</div>';
+  }
+  function fail(msg){box.innerHTML='<div class="mark-ok is-wait">!</div><h1>'+esc(msg)+'</h1><p class="sub">If you were charged, your confirmation e-mail is on its way. Questions? WhatsApp <a style="color:var(--brand)" href="https://wa.me/'+ct.whatsapp+'">'+esc(ct.phone)+'</a> or e-mail <a style="color:var(--brand)" href="mailto:'+ct.email+'">'+esc(ct.email)+'</a>.</p><a class="btn btn--ghost" href="/">Back to home</a>';}
   if(!id) return fail("No booking found");
   (function load(){
     fetch("/api/booking?session_id="+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(b){
       if(b.error) return fail("We couldn't find this booking");
       if(!b.paid){ if(++tries<8) return setTimeout(load,2500); return fail("Your payment is still processing"); }
-      var pax=b.adults+" adult(s)"+(b.children?", "+b.children+" child(ren)":"")+(b.infants?", "+b.infants+" infant(s)":"");
-      box.innerHTML='<div class="tick">✓</div><span class="eyebrow">Booking confirmed · Paid</span><h2>Thank you, '+esc(b.name)+'</h2>'+
-        '<p>A confirmation with meeting instructions has been sent to <b>'+esc(b.email)+'</b>. Please check your spam folder if it is not there in a few minutes.</p>'+
-        '<table><tr><td>Booking ID</td><td><b style="color:var(--gold)">'+esc(b.id)+'</b></td></tr><tr><td>Service</td><td>'+esc(b.serviceName)+'</td></tr>'+
-        '<tr><td>Airport</td><td>'+esc(b.airportName)+' ('+esc(b.airport)+')</td></tr><tr><td>Flight</td><td>'+esc(b.flightNo)+' · '+esc(b.date)+' '+esc(b.time)+'</td></tr>'+
-        (b.retFlightNo?'<tr><td>Return flight</td><td>'+esc(b.retFlightNo)+' · '+esc(b.retDate)+' '+esc(b.retTime)+'</td></tr>':'')+'<tr><td>Passengers</td><td>'+esc(pax)+'</td></tr><tr><td>Total paid</td><td><b>'+DBC.fmt(b.total)+'</b></td></tr></table>'+
-        '<a class="btn" href="/">Done</a>';
+      try{sessionStorage.removeItem("dbc-booking")}catch(e){}
+      box.innerHTML='<div class="mark-ok">✓</div><span class="eyebrow">Booking confirmed · Paid</span><h1>Thank you, '+esc(b.name)+'</h1>'+
+        '<p class="sub">Your confirmation and meeting instructions have been sent to <b style="color:var(--espresso);font-weight:500">'+esc(b.email)+'</b>. Please check your spam folder if it hasn\'t arrived in a few minutes.</p>'+
+        '<span class="ref">'+esc(b.id)+'</span>'+rows(b)+
+        '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/">Done</a><a class="btn btn--ghost" href="/track?id='+encodeURIComponent(b.id)+'">Track booking</a></div>';
     }).catch(function(){ if(++tries<8) setTimeout(load,2500); else fail("Connection problem"); });
   })();
 })();

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book — Double Bee Concierge</title>
+<meta name="description" content="Book VIP meet &amp; greet and fast-track immigration at Thai airports. Pay securely online and get your confirmation by e-mail.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/booking.css">
+</head>
+<body>
+
+<div id="navSlot"></div>
+
+<div class="rail">
+  <div class="rail__in" id="rail">
+    <div class="rail__step is-on"><div class="rail__dot">1</div><div class="rail__lbl">Service</div></div>
+    <div class="rail__step"><div class="rail__dot">2</div><div class="rail__lbl">Flight</div></div>
+    <div class="rail__step"><div class="rail__dot">3</div><div class="rail__lbl">Contact</div></div>
+    <div class="rail__step"><div class="rail__dot">4</div><div class="rail__lbl">Review</div></div>
+    <div class="rail__step"><div class="rail__dot">5</div><div class="rail__lbl">Payment</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══ 1 · SERVICE ══ -->
+<section class="screen is-on" data-s="1">
+  <div class="card">
+    <div class="banner" id="banner"></div>
+    <h2>Airport VIP service</h2>
+    <p class="card__sub">Pick the airport, the direction, then the package. Prices are per guest and include 7% VAT.</p>
+    <div class="facts">
+      <div class="fact"><b id="nPorts">7</b> airports</div>
+      <div class="fact"><b>06:00–24:00</b> concierge desk</div>
+      <div class="fact"><b>24 h</b> advance booking</div>
+      <div class="fact">Confirmation <b>instantly</b> by e-mail</div>
+    </div>
+
+    <span class="lbl" style="margin-top:0">Airport</span>
+    <div class="seg" id="ports"></div>
+
+    <span class="lbl">Direction</span>
+    <div class="seg" id="dirs">
+      <button type="button" data-dir="arrival"><div class="seg__t">Arrival</div><div class="seg__d">Landing</div></button>
+      <button type="button" data-dir="departure"><div class="seg__t">Departure</div><div class="seg__d">Flying out</div></button>
+      <button type="button" data-dir="round"><div class="seg__t">Round trip</div><div class="seg__d">Both legs</div></button>
+    </div>
+
+    <span class="lbl">Package: tap to open and set how many guests</span>
+    <div class="opts" id="pkgs"></div>
+
+    <div class="gtk">
+      <h4>Good to know</h4>
+      <ul>
+        <li>Free cancellation up to 24 hours before your flight</li>
+        <li>Infants under 2 travel free. Children 2–11 pay the child rate.</li>
+        <li>We watch your flight and move your host if the airline moves you</li>
+        <li class="no">Visa on Arrival, airline check-in rules and lounge access are not included</li>
+        <li class="no">International arrivals must complete the Thailand Digital Arrival Card (TDAC) before landing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 2 · FLIGHT ══ -->
+<section class="screen" data-s="2">
+  <div class="card">
+    <h2>Flight details</h2>
+    <p class="card__sub">Book at least 24 hours before the scheduled time. Times are local Thai time, as printed on your ticket.</p>
+
+    <div class="row">
+      <div><span class="lbl" style="margin-top:0" id="lFlight">Flight number</span><input class="fld" id="fFlight" placeholder="e.g. TG915" autocomplete="off"></div>
+      <div><span class="lbl" style="margin-top:0">Route</span><input class="fld" id="fRoute" placeholder="e.g. London – Bangkok"></div>
+    </div>
+    <div class="row">
+      <div><span class="lbl" id="lDate">Date</span><input class="fld" id="fDate" type="date"></div>
+      <div><span class="lbl" id="lTime">Scheduled time</span><input class="fld" id="fTime" type="time"></div>
+    </div>
+
+    <div id="leg2" hidden>
+      <span class="lbl">Return leg: departure flight</span>
+      <div class="row">
+        <div><input class="fld" id="fFlight2" placeholder="Departure flight number" autocomplete="off"></div>
+        <div class="row" style="gap:10px"><input class="fld" id="fDate2" type="date" aria-label="Departure date"><input class="fld" id="fTime2" type="time" aria-label="Departure time"></div>
+      </div>
+    </div>
+
+    <span class="lbl">Hotel or destination</span>
+    <input class="fld" id="fHotel" placeholder="Where are you heading after the airport? (optional)">
+    <span class="lbl">Anything your host should know</span>
+    <textarea class="fld" id="fNotes" rows="3" placeholder="Driver already arranged, wheelchair assistance, elderly guest, connecting flight"></textarea>
+    <div class="err" id="err2" role="alert"></div>
+  </div>
+</section>
+
+<!-- ══ 3 · CONTACT ══ -->
+<section class="screen" data-s="3">
+  <div class="card">
+    <h2>Who should we contact?</h2>
+    <p class="card__sub">Your confirmation and meeting instructions go to this e-mail as soon as you pay.</p>
+    <span class="lbl" style="margin-top:0">Lead guest name</span>
+    <input class="fld" id="fName" placeholder="Name for the name sign" autocomplete="name">
+    <div class="row" style="margin-top:12px">
+      <div><span class="lbl" style="margin-top:0">Email</span><input class="fld" id="fEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+      <div><span class="lbl" style="margin-top:0">Mobile: WhatsApp or LINE</span><input class="fld" id="fPhone" type="tel" placeholder="+44 7700 900123" autocomplete="tel"></div>
+    </div>
+    <p class="note">We use the phone number only to reach you on the day. Please include your country code.</p>
+    <div class="err" id="err3" role="alert"></div>
+  </div>
+</section>
+
+<!-- ══ 4 · REVIEW ══ -->
+<section class="screen" data-s="4">
+  <div class="card">
+    <h2>Check before you pay</h2>
+    <p class="card__sub">Nothing is charged until you confirm on the secure Stripe payment page.</p>
+    <div id="rev"></div>
+    <div class="total"><div class="total__k">Total due, VAT included</div><div class="total__v" id="revTotal">THB 0</div></div>
+    <div class="vatline"><span>of which VAT 7%</span><span id="revVat"></span></div>
+    <label class="agree"><input type="checkbox" id="fAgree"> <span>I agree to the <a href="/terms" target="_blank">terms &amp; cancellation policy</a>, and all passengers will complete the Thailand Digital Arrival Card (TDAC) before arrival.</span></label>
+    <div class="err" id="err4" role="alert"></div>
+    <p class="secure">🔒 Secure payment by Stripe · Card · Apple Pay · Google Pay · PromptPay</p>
+  </div>
+</section>
+
+<!-- ══ 5 · PAYMENT (redirect) ══ -->
+<section class="screen" data-s="5">
+  <div class="card redirect">
+    <div class="spin"></div>
+    <h2>Opening secure payment…</h2>
+    <p class="card__sub">You are being taken to Stripe to pay. Please don't close this page.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="bar is-up" id="bar">
+  <div class="bar__in">
+    <div class="bar__l">
+      <div class="bar__k">Total incl. VAT</div>
+      <div class="bar__v" id="barTotal">THB 0</div>
+      <div class="bar__n" id="barNote">Choose a package</div>
+    </div>
+    <div class="bar__btns">
+      <button class="btn bar__back" id="btnBack" type="button" style="display:none">Back</button>
+      <button class="btn" id="btnNext" type="button" disabled>Continue</button>
+    </div>
+  </div>
+</div>
+
+<div id="footSlot"></div>
+
+<script src="/js/pricing.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/booking.js"></script>
+</body>
+</html>

@@ -34,7 +34,7 @@ exports.handler = async (event) => {
       metadata: meta,
       payment_intent_data: { metadata: meta, description: `${id} ${bk.serviceName} ${bk.airport} ${bk.date}` },
       success_url: `${site}/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${site}/#book`,
+      cancel_url: `${site}/booking?cancelled=1`,
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60 // 1 h to pay
     });
     return json(200, { url: session.url, bookingId: id });

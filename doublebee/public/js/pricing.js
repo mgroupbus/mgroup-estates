@@ -28,6 +28,8 @@
     services: [
       {
         id: "arrival",
+        dir: "arrival",
+        tier: "vip",
         name: "VIP Arrival Fast Track",
         nameTh: "บริการ VIP ขาเข้า (Fast Track)",
         scope: "International Arrival",
@@ -46,6 +48,8 @@
       },
       {
         id: "departure",
+        dir: "departure",
+        tier: "vip",
         name: "VIP Departure Fast Track",
         nameTh: "บริการ VIP ขาออก (Fast Track)",
         scope: "International Departure",
@@ -64,6 +68,8 @@
       },
       {
         id: "combo",
+        dir: "round",
+        tier: "round",
         name: "VIP Round Trip",
         nameTh: "บริการ VIP ไป-กลับ",
         scope: "Arrival + Departure",
@@ -82,6 +88,8 @@
       },
       {
         id: "departure-ft",
+        dir: "departure",
+        tier: "std",
         name: "Departure Fast Track Only",
         nameTh: "Fast Track ขาออก (หลังเช็คอิน)",
         scope: "International Departure",
@@ -99,13 +107,13 @@
     ],
 
     airports: [
-      { code: "BKK", name: "Suvarnabhumi International Airport", city: "Bangkok" },
-      { code: "DMK", name: "Don Mueang International Airport", city: "Bangkok" },
-      { code: "HKT", name: "Phuket International Airport", city: "Phuket" },
-      { code: "CNX", name: "Chiang Mai International Airport", city: "Chiang Mai" },
-      { code: "CEI", name: "Mae Fah Luang – Chiang Rai International Airport", city: "Chiang Rai" },
-      { code: "HDY", name: "Hat Yai International Airport", city: "Hat Yai" },
-      { code: "UTH", name: "Udon Thani International Airport", city: "Udon Thani" }
+      { code: "BKK", name: "Suvarnabhumi International Airport", city: "Bangkok", photo: "/assets/img/bkk-suvarnabhumi.jpg", tint: "#57534E", emoji: "🏙️" },
+      { code: "DMK", name: "Don Mueang International Airport", city: "Bangkok", tint: "#44403C", emoji: "✈️" },
+      { code: "HKT", name: "Phuket International Airport", city: "Phuket", photo: "/assets/img/hkt-laem-promthep.jpg", tint: "#9A6B2F", emoji: "🏖️" },
+      { code: "CNX", name: "Chiang Mai International Airport", city: "Chiang Mai", tint: "#4D5B3A", emoji: "⛰️" },
+      { code: "CEI", name: "Mae Fah Luang – Chiang Rai International Airport", city: "Chiang Rai", tint: "#3F5A4E", emoji: "🍃" },
+      { code: "HDY", name: "Hat Yai International Airport", city: "Hat Yai", tint: "#5B4A3A", emoji: "🌴" },
+      { code: "UTH", name: "Udon Thani International Airport", city: "Udon Thani", tint: "#4A4E5B", emoji: "🌾" }
     ],
 
     extras: {
