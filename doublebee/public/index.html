@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Double Bee Concierge — VIP Airport Fast Track in Thailand</title>
+<meta name="description" content="Skip the queues at Bangkok, Phuket, Chiang Mai and more. VIP arrival and departure fast track with meet &amp; greet, porter and fast-track immigration. Book online, pay securely, instant e-mail confirmation.">
+<meta property="og:title" content="Double Bee Concierge — VIP Airport Fast Track">
+<meta property="og:description" content="Meet &amp; greet, porter and fast-track immigration at 7 Thai airports. Book and pay online in minutes.">
+<meta property="og:image" content="/img/icon.png">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/mark.png" alt=""><span><b>DOUBLE BEE</b><small>CONCIERGE</small></span></a>
+  <nav class="nav">
+    <a href="#services">Services</a><a href="#how">How it works</a><a href="#airports">Airports</a><a href="#faq">FAQ</a>
+    <a class="btn" href="#book">Book now</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Airport concierge · Thailand</span>
+    <h1>Arrive like a guest,<br><em>not a passenger.</em></h1>
+    <p class="lead">Your personal host meets you at the gate, walks you through the fast-track immigration lane and sees your bags to the car. Bangkok, Phuket, Chiang Mai and four more airports.</p>
+    <div class="ctas"><a class="btn" href="#book">Book fast track</a><a class="btn light" href="#services">See services</a></div>
+  </div>
+  <div class="facts">
+    <div><b>7</b>Thai airports</div>
+    <div><b>24h</b>Book up to 24 hours before</div>
+    <div><b>Instant</b>E-mail confirmation</div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Services</span><h2>Choose your welcome</h2>
+  <p>Fixed prices per person. Children 2–11 at a reduced rate, infants under 2 travel free.</p></div>
+  <div class="svc-grid" id="svcGrid"></div>
+</div></section>
+
+<section id="how" class="cream"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">How it works</span><h2>Four steps, no queues</h2></div>
+  <div class="steps">
+    <div class="step"><h3>Book online</h3><p>Pick the service, airport and flight. Takes about two minutes.</p></div>
+    <div class="step"><h3>Pay securely</h3><p>Card, Apple Pay, Google Pay or PromptPay through Stripe. We never see your card number.</p></div>
+    <div class="step"><h3>Get confirmed</h3><p>Your booking ID and meeting instructions arrive by e-mail straight away.</p></div>
+    <div class="step"><h3>Glide through</h3><p>Look for your name sign. We track your flight and adjust to any delay.</p></div>
+  </div>
+</div></section>
+
+<section id="book" class="book"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Reservation</span><h2>Book your fast track</h2>
+  <p>Complete the form and pay to confirm. Bookings must be made at least 24 hours before the flight. For anything sooner, message us on WhatsApp.</p></div>
+
+  <form id="bookForm" class="book-grid" novalidate>
+    <div>
+      <div class="card">
+        <h3><span>1</span>Service</h3>
+        <div class="opts" id="svcOpts"></div>
+      </div>
+
+      <div class="card">
+        <h3><span>2</span>Flight</h3>
+        <div class="row">
+          <div><label class="f" for="airport">Airport</label><select class="i" id="airport" name="airport" required></select></div>
+          <div><label class="f" for="flightNo" id="flightLbl">Flight number</label><input class="i" id="flightNo" name="flightNo" placeholder="e.g. TG915" autocomplete="off" required></div>
+        </div>
+        <div class="row three">
+          <div><label class="f" for="date" id="dateLbl">Flight date</label><input class="i" type="date" id="date" name="date" required></div>
+          <div><label class="f" for="time" id="timeLbl">Scheduled time</label><input class="i" type="time" id="time" name="time" required></div>
+          <div><label class="f" for="route">Route</label><input class="i" id="route" name="route" placeholder="e.g. London – Bangkok"></div>
+        </div>
+        <p class="hint">Local Thai time, as printed on your ticket.</p>
+      </div>
+
+      <div class="card">
+        <h3><span>3</span>Passengers &amp; luggage</h3>
+        <div class="pax">
+          <div class="stepper"><div><b>Adults</b><small>12+ years</small></div><div class="ctl"><button type="button" data-k="adults" data-d="-1" aria-label="Fewer adults">−</button><output id="adults">1</output><button type="button" data-k="adults" data-d="1" aria-label="More adults">+</button></div></div>
+          <div class="stepper"><div><b>Children</b><small>2–11 years</small></div><div class="ctl"><button type="button" data-k="children" data-d="-1" aria-label="Fewer children">−</button><output id="children">0</output><button type="button" data-k="children" data-d="1" aria-label="More children">+</button></div></div>
+          <div class="stepper"><div><b>Infants</b><small>Under 2 · free</small></div><div class="ctl"><button type="button" data-k="infants" data-d="-1" aria-label="Fewer infants">−</button><output id="infants">0</output><button type="button" data-k="infants" data-d="1" aria-label="More infants">+</button></div></div>
+          <div class="stepper"><div><b>Luggage</b><small id="bagHint">2 per person included</small></div><div class="ctl"><button type="button" data-k="bags" data-d="-1" aria-label="Fewer bags">−</button><output id="bags">2</output><button type="button" data-k="bags" data-d="1" aria-label="More bags">+</button></div></div>
+          <div class="stepper"><div><b>Pets</b><small id="petHint">Pet assistant</small></div><div class="ctl"><button type="button" data-k="pets" data-d="-1" aria-label="Fewer pets">−</button><output id="pets">0</output><button type="button" data-k="pets" data-d="1" aria-label="More pets">+</button></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span>4</span>Lead passenger</h3>
+        <div class="row">
+          <div><label class="f" for="name">Full name (for the name sign)</label><input class="i" id="name" name="name" autocomplete="name" required></div>
+          <div><label class="f" for="email">E-mail (confirmation is sent here)</label><input class="i" type="email" id="email" name="email" autocomplete="email" required></div>
+        </div>
+        <div class="row">
+          <div><label class="f" for="phone">Mobile / WhatsApp, with country code</label><input class="i" type="tel" id="phone" name="phone" placeholder="+44 7700 900123" autocomplete="tel" required></div>
+          <div><label class="f" for="hotel">Hotel / destination (optional)</label><input class="i" id="hotel" name="hotel"></div>
+        </div>
+        <div style="margin-top:16px"><label class="f" for="notes">Special requests (optional)</label><textarea class="i" id="notes" name="notes" placeholder="Wheelchair, elderly guest, connecting flight…"></textarea></div>
+        <label class="agree"><input type="checkbox" id="agree" required> <span>I agree to the <a href="/terms" target="_blank">terms &amp; cancellation policy</a>. All passengers will complete the Thailand Digital Arrival Card (TDAC) before arrival.</span></label>
+      </div>
+    </div>
+
+    <aside class="summary" aria-live="polite">
+      <h3>Your booking</h3>
+      <div class="meta" id="sumMeta">Choose a service to begin.</div>
+      <table id="sumLines"></table>
+      <div class="tot"><span>Total</span><b id="sumTotal">THB 0</b></div>
+      <button class="btn" id="payBtn" type="submit">Pay &amp; confirm</button>
+      <div class="err" id="err" role="alert"></div>
+      <p class="secure">🔒 Secure payment by Stripe · Card · Apple Pay · Google Pay · PromptPay</p>
+    </aside>
+  </form>
+</div></section>
+
+<section id="airports"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Coverage</span><h2>Where we meet you</h2></div>
+  <div class="ap-grid" id="apGrid"></div>
+</div></section>
+
+<section id="faq" class="cream"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Good to know</h2></div>
+  <div class="faq">
+    <details><summary>Where will I meet my host on arrival?</summary><p>For international arrivals our staff wait with a name sign in the arrival area before immigration. You'll find the exact meeting point in your confirmation e-mail.</p></details>
+    <details><summary>What if my flight is delayed?</summary><p>We monitor your flight and adjust automatically. No extra charge for delays.</p></details>
+    <details><summary>How does the departure service start?</summary><p>Call or message our hotline about 15 minutes before you reach the airport. Your host waits at the departure drop-off with a name sign.</p></details>
+    <details><summary>How much luggage is included?</summary><p>Porter service covers 2 bags per passenger. Extra or oversize bags (over 56×36×23 cm) are THB 200 each and are added to your total when you book.</p></details>
+    <details><summary>What is not included?</summary><p>Airline check-in rules, customs inspection, baggage packing and VAT refunds remain the passenger's responsibility. Our team assists wherever we can. Lounge access is not included.</p></details>
+    <details><summary>Can I cancel or change?</summary><p>Free changes and cancellation up to 24 hours before the flight: reply to your confirmation e-mail. Within 24 hours the full fee is charged, and no-shows are non-refundable.</p></details>
+    <details><summary>Do I need the TDAC?</summary><p>Yes. All foreign passengers must complete the Thailand Digital Arrival Card online before arrival.</p></details>
+  </div>
+</div></section>
+
+<section class="contact"><div class="wrap">
+  <span class="eyebrow">Concierge desk</span>
+  <h2>Need something special?</h2>
+  <p>Large groups, last-minute requests, VIP transfers: talk to us directly.</p>
+  <div class="ctas" id="contactCtas"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="/img/logo.png" alt="Double Bee">
+  <div>© <span id="yr"></span> Double Bee Concierge <a href="/terms">Terms</a><a href="#book">Book</a></div>
+</div></footer>
+
+<script src="/js/pricing.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

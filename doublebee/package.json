@@ -1,0 +1,8 @@
+{
+  "name": "doublebee-concierge",
+  "private": true,
+  "description": "Double Bee Concierge — airport fast track booking with Stripe payment and e-mail confirmation",
+  "scripts": { "test": "node test/run.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "stripe": "^17.0.0" }
+}
