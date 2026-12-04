@@ -582,6 +582,7 @@
       (DATA.ro?'':dg('My commission','<span class="comm">'+money(comm(b))+'</span>'))+
     '</div>';
     h+='<div class="dgh">Progress</div>'+stagesHtml(DATA.stages[b.id]);
+    h+=spReqHtml(b.special_requests)+'';
     h+='<div class="dgh">Extra requests</div>'+extrasHtml(DATA.extras[b.id]||[]);
     h+='<div class="dgh">Documents</div>'+docsHtml(b);
     h+=schedule(b);
@@ -688,6 +689,20 @@
     for(var i=0;i<stages.length;i++)if(stages[i].done<stages[i].total)return 'Now at: '+stages[i].label;
     return 'All steps completed';
   }
+  // Special requests: one per line, a leading ✅ means MGROUP has prepared it.
+  function spReqList(t){
+    var a=String(t||'').split(/\r?\n/).map(function(l){
+      l=l.trim(); var done=/^(✅|☑️?|\[x\])\s*/i.test(l);
+      l=l.replace(/^(✅|☑️?|\[x\]|⬜|☐|\[\s?\])\s*/i,'').replace(/^\d+[.)]\s*/,'').trim();
+      return l?{t:l,done:done}:null;}).filter(Boolean);
+    if(!a.length)return '';
+    var d=a.filter(function(i){return i.done;}).length;
+    return '<div style="font-size:12px;color:var(--faint);margin-bottom:6px">'+d+' of '+a.length+' prepared</div>'
+      +'<ul class="plist">'+a.map(function(i){
+        return '<li><span>'+esc(i.t)+'</span><span class="st '+(i.done?'st-confirmed':'st-pending')+'">'+(i.done?'Prepared':'Preparing')+'</span></li>';
+      }).join('')+'</ul>';
+  }
+  function spReqHtml(t){var l=spReqList(t);return l?'<div class="dgh">Special requests</div>'+l:'';}
   function xAmount(r){return N(r.price)*(N(r.qty)||1);}
   function xBadges(r){
     var ap=r.approved?'<span class="bdg ok">Approved</span>'
@@ -965,6 +980,7 @@
         +'<div class="prow"><span>Received</span><b class="cli">'+money(p.paid)+'</b></div>'
         +'<div class="prow" style="margin-top:4px"><span>Still due</span><b>'+money(p.balance)+'</b></div></div>'
       +'<div class="sec stagesec"><h4>Progress</h4>'+stagesHtml(d.stages)+'</div>'
+      +(b.special_requests?'<div class="sec"><h4>Special requests</h4>'+spReqList(b.special_requests)+'</div>':'')
       +'<div class="sec"><h4>Extra requests</h4>'+extrasHtml(d.extras||[])+'</div>'
       +'<div class="sec"><h4>Documents</h4>'+docsList(d.docs||[])+'</div>'
       +'<div class="appfoot">MGROUP Estates \u00b7 Phuket \u00b7 read-only link, no sign-in needed</div>'

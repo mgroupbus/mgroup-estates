@@ -1788,7 +1788,7 @@
         kv('Owner net','<span class="money own">'+money(b.owner_net)+'</span>')+
         kv('Co-agent net',money(b.co_agent_net))+
       '</div></div>'+
-      (b.special_requests?'<div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:20px 0 6px">Special requests</div><div style="font-size:13px;line-height:1.6">'+esc(b.special_requests)+'</div>':'');
+      (b.special_requests?'<div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:20px 0 6px">Special requests <span style="text-transform:none;letter-spacing:0;font-weight:600">— tick when prepared · the agent sees this</span></div>'+spViewHtml(b):'');
   }
   // Every booking belongs to an agency; "Direct — MGROUP" is the one for a
   // booking we took ourselves, so the field is never left blank by accident.
@@ -1864,10 +1864,68 @@
         '<label>Owner net (THB) <span id="bk_split_hint" style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--faint)"></span></label><input id="bk_owner_net" type="number" step="0.01" value="'+esc(b.owner_net==null?'':b.owner_net)+'" oninput="bkDirty()" style="font-weight:700;color:var(--g600)"></div>'+
       '</div>'+
       '<div class="r">'+
-        '<div><label>Special requests</label><input id="bk_special_requests" value="'+esc(b.special_requests||'')+'" oninput="bkDirty()"></div>'+
+        '<div><label>Special requests <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--faint)">— tick = prepared</span></label>'+spEditInit(b)+'</div>'+
       '</div>'+
       '<div style="display:flex;gap:8px"><button class="btn primary" onclick="bkSave()">Save booking</button>'+
       '<button class="btn" onclick="bkEditOff()">Cancel</button></div></div>';
+  }
+  // ---------- special requests as a prep checklist ----------
+  // Stored in bookings.special_requests, one request per line; a leading ✅
+  // means it is prepared. Older free text still reads as plain, unticked lines.
+  var SP_PRESETS=['Transport','New Sunbed','Fast track','Baby cot','Baby chair','Extra cleaning','Chef'];
+  function spParse(t){
+    return String(t||'').split(/\r?\n/).map(function(l){
+      l=l.trim(); var done=/^(✅|☑️?|\[x\])\s*/i.test(l);
+      l=l.replace(/^(✅|☑️?|\[x\]|⬜|☐|\[\s?\])\s*/i,'').replace(/^\d+[.)]\s*/,'').trim();
+      return l?{t:l,done:done}:null;
+    }).filter(Boolean);
+  }
+  function spSerialize(a){return a.map(function(i){return (i.done?'✅ ':'')+i.t;}).join('\n');}
+  function spViewHtml(b){
+    var a=spParse(b.special_requests);
+    return '<div style="font-size:13px;line-height:1.9">'+a.map(function(i,n){
+      return '<label style="display:flex;gap:8px;align-items:center;cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:inherit;margin:0">'
+        +'<input type="checkbox" style="width:auto;margin:0"'+(i.done?' checked':'')+' onchange="spToggle('+n+')"> '
+        +'<span'+(i.done?' style="color:var(--faint);text-decoration:line-through"':'')+'>'+esc(i.t)+'</span></label>';
+    }).join('')+'</div>';
+  }
+  async function spToggle(n){
+    var b=DATA.bk.find(function(x){return x.id===MNG.id;}); if(!b)return;
+    var a=spParse(b.special_requests); if(!a[n])return;
+    a[n].done=!a[n].done; var txt=spSerialize(a);
+    try{
+      var r=await sbFetch(SB_URL+'/rest/v1/bookings?id=eq.'+MNG.id,{method:'PATCH',headers:JH,body:JSON.stringify({special_requests:txt})});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      b.special_requests=txt;
+    }catch(e){alert('Could not save: '+e.message);}
+    renderMng();
+  }
+  var SPE=[];
+  function spEditInit(b){SPE=spParse(b.special_requests);return '<div id="sp_box">'+spEditHtml()+'</div>'
+    +'<textarea id="bk_special_requests" style="display:none">'+esc(spSerialize(SPE))+'</textarea>';}
+  function spEditHtml(){
+    return SPE.map(function(i,n){
+      return '<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">'
+        +'<input type="checkbox" style="width:auto;margin:0"'+(i.done?' checked':'')+' onchange="spSet('+n+',this.checked)">'
+        +'<span style="flex:1;font-size:13px">'+esc(i.t)+'</span>'
+        +'<span style="cursor:pointer;color:var(--faint);font-size:12px" onclick="spDel('+n+')">Remove</span></div>';
+    }).join('')
+    +'<div style="display:flex;gap:8px;margin-top:6px"><select id="sp_pick" onchange="spPick()"><option value="">Common request…</option>'
+    +SP_PRESETS.map(function(p){return '<option>'+esc(p)+'</option>';}).join('')+'</select>'
+    +'<input id="sp_in" placeholder="or type your own" onkeydown="if(event.key===\'Enter\'){event.preventDefault();spAdd();}">'
+    +'<button type="button" class="btn" onclick="spAdd()">+ Add</button></div>';
+  }
+  function spSync(rerender){
+    var ta=document.getElementById('bk_special_requests'); if(ta)ta.value=spSerialize(SPE);
+    if(rerender){var bx=document.getElementById('sp_box'); if(bx)bx.innerHTML=spEditHtml();}
+    bkDirty();
+  }
+  function spSet(n,v){SPE[n].done=!!v;spSync(false);}
+  function spDel(n){SPE.splice(n,1);spSync(true);}
+  function spPick(){var s=document.getElementById('sp_pick'),i=document.getElementById('sp_in');if(!s.value)return;i.value=s.value;s.value='';i.focus();}
+  function spAdd(){
+    var i=document.getElementById('sp_in'),v=(i.value||'').trim(); if(!v){i.focus();return;}
+    SPE.push({t:v,done:false}); spSync(true); var n=document.getElementById('sp_in'); if(n)n.focus();
   }
   function bkEditOn(){MNG.bkEdit=true;MNG.dirty=false;renderMng();}
   function bkEditOff(){
