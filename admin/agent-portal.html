@@ -580,6 +580,7 @@
       dg('Stay',fmtD(b.check_in)+' → '+fmtD(b.check_out))+
       dg('Value to client','<span class="cli">'+money(b.total)+'</span>')+
       (DATA.ro?'':dg('My commission','<span class="comm">'+money(comm(b))+'</span>'))+
+      (b.special_requests?dg('Special requests',String(b.special_requests).split('\n').map(function(x){return x.trim();}).filter(Boolean).map(function(x){return '&bull; '+esc(x);}).join('<br>')):'')+
     '</div>';
     h+='<div class="dgh">Progress</div>'+stagesHtml(DATA.stages[b.id]);
     h+='<div class="dgh">Extra requests</div>'+extrasHtml(DATA.extras[b.id]||[]);
