@@ -716,7 +716,7 @@
     try{
       var q=function(t,sel){return sbFetch(SB_URL+'/rest/v1/'+t+'?select='+encodeURIComponent(sel),{headers:H}).then(function(r){return r.json();});};
       var res=await Promise.all([
-        sbFetch(SB_URL+'/rest/v1/bookings?select=id,booking_ref,villa_id,guest_id,owner_id,check_in,check_out,nights,guests_count,adults,children,rate_per_night,total,client_pay,owner_paid,agent_paid,security_deposit,mgroup_commission,owner_net,co_agent_net,agent_id,agent_name,agent_commission,status,currency,source,special_requests&order=check_in.desc&limit=300',{headers:H}).then(function(r){return r.json();}),
+        sbFetch(SB_URL+'/rest/v1/bookings?select=id,booking_ref,villa_id,guest_id,owner_id,check_in,check_out,nights,guests_count,adults,children,rate_per_night,total,client_pay,owner_paid,agent_paid,security_deposit,mgroup_commission,owner_net,co_agent_net,agent_id,agent_name,agent_commission,status,currency,source,special_requests,guest_requests&order=check_in.desc&limit=300',{headers:H}).then(function(r){return r.json();}),
         q('rental_villas',VFIELDS), q('owners',OFIELDS), q('guests','id,name,email,phone,nationality'),
         sbFetch(SB_URL+'/rest/v1/checkin_tasks?select=booking_id,is_done&limit=5000',{headers:H}).then(function(r){return r.json();})
       ]);
@@ -1866,6 +1866,10 @@
       '<div class="r">'+
         '<div><label>Special requests</label><input id="bk_special_requests" value="'+esc(b.special_requests||'')+'" oninput="bkDirty()"></div>'+
       '</div>'+
+      '<div class="r">'+
+        '<div><label>Guest requests <span style="font-weight:500;color:var(--faint)">\u2014 one per line; shown to the co-agent. Keep contract, payout and commission notes in Special requests instead.</span></label>'+
+        '<textarea id="bk_guest_requests" rows="3" style="width:100%" oninput="bkDirty()">'+esc(b.guest_requests||'')+'</textarea></div>'+
+      '</div>'+
       '<div style="display:flex;gap:8px"><button class="btn primary" onclick="bkSave()">Save booking</button>'+
       '<button class="btn" onclick="bkEditOff()">Cancel</button></div></div>';
   }
@@ -1891,7 +1895,7 @@
       total:bkNum('total'),
       security_deposit:bkNum('security_deposit'),mgroup_commission:bkNum('mgroup_commission'),
       owner_net:bkNum('owner_net'),agent_id:bkStr('agent_id'),co_agent_net:bkNum('co_agent_net'),
-      source:bkStr('source'),special_requests:bkStr('special_requests')};
+      source:bkStr('source'),special_requests:bkStr('special_requests'),guest_requests:bkStr('guest_requests')};
     try{
       var r=await sbFetch(SB_URL+'/rest/v1/bookings?id=eq.'+MNG.id,{method:'PATCH',headers:JH,body:JSON.stringify(body)});
       if(!r.ok)throw new Error('HTTP '+r.status+' '+(await r.text()).slice(0,120));
