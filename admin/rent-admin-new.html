@@ -2178,6 +2178,140 @@
       +'</div>';
   }
 
+  // Attach paperwork to a booking that already exists. The New Booking form
+  // queues files until the booking is written; here it exists already, so a
+  // file goes up the moment it is chosen.
+  var UPTYPES=[
+    ['owner_agreement','Owner agreement · MGROUP & owner',{o:1,a:0,g:0}],
+    ['agent_agreement','Co-agent agreement · MGROUP & co-agent',{o:0,a:1,g:0}],
+    ['rental_agreement','Rental agreement · with the tenant',{o:1,a:0,g:1}],
+    ['booking_confirmation','Booking confirmation',{o:1,a:1,g:1}],
+    ['invoice','Invoice',{o:0,a:1,g:1}],
+    ['receipt','Receipt',{o:0,a:1,g:1}],
+    ['tm30','TM30',{o:1,a:0,g:0}],
+    ['passport','Passport',{o:1,a:0,g:0}],
+    ['visa','Visa',{o:1,a:0,g:0}],
+    ['inventory','Inventory list',{o:1,a:0,g:1}],
+    ['other','Other document',{o:0,a:0,g:0}]
+  ];
+  function renderFiles(){
+    var box=document.getElementById('mngBody');
+    box.innerHTML=
+      '<div class="sechd"><h4>Attach a document</h4>'
+      +'<span class="sub">PDF, JPG or PNG &middot; up to 15 MB</span></div>'
+      +'<div class="upbox">'
+        +'<div><label>Document type</label><select id="up_cat" onchange="upType()">'
+          +UPTYPES.map(function(t){return '<option value="'+t[0]+'">'+esc(t[1])+'</option>';}).join('')
+        +'</select></div>'
+        +'<div><label>File</label>'
+          +'<label class="upfile" for="up_file">&#128206; <b>Choose a file</b></label>'
+          +'<input type="file" id="up_file" accept="application/pdf,image/jpeg,image/png" '
+          +'onchange="upGo(this)" hidden></div>'
+        +'<div><label>Who may open it</label><div class="upwho">'
+          +'<label><input type="checkbox" id="up_o"> Owner</label>'
+          +'<label><input type="checkbox" id="up_a"> Co-agent</label>'
+          +'<label><input type="checkbox" id="up_g"> Guest</label>'
+        +'</div></div>'
+        +'<div class="upnote2" id="up_msg">The type sets who may open it; change the ticks before you choose the file.</div>'
+      +'</div>'
+      +'<div class="sechd"><h4>On this booking</h4>'
+      +'<span class="sub">tick who may open each one</span></div>'
+      +docVisHtml();
+    upType();
+  }
+  function upType(){
+    var c=document.getElementById('up_cat');
+    if(!c)return;
+    var t=UPTYPES.filter(function(x){return x[0]===c.value;})[0];
+    if(!t)return;
+    document.getElementById('up_o').checked=!!t[2].o;
+    document.getElementById('up_a').checked=!!t[2].a;
+    document.getElementById('up_g').checked=!!t[2].g;
+  }
+  function upMsg(t,bad){
+    var e=document.getElementById('up_msg');
+    if(e){e.textContent=t;e.style.color=bad?'var(--red)':'var(--faint)';}
+  }
+  function upB64(f){
+    return new Promise(function(res,rej){
+      var r=new FileReader();
+      r.onload=function(){res(String(r.result).split(',').pop());};
+      r.onerror=function(){rej(new Error('could not read the file'));};
+      r.readAsDataURL(f);
+    });
+  }
+  async function upGo(inp){
+    var f=(inp.files||[])[0]; inp.value='';
+    if(!f)return;
+    var OK=['application/pdf','image/jpeg','image/jpg','image/png'];
+    if(OK.indexOf((f.type||'').toLowerCase())<0)return upMsg('"'+f.name+'" is not a PDF, JPG or PNG.',true);
+    if(f.size>15*1024*1024)return upMsg('"'+f.name+'" is over 15 MB.',true);
+    var code=adminCode(); if(!code)return;
+    upMsg('Uploading '+f.name+'\u2026');
+    try{
+      var r=await fetch(SB_URL+'/functions/v1/admin-upload',{method:'POST',
+        headers:Object.assign({'Content-Type':'application/json'},H),
+        body:JSON.stringify({passcode:code,entity_type:'booking',entity_id:MNG.id,
+          category:document.getElementById('up_cat').value,title:f.name,
+          mime:(f.type||'').toLowerCase(),data_base64:await upB64(f),
+          visible_to_owner:document.getElementById('up_o').checked,
+          visible_to_agent:document.getElementById('up_a').checked,
+          visible_to_guest:document.getElementById('up_g').checked})});
+      var d=await r.json();
+      if(!r.ok||!d.ok)throw new Error(d.detail||d.error||('HTTP '+r.status));
+      await loadTasks();
+      upMsg(f.name+' attached.');
+    }catch(e){ upMsg('Could not attach it: '+e.message,true); }
+  }
+
+  // A booking sits behind separate agreements: MGROUP with the owner, MGROUP with
+  // the co-agent, and the tenancy itself. Each file is released per party, so an
+  // owner agreement is never handed to a co-agent and vice versa.
+  var DOCLBL={owner_agreement:'Owner agreement',agent_agreement:'Co-agent agreement',
+              rental_agreement:'Rental agreement',booking_confirmation:'Booking confirmation',
+              invoice:'Invoice',receipt:'Receipt',passport:'Passport',tm30:'TM30',visa:'Visa',
+              inventory:'Inventory list',water_bill:'Water bill',electricity_bill:'Electricity bill',
+              cleaning_schedule:'Cleaning schedule',document:'Document',other:'Document'};
+  var PRIVATE_CATS=['passport','visa','tm30'];
+  function docVisHtml(){
+    var list=MNG.docs||[];
+    if(!list.length)
+      return '<div class="crcard" style="color:var(--muted);font-size:12.5px;line-height:1.7">'
+        +'No files attached to this booking yet. Attach one above and it appears here.</div>';
+    var leak=list.filter(function(a){return a.visible_to_agent&&PRIVATE_CATS.indexOf(a.category)>=0;}).length;
+    return '<div class="dvis">'
+      +'<div class="hdr"><span>File</span><span>Owner</span><span>Co-agent</span><span>Guest</span></div>'
+      +list.map(function(a){
+        var nm=a.title||DOCLBL[a.category]||'Document';
+        return '<div class="row"><div class="nm">'+esc(nm)
+          +'<small>'+esc(DOCLBL[a.category]||a.category||'file')
+          +(a.person_name?' · '+esc(a.person_name):'')+'</small></div>'
+          +['owner','agent','guest'].map(function(k){
+            return '<div class="cb"><input type="checkbox"'+(a['visible_to_'+k]?' checked':'')
+              +' onchange="docVisSet(\''+a.id+'\',\''+k+'\',this)"></div>';
+          }).join('')
+        +'</div>';
+      }).join('')
+      +(leak?'<div class="warn">A passport, visa or TM30 is ticked for the co-agent. '
+        +'Those are the guest\u2019s own papers — untick unless the guest agreed to it.</div>':'')
+      +'</div>';
+  }
+  async function docVisSet(id,who,cb){
+    var row=(MNG.docs||[]).filter(function(x){return x.id===id;})[0];
+    var want=!!cb.checked, field='visible_to_'+who, was=row?!!row[field]:!want;
+    cb.disabled=true;
+    try{
+      var patch={}; patch[field]=want;
+      var r=await sbFetch(SB_URL+'/rest/v1/attachments?id=eq.'+id,
+        {method:'PATCH',headers:JH,body:JSON.stringify(patch)});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      if(row)row[field]=want;
+      renderMng();
+    }catch(e){
+      cb.checked=was; cb.disabled=false;
+      alert('Could not change who may open this file.');
+    }
+  }
   async function shCreate(aud,btn){
     var code=adminCode(); if(!code)return;
     var t=btn.textContent; btn.textContent='Creating…'; btn.disabled=true;
