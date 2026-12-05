@@ -1092,8 +1092,8 @@
 
     out+=payBlock(b);
     var c2=(DATA.contracts||{})[b.id];
-    var extra=(c2?dg('Agreement no.',esc(c2.contract_no||'—')+(c2.status?' · '+esc(c2.status):'')):'')
-      +(b.special_requests?dg('Special requests',esc(b.special_requests)):'');
+    var extra=(c2?dg('Agreement no.',esc(c2.contract_no||'—')+(c2.status?' · '+esc(c2.status):'')):'');
+      // Special requests are concierge/agent services — not shown in the Owner Portal.
     out+=progressBlock(b,full);
     out+='<div class="dgh">Documents</div>';
     if(extra)out+='<div class="dgrid" style="margin-bottom:12px">'+extra+'</div>';
