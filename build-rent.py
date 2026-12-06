@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """Build the condo rental pages.
 
 Writes rent/<slug>.html for every condo in PROJECTS and refreshes the condo
@@ -16,52 +17,57 @@ SITE = "https://mgroupestates.com"
 PHONE = "66899723321"
 SAMPLE = True  # listings below are placeholders; set False once real units are in
 SB = "https://iwipvfkjfsveycppqhxc.supabase.co/storage/v1/object/public/Property-bucket/"
+SB_API = "https://iwipvfkjfsveycppqhxc.supabase.co"
+SB_KEY = ("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3aXB2ZmtqZnN2ZXljcHBxaHhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3NzI5NzYsImV4cCI6MjA5MDM0ODk3Nn0.T_XwpBpNdeqQLjXuulEPwlUvCN9uXHNTj3B7tMxbtFo")
 
-# img: path under the site root, or a full URL. Empty = brown placeholder.
-PROJECTS = [
-    dict(slug="angsana-oceanview", name="Angsana Oceanview", code="AN",
-         area="Laguna · Bang Tao Beach", area_th="ลากูน่า · หาดบางเทา", filt="laguna bangtao", img="",
-         lo=80000, hi=250000, lease="Monthly – yearly", lease_th="รายเดือน – รายปี",
-         best="Beachfront living", best_th="อยู่ริมหาด",
-         desc="Beachfront residences by Angsana in Laguna Phuket, on Bang Tao Beach. Sea views, resort facilities and the Laguna lifestyle on your doorstep.",
-         desc_th="เรสซิเดนซ์ริมหาดโดย Angsana ในลากูน่า ภูเก็ต บนหาดบางเทา วิวทะเล สิ่งอำนวยความสะดวกระดับรีสอร์ต และไลฟ์สไตล์ลากูน่าใกล้ตัว"),
-    dict(slug="standard-residence-bangtao", name="The Standard Residence Bangtao", code="SR",
-         area="Bang Tao", area_th="บางเทา", filt="bangtao", img="assets/rent/standard-residence-bangtao.jpg",
-         lo=70000, hi=180000, lease="Monthly – yearly", lease_th="รายเดือน – รายปี",
-         best="Beach lifestyle", best_th="ไลฟ์สไตล์ริมหาด",
-         desc="Luxury branded residences by The Standard and Central Group, in one of Bang Tao's prime locations. For tenants who want a design-led home close to the beach.",
-         desc_th="แบรนด์เรสซิเดนซ์ระดับลักชัวรีโดย The Standard และ Central Group ในทำเลหลักของบางเทา เหมาะกับผู้ที่ต้องการไลฟ์สไตล์ดีไซน์จัดใกล้ชายหาด"),
-    dict(slug="the-aqua", name="The Aqua", code="AQ",
-         area="Bang Tao", area_th="บางเทา", filt="bangtao", img="assets/rent/the-aqua.jpg",
-         lo=60000, hi=120000, lease="Monthly – yearly", lease_th="รายเดือน – รายปี",
-         best="Holidays · couples", best_th="พักผ่อน · คู่รัก",
-         desc="A luxury waterfront residence by Boat Pattana in Bang Tao, close to the beach, restaurants and Boat Avenue. Suits both short and long stays.",
-         desc_th="เรสซิเดนซ์ริมน้ำระดับลักชัวรีโดย Boat Pattana ในบางเทา ใกล้ชายหาด ร้านอาหาร และ Boat Avenue เหมาะกับการเช่าระยะสั้นและระยะยาว"),
-    dict(slug="the-space", name="The Space Choeng Thale", code="SP",
-         area="Cherng Talay", area_th="เชิงทะเล", filt="cherngtalay", img="",
-         lo=18000, hi=35000, lease="6 – 12 months", lease_th="6 – 12 เดือน",
-         best="Remote workers", best_th="คนทำงานทางไกล",
-         desc="A condominium in Cherng Talay on Phuket's west coast, with easy access to Bang Tao, Laguna and daily shopping. A practical choice for remote workers and long stays.",
-         desc_th="คอนโดในเชิงทะเล ฝั่งตะวันตกของภูเก็ต เดินทางสะดวกไปบางเทา ลากูน่า และซูเปอร์มาร์เก็ต เหมาะกับคนทำงานและผู้เช่าระยะยาว"),
-    dict(slug="the-base", name="The Base Choeng Thale", code="BA",
-         area="Cherng Talay", area_th="เชิงทะเล", filt="cherngtalay", img="assets/rent/the-base.jpg",
-         lo=15000, hi=30000, lease="6 – 12 months", lease_th="6 – 12 เดือน",
-         best="Families · professionals", best_th="ครอบครัว · คนทำงาน",
-         desc="A condominium in Cherng Talay for tenants who want an easy everyday base, near international schools, shops and the west-coast beaches.",
-         desc_th="คอนโดในเชิงทะเล สำหรับผู้เช่าที่ต้องการทำเลใช้ชีวิตประจำวันได้สะดวก ใกล้โรงเรียนนานาชาติ ร้านค้า และชายหาดฝั่งตะวันตก"),
-    dict(slug="sky-park", name="Sky Park", code="SK",
-         area="Laguna · Cherng Talay", area_th="ลากูน่า · เชิงทะเล", filt="laguna cherngtalay", img="",
-         lo=25000, hi=55000, lease="Monthly – yearly", lease_th="รายเดือน – รายปี",
-         best="Professionals · couples", best_th="คนทำงาน · คู่รัก",
-         desc="A condominium in the Laguna area of Cherng Talay, close to Laguna's restaurants, cafés and facilities. Everything you need within a short walk or drive.",
-         desc_th="คอนโดในย่านลากูน่า เชิงทะเล ใกล้ร้านอาหาร คาเฟ่ และสิ่งอำนวยความสะดวกของลากูน่า เหมาะกับผู้เช่าที่อยากได้ความสะดวกครบในที่เดียว"),
-    dict(slug="canvas-sansiri", name="Canvas Sansiri", code="CV",
-         area="Cherng Talay · Sansiri", area_th="เชิงทะเล · แสนสิริ", filt="cherngtalay", img=SB + "sale/p31/project/1776600364635-zfviyv.jpg",
-         lo=25000, hi=50000, lease="6 – 12 months", lease_th="6 – 12 เดือน",
-         best="Privacy · long stay", best_th="ความเป็นส่วนตัว · อยู่ยาว",
-         desc="A Sansiri condominium in Cherng Talay: 175 units across four low-rise buildings, with a separate facilities building. Quiet and private.",
-         desc_th="คอนโดโดยแสนสิริในเชิงทะเล 175 ยูนิต ใน 4 อาคารโลว์ไรส์ พร้อมอาคารส่วนกลางแยก บรรยากาศเป็นส่วนตัว"),
-]
+# The project list lives in Supabase (rental_projects), not here. Editing
+# this file to add a building was the reason adding one meant a code
+# change; now it is a row, and this script just renders whatever is live.
+# --dump writes the rows to projects.json so a build can run offline.
+PROJECTS_TABLE = "rental_projects"
+PROJECTS_CACHE = os.path.join(ROOT, "projects.json")
+
+
+def _row_to_project(r):
+    """The table's column names, mapped back to the keys this script uses."""
+    return dict(
+        slug=r["slug"], name=r["name"], code=r.get("code") or "",
+        area=r.get("area") or "", area_th=r.get("area_th") or "",
+        filt=r.get("filt") or "", img=r.get("img") or "",
+        lo=r.get("price_lo") or 0, hi=r.get("price_hi") or 0,
+        lease=r.get("lease") or "", lease_th=r.get("lease_th") or "",
+        best=r.get("best_for") or "", best_th=r.get("best_for_th") or "",
+        desc=r.get("description") or "", desc_th=r.get("description_th") or "",
+    )
+
+
+def load_projects():
+    import urllib.request
+    url = (f"{SB_API}/rest/v1/{PROJECTS_TABLE}"
+           "?select=*&is_active=eq.true&order=sort_order.asc")
+    req = urllib.request.Request(url, headers={
+        "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows = json.loads(r.read().decode())
+    except Exception as e:
+        # A failed fetch must not silently publish an empty site.
+        if os.path.exists(PROJECTS_CACHE):
+            print(f"  ! {e} — falling back to {os.path.basename(PROJECTS_CACHE)}")
+            rows = json.load(open(PROJECTS_CACHE, encoding="utf-8"))
+        else:
+            raise SystemExit(f"build-rent: cannot reach {PROJECTS_TABLE} and no "
+                             f"cache at {PROJECTS_CACHE}: {e}")
+    if not rows:
+        raise SystemExit(f"build-rent: {PROJECTS_TABLE} returned no active rows — "
+                         "refusing to build an empty site")
+    json.dump(rows, open(PROJECTS_CACHE, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    return [_row_to_project(r) for r in rows]
+
+
+PROJECTS = load_projects()
+
 
 # Lifestyle fits. Which condo gets which is a first guess; confirm with the team.
 TAGS = {
@@ -616,6 +622,11 @@ def project_page(p):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#33291F">
 <title>{esc(title)}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{esc(desc)}">
@@ -943,6 +954,11 @@ def owners_page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#33291F">
 <title>{esc(title)}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{esc(desc)}">
