@@ -1934,11 +1934,11 @@
       +'<input id="mail_agent" type="email" placeholder="agent@example.com" value="'+esc(ag&&!direct&&ag.email?ag.email:'')+'"'+(direct?' disabled':'')+'>'
       +(direct?'<div class="sub" style="margin-top:4px">Direct booking — no agent to email</div>':'')+'</div>'
       +'<div style="margin-top:12px"><label>Owner email'+(ow?' <span class="sub">('+esc(ow.name)+')</span>':'')+'</label>'
-      +'<input id="mail_owner" type="email" placeholder="owner@example.com (leave empty to skip)" value="'+esc(ow&&ow.email?ow.email:'')+'"></div>'
+      +'<input id="mail_owner" type="email" placeholder="owner@example.com" value="'+esc(ow&&ow.email?ow.email:'')+'"></div>'
       +'<div style="margin-top:12px"><label>Extra note (optional)</label><textarea id="mail_note" rows="2" style="width:100%"></textarea></div>'
       +'<label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px"><input type="checkbox" id="mail_mark"'+(b.status==='inquiry'?' checked':'')+' style="width:auto;margin-top:3px"><span>Set status to <b>Confirmed</b> after the email is sent</span></label>'
       +'<label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:13px"><input type="checkbox" id="mail_save" checked style="width:auto;margin-top:3px"><span>Remember these emails on the agent / owner (only where empty)</span></label>'
-      +'<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="mail_prev" onclick="bkMailSend(true)">Preview email</button><button class="btn primary" id="mail_send" onclick="bkMailSend(false)">Confirm &amp; send</button></div>'
+      +'<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn mailbtn" id="mail_prev" onclick="bkMailSend(true)">Preview email</button><button class="btn primary mailbtn" id="mail_send_agent" onclick="bkMailSend(false,'agent')"'+(direct?' disabled title="Direct booking — no agent"':'')+'>Send to Agent</button><button class="btn primary mailbtn" id="mail_send_owner" onclick="bkMailSend(false,'owner')">Send to Owner</button></div>'
       +'<div id="mail_msg" style="margin-top:12px;font-size:13px"></div>'
       +'<iframe id="mail_frame" sandbox style="display:none;width:100%;height:380px;border:1px solid var(--line);border-radius:8px;margin-top:10px;background:#fff" title="Email preview"></iframe>'
       +'</div></div>';
@@ -1946,15 +1946,19 @@
   }
   function bkMailClose(){var ov=document.getElementById('mailOv'); if(ov)ov.style.display='none'; MAILB=null;}
   function mailMsg(t,ok){var m=document.getElementById('mail_msg'); if(!m)return; m.style.color=ok?'var(--green,#2e7d4f)':'var(--red,#b3261e)'; m.textContent=t||'';}
-  async function bkMailSend(preview){
+  async function bkMailSend(preview,who){
     var b=MAILB; if(!b)return;
     var a=document.getElementById('mail_agent'), o=document.getElementById('mail_owner');
     var ta=(a&&!a.disabled?a.value:'').trim(), to=(o?o.value:'').trim();
-    if(!ta&&!to){mailMsg('Enter at least one email address.');return;}
+    // Each send button mails only its own recipient; preview just builds the email.
+    if(!preview){ if(who==='agent')to=''; else if(who==='owner')ta=''; }
+    if(!ta&&!to){mailMsg(preview?'Enter at least one email address.':(who==='agent'?'Enter the agent email.':'Enter the owner email.'));return;}
     if((ta&&!mailEmailOk(ta))||(to&&!mailEmailOk(to))){mailMsg('That email address does not look right.');return;}
     var code=adminCode(); if(!code)return;
-    var send=document.getElementById('mail_send'), prev=document.getElementById('mail_prev');
-    send.disabled=true; prev.disabled=true; mailMsg(preview?'Building preview…':'Sending…',true);
+    var btns=[].slice.call(document.querySelectorAll('#mailOv .mailbtn'));
+    var agBtn=document.getElementById('mail_send_agent');
+    var lock=function(v){btns.forEach(function(x){x.disabled=v||(x===agBtn&&!!a&&a.disabled);});};
+    lock(true); mailMsg(preview?'Building preview…':'Sending…',true);
     var payload={passcode:code,booking_id:b.id,to_agent:ta,to_owner:to,
       note:document.getElementById('mail_note').value.trim()};
     if(preview)payload.preview=true;
@@ -1963,8 +1967,8 @@
     try{
       r=await fetch(SB_URL+'/functions/v1/send-booking-confirmation',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify(payload)});
       try{j=await r.json();}catch(e){}
-    }catch(e){send.disabled=false;prev.disabled=false;mailMsg('Network error — nothing was sent.');return;}
-    send.disabled=false; prev.disabled=false;
+    }catch(e){lock(false);mailMsg('Network error — nothing was sent.');return;}
+    lock(false);
     if(r.status===401){sessionStorage.removeItem('mg_admin_code');mailMsg('Wrong admin passcode — sign in again.');return;}
     if(preview){
       if(!r.ok||!j.emails||!j.emails.length){mailMsg('Could not build the preview: '+(j.error||r.status));return;}
