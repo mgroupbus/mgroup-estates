@@ -137,8 +137,8 @@ NEST = [
      "Cleaning & laundry", "แม่บ้าน · ซักรีด", "Уборка и стирка",
      "Book weekly cleaning or laundry through us.", "จองแม่บ้านรายสัปดาห์หรือซักรีดผ่านเรา", "Еженедельная уборка или стирка через нас."),
     ('<path d="M3 15l2-6a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 9l2 6v3h-3v-2H6v2H3z"/><circle cx="7.5" cy="13.5" r=".8"/><circle cx="16.5" cy="13.5" r=".8"/>',
-     "Car & scooter", "รถยนต์ · มอเตอร์ไซค์", "Машина и байк",
-     "A car or scooter delivered to your condo.", "เช่ารถยนต์หรือมอเตอร์ไซค์ ส่งถึงคอนโด", "Машина или байк с доставкой к кондо."),
+     "Car Rental", "เช่ารถ", "Аренда авто",
+     "A rental car delivered to your condo.", "รถเช่าส่งถึงคอนโด", "Арендная машина с доставкой к кондо."),
     ('<path d="M2 16l20-6-3-2-6 2-6-5-2 1 4 5-4 1.2-2-1.5-1.5.5z"/><path d="M3 20h18"/>',
      "Airport transfers", "รับส่งสนามบิน", "Трансфер в аэропорт",
      "Pick-up and drop-off at Phuket Airport.", "รับส่งสนามบินภูเก็ต", "Встреча и проводы в аэропорту Пхукета."),
@@ -840,9 +840,9 @@ OWNER_FAQ = [
      "คุณเป็นผู้กำหนด เราแนะนำราคาจากห้องใกล้เคียงและฤดูกาล แล้วคุณตัดสินใจ",
      "Вы. Мы предлагаем цену на основе похожих квартир и сезона, решение за вами."),
     ("What do my tenants get?", "ผู้เช่าของฉันจะได้อะไร", "Что получают мои арендаторы?",
-     "Every MGROUP Estates tenant can use The Reserve concierge: move-in help, internet and utilities, cleaning, car or scooter rental, airport transfers and repairs. It makes your unit easier to rent.",
+     "Every MGROUP Estates tenant can use The Reserve concierge: move-in help, internet and utilities, cleaning, car rental, airport transfers and repairs. It makes your unit easier to rent.",
      "ผู้เช่าของ MGROUP Estates ทุกคนใช้บริการ The Reserve concierge ได้ ทั้งช่วยย้ายเข้า น้ำไฟอินเทอร์เน็ต แม่บ้าน เช่ารถ รับส่งสนามบิน และแจ้งซ่อม ทำให้ห้องของคุณปล่อยเช่าได้ง่ายขึ้น",
-     "Каждый арендатор MGROUP Estates пользуется The Reserve concierge: помощь с заездом, интернет и коммуналка, уборка, аренда машины или байка, трансфер и ремонт. Так вашу квартиру проще сдать."),
+     "Каждый арендатор MGROUP Estates пользуется The Reserve concierge: помощь с заездом, интернет и коммуналка, уборка, аренда машины, трансфер и ремонт. Так вашу квартиру проще сдать."),
 ]
 
 OWNER_EXTRA_CSS = """
