@@ -6393,7 +6393,13 @@ p + p{margin-top:14px}
    The band sits above the words so the first thing on screen is the
    handshake. White ground and black body copy throughout. */
 .proc-hero{position:relative;overflow:hidden;background:#fff!important;
-  padding-top:0!important;border-bottom:none!important}
+  padding-top:0!important;border-bottom:none!important;
+  /* the band reaches the window edge like the nav above it, so the side
+     padding moves off the hero and onto the text wrapper */
+  padding-left:0!important;padding-right:0!important}
+.proc-hero-inner{padding-left:40px;padding-right:40px}
+@media(max-width:1160px){.proc-hero-inner{padding-left:28px;padding-right:28px}}
+@media(max-width:600px){.proc-hero-inner{padding-left:16px;padding-right:16px}}
 .proc-hero-bg{display:block;line-height:0;height:clamp(190px,26vw,300px);margin-bottom:48px}
 .proc-hero-bg img{width:100%;height:100%;object-fit:cover;display:block}
 .proc-hero-inner{position:relative;z-index:2}
