@@ -1,0 +1,213 @@
+/* ── MGROUP Estates — measurement ──────────────────────────────────
+   Loaded before app.js on the public marketing pages only. The owner
+   and guest portals deliberately do not load it: what happens in them
+   is somebody's booking and payout history, not marketing.
+
+   Nothing here runs until MG_GTM_ID is filled in, and nothing is sent
+   to Google until the visitor accepts cookies. Those are two separate
+   switches on purpose — the first is ours, the second is theirs.
+
+   To switch measurement on, put the GTM container id below. One line,
+   one file; every tag after that is configured inside GTM and needs no
+   deploy. Create it at tagmanager.google.com, then add GA4 to it.      */
+
+var MG_GTM_ID = '';   /* e.g. 'GTM-XXXXXXX' — empty means measurement off */
+
+(function () {
+  'use strict';
+
+  var CONSENT_KEY  = 'mg_consent';
+  var CONSENT_VER  = 1;          /* bump when the policy text changes */
+  var ATTR_KEY     = 'mg_attribution';
+
+  /* ── what the visitor decided ──────────────────────────────────── */
+
+  function readConsent() {
+    try {
+      var raw = localStorage.getItem(CONSENT_KEY);
+      if (!raw) return null;
+      var c = JSON.parse(raw);
+      return c && c.version === CONSENT_VER ? c : null;   /* new policy, ask again */
+    } catch (e) { return null; }
+  }
+
+  function writeConsent(granted) {
+    /* PDPA wants us to be able to show WHEN someone agreed and to WHAT,
+       so the timestamp and the policy version are part of the record. */
+    try {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify({
+        analytics: granted,
+        version:   CONSENT_VER,
+        at:        new Date().toISOString()
+      }));
+    } catch (e) {}
+  }
+
+  /* ── where this visit came from ────────────────────────────────── */
+
+  /* Captured once per session, on the first page. By the time somebody
+     fills in a form they are three clicks deep and the campaign that
+     brought them is long gone from the URL — so we keep it here and
+     attach it to the enquiry, which is how a lead can later be traced
+     back to the keyword that produced it. */
+  function captureAttribution() {
+    try {
+      if (sessionStorage.getItem(ATTR_KEY)) return;
+      var q = new URLSearchParams(location.search);
+      var attr = {
+        source:   q.get('utm_source')   || '',
+        medium:   q.get('utm_medium')   || '',
+        campaign: q.get('utm_campaign') || '',
+        term:     q.get('utm_term')     || '',
+        content:  q.get('utm_content')  || '',
+        gclid:    q.get('gclid')        || '',
+        fbclid:   q.get('fbclid')       || '',
+        landing:  location.pathname,
+        referrer: document.referrer || '',
+        at:       new Date().toISOString()
+      };
+      sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr));
+    } catch (e) {}
+  }
+
+  function attribution() {
+    try { return JSON.parse(sessionStorage.getItem(ATTR_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+
+  /* ── loading GTM ───────────────────────────────────────────────── */
+
+  var loaded = false;
+
+  function loadGTM() {
+    if (loaded || !MG_GTM_ID) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(MG_GTM_ID);
+    document.head.appendChild(s);
+  }
+
+  /* Events raised before consent (or before the container is set) are
+     kept, not dropped: if someone accepts on the way out we still want
+     to know what they looked at. */
+  var pending = [];
+
+  function track(name, params) {
+    var ev = {};
+    for (var k in (params || {})) if (params.hasOwnProperty(k)) ev[k] = params[k];
+    ev.event = name;
+
+    var c = readConsent();
+    if (!c || !c.analytics || !MG_GTM_ID) { pending.push(ev); return; }
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(ev);
+  }
+
+  function flush() {
+    window.dataLayer = window.dataLayer || [];
+    while (pending.length) window.dataLayer.push(pending.shift());
+  }
+
+  /* ── the banner ────────────────────────────────────────────────── */
+
+  /* It used to live in index.html, where Decline and Accept All ran the
+     same two statements — hide yourself, set a flag — so declining did
+     nothing at all, and no other page asked the question in the first
+     place. Now it is one banner, on every page that measures, and the
+     two buttons differ. */
+
+  var BANNER_ID = 'cookieBanner';
+
+  function buildBanner() {
+    var wrap = document.createElement('div');
+    wrap.id = BANNER_ID;
+    wrap.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:9999;' +
+      'background:rgba(13,13,13,0.97);border-top:1px solid rgba(255,255,255,0.08);' +
+      'padding:16px 40px;display:flex;align-items:center;justify-content:space-between;' +
+      'gap:24px;flex-wrap:wrap;';
+
+    var copy = document.createElement('div');
+    copy.style.cssText = 'font-size:11px;color:rgba(255,255,255,0.55);font-weight:300;' +
+      'line-height:1.7;max-width:700px;';
+    copy.appendChild(document.createTextNode(
+      'We use cookies to understand how the site is used. Analytics stay off ' +
+      'until you accept, and declining keeps the site working exactly as it is. '));
+
+    var link = document.createElement('a');
+    link.href = '#';
+    link.textContent = 'Privacy Policy';
+    link.style.cssText = 'color:rgba(255,255,255,0.8);text-decoration:underline;margin-left:6px;';
+    link.onclick = function (e) {
+      e.preventDefault();
+      if (typeof window.openPrivacy === 'function') window.openPrivacy();
+    };
+    copy.appendChild(link);
+
+    var btns = document.createElement('div');
+    btns.style.cssText = 'display:flex;gap:10px;flex-shrink:0;';
+
+    var base = 'font-size:9px;letter-spacing:0.15em;text-transform:uppercase;' +
+               "cursor:pointer;font-family:'Figtree','Noto Sans Thai',sans-serif;";
+
+    var no = document.createElement('button');
+    no.textContent = 'Decline';
+    no.style.cssText = base + 'background:rgba(255,255,255,0.08);' +
+      'border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);padding:8px 18px;';
+    no.onclick = function () { decide(false); };
+
+    var yes = document.createElement('button');
+    yes.textContent = 'Accept';
+    yes.style.cssText = base + 'background:#fff;border:none;color:#0D0D0D;' +
+      'font-weight:600;padding:8px 22px;';
+    yes.onclick = function () { decide(true); };
+
+    btns.appendChild(no);
+    btns.appendChild(yes);
+    wrap.appendChild(copy);
+    wrap.appendChild(btns);
+    return wrap;
+  }
+
+  function decide(granted) {
+    writeConsent(granted);
+    var el = document.getElementById(BANNER_ID);
+    if (el) el.style.display = 'none';
+    if (granted) { loadGTM(); flush(); }
+    else pending.length = 0;   /* they said no — forget what we were holding */
+  }
+
+  function showBannerIfNeeded() {
+    if (!MG_GTM_ID) return;          /* nothing to consent to yet */
+    if (readConsent()) return;       /* already answered */
+    var existing = document.getElementById(BANNER_ID);
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    document.body.appendChild(buildBanner());
+  }
+
+  /* ── start ─────────────────────────────────────────────────────── */
+
+  captureAttribution();
+
+  var c = readConsent();
+  if (c && c.analytics) { loadGTM(); flush(); }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', showBannerIfNeeded);
+  } else {
+    showBannerIfNeeded();
+  }
+
+  /* ── what the rest of the site calls ───────────────────────────── */
+
+  window.mgTrack       = track;
+  window.mgAttribution = attribution;
+  window.mgConsent     = {
+    accept: function () { decide(true); },
+    reject: function () { decide(false); },
+    state:  readConsent
+  };
+})();
