@@ -170,10 +170,11 @@ footer a{text-decoration:none}
 .nest .top>div{display:grid;gap:4px;min-width:0}
 .nest .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--accent)}
 .nest h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,4vw,40px);line-height:1;color:var(--ink)}
-.nest h2.mark{display:inline-grid;justify-items:start;gap:2px;margin-block:2px 4px}
-.nest h2 .word{font-size:clamp(38px,5vw,52px);line-height:.9;letter-spacing:-.01em}
-.nest h2 .plus{color:var(--accent);font-style:italic;margin-left:1px}
-.nest h2 .sub{font-family:var(--body);font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--mid);padding-left:3px}
+.nest h2.mark{display:inline-flex;align-items:center;gap:14px;margin-block:6px 6px;font-family:var(--body)}
+.nest h2 .glyph{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#d6b679,#8a6d3b);color:#fffaf2;font:600 23px/1 var(--body);letter-spacing:-.03em;box-shadow:0 10px 22px -12px rgba(138,109,59,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.nest h2 .wm{display:grid;gap:5px}
+.nest h2 .word{font:600 clamp(26px,3.4vw,34px)/1 var(--body);letter-spacing:-.025em;color:var(--ink)}
+.nest h2 .sub{font:600 10px/1 var(--body);letter-spacing:.42em;text-transform:uppercase;color:var(--accent);padding-left:1px}
 .nest .lead{color:var(--mid);font-size:14.5px}
 .nest .ask{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
 .nest .ask:hover{text-decoration:underline}
@@ -238,7 +239,7 @@ body.menu-open{overflow:hidden}
     <nav aria-label="Main">
       <a href="../rent-condo.html#tenant"><span><b data-th="ผู้เช่า" data-ru="Арендаторам">Tenant</b></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       <a href="owners.html"><span><b data-th="เจ้าของห้อง" data-ru="Владельцам">Owner</b></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      <a href="#nest"><span><b data-th="Nest+ concierge" data-ru="Nest+ concierge">Nest+ concierge</b></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a href="#nest"><span><b data-th="The Reserve concierge" data-ru="The Reserve concierge">The Reserve concierge</b></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       <a href="https://wa.me/66899723321" target="_blank" rel="noopener"><span><b data-th="ติดต่อเรา" data-ru="Связаться с нами">Contact us</b></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </nav>
     <p class="pf">contact@mgroupestates.com</p>
@@ -364,10 +365,10 @@ body.menu-open{overflow:hidden}
     <div class="top">
       <div>
         <p class="eyebrow" data-th="MGROUP Estates ดูแลอะไรให้คุณ" data-ru="Чем помогает MGROUP Estates">What MGROUP Estates takes care of</p>
-        <h2 class="mark" aria-label="Nest+ concierge"><span class="word">Nest<span class="plus">+</span></span><span class="sub">concierge</span></h2>
-        <p class="lead" data-th="เช่ากับเรา ใช้บริการ Nest+ concierge ได้ตลอดสัญญาเช่า" data-ru="Арендуйте у нас и пользуйтесь Nest+ concierge весь срок аренды.">Rent with us and you can use Nest+ concierge for as long as your lease runs.</p>
+        <h2 class="mark" aria-label="The Reserve concierge"><span class="glyph" aria-hidden="true">R</span><span class="wm"><span class="word">The Reserve</span><span class="sub">concierge</span></span></h2>
+        <p class="lead" data-th="เช่ากับเรา ใช้บริการ The Reserve concierge ได้ตลอดสัญญาเช่า" data-ru="Арендуйте у нас и пользуйтесь The Reserve concierge весь срок аренды.">Rent with us and you can use The Reserve concierge for as long as your lease runs.</p>
       </div>
-      <a class="ask" href="https://wa.me/66899723321?text=Nest%2B%20concierge" target="_blank" rel="noopener" data-th="สอบถาม Nest+ →" data-ru="Узнать о Nest+ →">Ask about Nest+ →</a>
+      <a class="ask" href="https://wa.me/66899723321?text=The%20Reserve%20concierge" target="_blank" rel="noopener" data-th="สอบถาม The Reserve →" data-ru="Узнать о The Reserve →">Ask about The Reserve →</a>
     </div>
     <ul>
       <li title="We meet you at the condominium, check the unit with you and hand over the keys."><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4.5"/><circle cx="8" cy="12" r="1.2"/><path d="M12.5 12H21M18 12v3.5M21 12v2.5"/></svg></span><b data-th="ช่วยย้ายเข้า" data-ru="Помощь с заездом">Move-in help</b></li>
