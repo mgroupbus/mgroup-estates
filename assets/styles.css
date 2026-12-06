@@ -6186,20 +6186,34 @@ p + p{margin-top:14px}
 /* Transparent over the film, with a hairline rather than a solid slab —
    the photography stays the loudest thing in the band. No backdrop blur:
    on iOS that filter has already cost this site a whole-page blur once. */
+/* No box. The box moved only on hover, which on a phone means it never
+   moved at all — the one control in the band sat there looking like a
+   caption. A rule under the words draws itself across on a slow loop, so
+   it reads as something to press before anyone touches it. */
 .ff-cta{
-  display:inline-block; font-family:var(--font-body);
+  position:relative; display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--font-body);
   font-size:11px; font-weight:600; letter-spacing:.18em;
   text-transform:uppercase; color:#fff;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.55);
-  padding:14px 30px; text-decoration:none;
-  transition:background .3s ease, border-color .3s ease, transform .3s ease;
+  padding:7px 2px 9px; text-decoration:none;
+  background:none; border:0;
 }
-.ff-cta:hover{
-  background:rgba(255,255,255,.18);
-  border-color:#fff;
-  transform:translateY(-1px);
+.ff-cta::after{            /* the rail the line runs on */
+  content:""; position:absolute; left:0; bottom:0; height:1px; width:100%;
+  background:rgba(255,255,255,.3);
 }
+.ff-cta::before{           /* the line itself */
+  content:""; position:absolute; left:0; bottom:0; height:1px; width:100%;
+  background:#fff; transform:scaleX(.26); transform-origin:left; z-index:1;
+  animation:ff-draw 3.4s cubic-bezier(.4,0,.2,1) infinite;
+}
+@keyframes ff-draw{
+  0%{transform:scaleX(.26)} 42%{transform:scaleX(1)}
+  72%{transform:scaleX(1)}  100%{transform:scaleX(.26)}
+}
+.ff-cta-arw{transition:transform .35s cubic-bezier(.3,1,.4,1)}
+.ff-cta:hover::before{transform:scaleX(1); animation:none}
+.ff-cta:hover .ff-cta-arw{transform:translateX(5px)}
 .ff-cta:focus-visible{outline:2px solid #fff; outline-offset:3px}
 @media(max-width:700px){
   .ff{height:min(70vh,540px); min-height:380px}
@@ -6207,7 +6221,8 @@ p + p{margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .ff-video{display:none}
-  .ff-cta{transition:none}
+  .ff-cta::before{animation:none; transform:scaleX(1)}
+  .ff-cta-arw{transition:none}
 }
 
 /* A quiet line under the collection cards pointing at the condominium
