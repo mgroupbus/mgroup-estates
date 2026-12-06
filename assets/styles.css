@@ -6527,3 +6527,29 @@ body[data-page="how-to-buy"] #processPage{padding-top:0!important}
   .mg-card,.mg-shot img,.mg-go svg{transition:none!important}
   .mg-card:hover{transform:none}
 }
+
+/* ═══ SERVICE CARDS — the card itself, not just its label ══════════
+   The four cards were square-cornered slabs that scaled the whole tile
+   on hover, text and all, which is why the type seemed to swim. They now
+   match the property card: rounded, lifting on hover, with the
+   photograph zooming inside a fixed frame instead of the frame growing.
+   The picture moved from a CSS background into an <img> so it can be
+   lazy-loaded and zoomed on its own. */
+.svc3-card{
+  border-radius:18px;
+  transform:none!important;
+  box-shadow:0 1px 2px rgba(26,21,17,.05);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1),box-shadow .45s ease!important}
+.svc3-card:hover,.svc3-card:focus-visible{
+  transform:translateY(-6px)!important;
+  box-shadow:0 26px 54px -20px rgba(26,21,17,.34)!important}
+.svc3-card:focus-visible{outline:2px solid var(--stone,#B08D5B);outline-offset:3px}
+.svc3-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 1.2s cubic-bezier(.2,.8,.3,1)}
+.svc3-card:hover .svc3-img{transform:scale(1.06)}
+/* the scrim has to sit above the photograph now that it is a real element */
+.svc3-card::after{z-index:1}
+@media(prefers-reduced-motion:reduce){
+  .svc3-card,.svc3-img{transition:none!important}
+  .svc3-card:hover{transform:none!important}
+}
