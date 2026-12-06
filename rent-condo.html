@@ -216,29 +216,26 @@ details.q .chev svg{width:14px;height:14px}
 /* How renting works: step cards that reveal one by one */
 ol.flow2{list-style:none;display:grid;gap:0;max-width:560px}
 ol.flow2 .st{display:grid;justify-items:stretch}
-ol.flow2 .card{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:16px 18px;border-radius:22px;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 30px -24px rgba(51,41,31,.45)}
-ol.flow2 .emo{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1;
-  background:radial-gradient(circle at 30% 25%,#fff6e3 0,#e9d3a6 55%,#c9a96a 100%);box-shadow:inset 0 0 0 1px rgba(138,109,59,.35),0 8px 18px -8px rgba(138,109,59,.7)}
-ol.flow2 .sub-emo{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--paper);box-shadow:0 0 0 2px var(--paper),0 2px 6px rgba(0,0,0,.2)}
+ol.flow2 .card{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:16px 18px;border-radius:22px;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 30px -24px rgba(51,41,31,.45)}
+ol.flow2 .emo{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 10%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+ol.flow2 .emo svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 ol.flow2 .tx{min-width:0}
 ol.flow2 h3{font:600 16px/1.3 var(--body);color:var(--ink);margin:0}
 :lang(th) ol.flow2 h3{font-family:"Noto Sans Thai",var(--body)}
 ol.flow2 .tx p{font-size:13.5px;line-height:1.45;color:var(--mid);margin-top:3px}
 ol.flow2 .ok{color:var(--accent);display:grid}
-ol.flow2 .ok svg{width:26px;height:26px}
+ol.flow2 .ok svg{width:22px;height:22px}
 ol.flow2 .cap{text-align:center;margin:12px 0 0;font:600 14px var(--body);color:var(--ink);letter-spacing:.01em}
 ol.flow2 .cap b{color:var(--accent);font-variant-numeric:tabular-nums}
 ol.flow2 .arr{position:relative;display:grid;justify-items:center;height:46px;margin:2px 0 6px;color:var(--stone)}
 ol.flow2 .arr i{width:1.5px;height:30px;background:linear-gradient(var(--line),var(--stone));transform-origin:top}
 ol.flow2 .arr svg{width:16px;height:16px;margin-top:-4px;animation:flowdrop 1.6s ease-in-out infinite}
 @keyframes flowdrop{0%,100%{transform:translateY(-2px);opacity:.5}50%{transform:translateY(4px);opacity:1}}
-/* reveal: only steps still below the screen start hidden (set by script) */
-ol.flow2.anim .st{opacity:0;transform:translateY(22px)}
-ol.flow2.anim .st.in{opacity:1;transform:none;transition:opacity .6s ease var(--d),transform .6s cubic-bezier(.2,.8,.2,1) var(--d)}
-ol.flow2.anim .st .arr i{transform:scaleY(0)}
-ol.flow2.anim .st.in .arr i{transform:scaleY(1);transition:transform .5s ease calc(var(--d) + .45s)}
-@media (prefers-reduced-motion:reduce){ol.flow2 .arr svg{animation:none}ol.flow2.anim .st{opacity:1;transform:none}}
-@media(max-width:420px){ol.flow2 .card{grid-template-columns:48px 1fr auto;gap:12px;padding:14px}ol.flow2 .emo{width:48px;height:48px;font-size:22px}}
+/* reveal follows the scroll (script sets --p from 0 to 1 per step) */
+ol.flow2.scroll .st{opacity:var(--p,1);transform:translateY(calc((1 - var(--p,1)) * 28px))}
+ol.flow2.scroll .arr i{transform:scaleY(var(--q,1))}
+@media (prefers-reduced-motion:reduce){ol.flow2 .arr svg{animation:none}ol.flow2.scroll .st{opacity:1;transform:none}}
+@media(max-width:420px){ol.flow2 .card{gap:12px;padding:14px}}
 
 /* Nest+ concierge: compact header + six small icon tiles */
 .nest{background:var(--band);border-block:1px solid var(--line);padding-block:0}
@@ -466,7 +463,6 @@ footer .legal{border-top:1px solid color-mix(in srgb,var(--page) 18%,transparent
 <section id="how" class="band">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow" data-th="ขั้นตอนการเช่า" data-ru="Как это работает">How it works</p>
       <h2 data-th="ฉันต้องการเช่า" data-ru="Хочу арендовать">I want to rent</h2>
     </div>
 
@@ -474,10 +470,10 @@ footer .legal{border-top:1px solid color-mix(in srgb,var(--page) 18%,transparent
     <div id="tenant" class="grid2">
       <div>
         <ol class="flow2" id="flow2">
-          <li class="st" style="--d:0.00s"><div class="card"><span class="emo" aria-hidden="true">📲</span><div class="tx"><h3 data-th="กดนัดหมายในระบบ" data-ru="Оставьте заявку">Request an appointment</h3><p data-th="เลือกคอนโด วันเข้าอยู่ และงบประมาณ แล้วกดส่งแบบฟอร์ม" data-ru="Выберите кондо, дату заезда и бюджет и отправьте форму.">Choose a condominium, your move-in date and budget, then send the form.</p></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></span></div><p class="cap"><b>01</b> / <span data-th="ใช้เวลา 1 นาที" data-ru="Занимает 1 минуту">Takes 1 minute</span></p><span class="arr" aria-hidden="true"><i></i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></li>
-          <li class="st" style="--d:0.18s"><div class="card"><span class="emo" aria-hidden="true">💬</span><div class="tx"><h3 data-th="แอดมินติดต่อกลับ" data-ru="Администратор свяжется с вами">Our admin contacts you</h3><p data-th="ทีมงานตอบกลับทาง WhatsApp พร้อมห้องว่าง รูปภาพ และราคา" data-ru="Мы пришлём в WhatsApp свободные квартиры, фото и цены.">We reply on WhatsApp with available units, photos and rates.</p></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></span></div><p class="cap"><b>02</b> / <span data-th="ภายในวันทำการ" data-ru="В тот же рабочий день">Same business day</span></p><span class="arr" aria-hidden="true"><i></i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></li>
-          <li class="st" style="--d:0.36s"><div class="card"><span class="emo" aria-hidden="true">🏙️<span class="sub-emo">📹</span></span><div class="tx"><h3 data-th="นัดดูห้อง: ไปดูจริง หรือวิดีโอคอล" data-ru="Просмотр: на месте или по видеосвязи">View on site or by video call</h3><p data-th="นัดวันดูห้องที่สะดวก เรายืนยันเวลาอีกครั้งก่อนวันนัด" data-ru="Назначаем удобную дату просмотра и заранее подтверждаем время.">We set a viewing date that suits you and confirm the time beforehand.</p></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></span></div><p class="cap"><b>03</b> / <span data-th="ดูห้องจริงหรือวิดีโอคอล" data-ru="Лично или по видеосвязи">In person or video call</span></p><span class="arr" aria-hidden="true"><i></i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></li>
-          <li class="st" style="--d:0.54s"><div class="card"><span class="emo" aria-hidden="true">🗝️</span><div class="tx"><h3 data-th="ทำสัญญาเช่า" data-ru="Подпишите договор">Sign the lease</h3><p data-th="เลือกห้องได้แล้ว เราจัดทำสัญญาเช่าและนัดรับกุญแจ" data-ru="Когда вы выбрали квартиру, мы готовим договор аренды и передаём ключи.">Once you've chosen, we prepare the rental agreement and hand over the keys.</p></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></span></div><p class="cap"><b>04</b> / <span data-th="พร้อมย้ายเข้า" data-ru="Можно заезжать">Ready to move in</span></p></li>
+          <li class="st" style="--d:0.00s"><div class="card"><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div class="tx"><h3 data-th="กดนัดหมายในระบบ" data-ru="Оставьте заявку">Request an appointment</h3><p data-th="เลือกคอนโดแล้วกดส่ง" data-ru="Выберите кондо и отправьте заявку.">Pick a condominium and send.</p></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></span></div><p class="cap"><b>01</b> / <span data-th="ใช้เวลา 1 นาที" data-ru="Занимает 1 минуту">Takes 1 minute</span></p><span class="arr" aria-hidden="true"><i></i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></li>
+          <li class="st" style="--d:0.18s"><div class="card"><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9.5L5 19.5v-3.5H4z"/><path d="M8.5 10.5h7"/></svg></span><div class="tx"><h3 data-th="แอดมินติดต่อกลับ" data-ru="Администратор свяжется с вами">Our admin contacts you</h3><p data-th="ส่งห้องว่าง รูป และราคาทาง WhatsApp" data-ru="Квартиры, фото и цены в WhatsApp.">Units, photos and rates on WhatsApp.</p></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></span></div><p class="cap"><b>02</b> / <span data-th="ภายในวันทำการ" data-ru="В тот же рабочий день">Same business day</span></p><span class="arr" aria-hidden="true"><i></i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></li>
+          <li class="st" style="--d:0.36s"><div class="card"><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/></svg></span><div class="tx"><h3 data-th="นัดดูห้อง: ไปดูจริง หรือวิดีโอคอล" data-ru="Просмотр: на месте или по видеосвязи">View on site or by video call</h3><p data-th="ในวันเวลาที่คุณสะดวก" data-ru="В удобное для вас время.">At a time that suits you.</p></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></span></div><p class="cap"><b>03</b> / <span data-th="ดูห้องจริงหรือวิดีโอคอล" data-ru="Лично или по видеосвязи">In person or video call</span></p><span class="arr" aria-hidden="true"><i></i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></li>
+          <li class="st" style="--d:0.54s"><div class="card"><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></span><div class="tx"><h3 data-th="ทำสัญญาเช่า" data-ru="Подпишите договор">Sign the lease</h3><p data-th="รับกุญแจแล้วย้ายเข้า" data-ru="Получите ключи и заезжайте.">Get the keys and move in.</p></div><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></span></div><p class="cap"><b>04</b> / <span data-th="พร้อมย้ายเข้า" data-ru="Можно заезжать">Ready to move in</span></p></li>
         </ol>
       </div>
       <form class="card" id="apptForm" autocomplete="on">
@@ -657,15 +653,24 @@ footer .legal{border-top:1px solid color-mix(in srgb,var(--page) 18%,transparent
     if(el&&el.classList.contains("item")){location.href=el.getAttribute("href")+location.search}
   }
 
-  /* How renting works: steps come in one after another when scrolled to */
+  /* I want to rent: each step fades in and rises as you scroll down to it */
   (function(){
     var ol=document.getElementById("flow2");
-    if(!ol||!("IntersectionObserver" in window))return;
+    if(!ol)return;
     try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}
-    if(ol.getBoundingClientRect().top<window.innerHeight*0.9)return; /* already on screen: leave it shown */
-    ol.classList.add("anim");
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.35});
-    Array.prototype.forEach.call(ol.querySelectorAll(".st"),function(li,i){li.style.setProperty("--d",(i*0.12)+"s");io.observe(li)});
+    var steps=Array.prototype.slice.call(ol.querySelectorAll(".st")),ticking=false;
+    function clamp(v){return v<0?0:v>1?1:v}
+    function update(){
+      ticking=false;var vh=window.innerHeight;
+      steps.forEach(function(li){
+        var top=li.getBoundingClientRect().top;
+        li.style.setProperty("--p",clamp((vh*0.95-top)/(vh*0.28)).toFixed(3));   /* step appears */
+        li.style.setProperty("--q",clamp((vh*0.80-top)/(vh*0.30)).toFixed(3));   /* its arrow grows after */
+      });
+    }
+    ol.classList.add("scroll");update();
+    window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+    window.addEventListener("resize",update);
   })();
   window.addEventListener("hashchange",openHash);
 
