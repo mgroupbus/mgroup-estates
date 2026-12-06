@@ -5437,7 +5437,8 @@ footer{background:var(--black)}
    the single most important number on the page had nothing setting it
    apart. A warm bronze keeps it inside the brown family but reads as
    the accent it should be. */
-:root{ --price:#8A6534; }
+/* Prices are the site's ink, not a bronze of their own. */
+:root{ --price:#33291F; }
 
 .det-inline-price-main,
 .prop-card-price,
@@ -5449,10 +5450,11 @@ footer{background:var(--black)}
   font-weight:600!important;
   letter-spacing:-.01em}
 
-/* on dark card overlays the bronze needs lifting to stay legible */
+/* These three sit on a photograph under a dark gradient, where ink would
+   be unreadable. They take white — the bronze is gone from them too. */
 .inv-card-price,.det-sim-card .det-sim-price{
-  color:#D8B27A!important}
-.prop-card-over .prop-card-price{color:#D8B27A!important}
+  color:#fff!important}
+.prop-card-over .prop-card-price{color:#fff!important}
 
 /* keep the label and the USD line quiet so the number leads */
 .det-inline-price-lbl{color:rgba(51,41,31,.42)!important}
@@ -5487,8 +5489,8 @@ footer{background:var(--black)}
   .inv-card-price,.prop-card-price{font-size:16px!important}
 }
 
-/* slider card price: bronze on the dark overlay, never wrapping */
-.inv-card .inv-card-price{color:#D8B27A!important;white-space:nowrap!important}
+/* slider card price: white on the dark overlay, never wrapping */
+.inv-card .inv-card-price{color:#fff!important;white-space:nowrap!important}
 .inv-card .inv-card-price + span,
 .inv-card [style*="letter-spacing:0.15em"]{flex:1 1 auto;min-width:0;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -5554,7 +5556,7 @@ footer{background:var(--black)}
   letter-spacing:.2em!important;text-transform:uppercase!important;
   color:rgba(255,255,255,.55)!important;margin-bottom:5px!important}
 .det-sim-card .inv-card-price,.inv-card .inv-card-price{
-  font-size:20px!important;font-weight:600!important;color:#D8B27A!important;
+  font-size:20px!important;font-weight:600!important;color:#fff!important;
   white-space:nowrap!important}
 .det-sim-loc,.inv-card-loc{
   font-size:8.5px!important;letter-spacing:.18em!important;
@@ -6067,7 +6069,7 @@ p + p{margin-top:14px}
 .map-row--nopin{cursor:default;opacity:.62}
 .map-row-name{font-size:13px;font-weight:600;color:var(--ink,#33291F);line-height:1.4}
 .map-row-meta{font-size:11px;color:var(--stone,#9A8467);letter-spacing:.04em}
-.map-row-price{font-size:13px;font-weight:600;color:var(--price,#8A6534);
+.map-row-price{font-size:13px;font-weight:600;color:var(--price,#33291F);
   font-variant-numeric:lining-nums tabular-nums}
 .map-row-flag{font-size:9px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--stone,#9A8467)}
@@ -6095,7 +6097,7 @@ p + p{margin-top:14px}
 .map-pop-loc{font-size:10px;letter-spacing:.11em;text-transform:uppercase;
   color:var(--stone,#9A8467);margin-top:5px}
 .map-pop-specs{font-size:11px;color:var(--mid,#6B5A47);margin-top:7px}
-.map-pop-price{font-size:15px;font-weight:600;color:var(--price,#8A6534);
+.map-pop-price{font-size:15px;font-weight:600;color:var(--price,#33291F);
   margin-top:7px;font-variant-numeric:lining-nums tabular-nums}
 .map-pop-links{display:flex;gap:8px;margin-top:12px}
 .map-pop-btn,.map-pop-dir{flex:1;text-align:center;text-decoration:none;
