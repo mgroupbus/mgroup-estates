@@ -43,6 +43,16 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "rent.mgroupestates.com"
+        }
+      ],
+      "destination": "/rent-home.html"
+    },
+    {
       "source": "/agent",
       "destination": "/admin/agent-portal"
     }
