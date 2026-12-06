@@ -190,7 +190,7 @@ def nest_block():
   <div class="wrap">
     <div class="top">
       <div>
-        <p class="eyebrow" data-th="MGROUP Estates ดูแลอะไรให้คุณ" data-ru="Чем помогает MGROUP Estates">What MGROUP Estates takes care of</p>
+        <p class="eyebrow" data-th="เราดูแลอะไรให้คุณ" data-ru="Чем мы помогаем">What we take care of</p>
         <h2 class="mark" aria-label="The Reserve concierge"><span class="glyph" aria-hidden="true">R</span><span class="wm"><span class="word">The Reserve</span><span class="sub">concierge</span></span></h2>
         <p class="lead" data-th="เช่ากับเรา ใช้บริการ The Reserve concierge ได้ตลอดสัญญาเช่า" data-ru="Арендуйте у нас и пользуйтесь The Reserve concierge весь срок аренды.">Rent with us and you can use The Reserve concierge for as long as your lease runs.</p>
       </div>
@@ -840,9 +840,9 @@ OWNER_FAQ = [
      "คุณเป็นผู้กำหนด เราแนะนำราคาจากห้องใกล้เคียงและฤดูกาล แล้วคุณตัดสินใจ",
      "Вы. Мы предлагаем цену на основе похожих квартир и сезона, решение за вами."),
     ("What do my tenants get?", "ผู้เช่าของฉันจะได้อะไร", "Что получают мои арендаторы?",
-     "Every MGROUP Estates tenant can use The Reserve concierge: move-in help, internet and utilities, cleaning, car rental, airport transfers and repairs. It makes your unit easier to rent.",
-     "ผู้เช่าของ MGROUP Estates ทุกคนใช้บริการ The Reserve concierge ได้ ทั้งช่วยย้ายเข้า น้ำไฟอินเทอร์เน็ต แม่บ้าน เช่ารถ รับส่งสนามบิน และแจ้งซ่อม ทำให้ห้องของคุณปล่อยเช่าได้ง่ายขึ้น",
-     "Каждый арендатор MGROUP Estates пользуется The Reserve concierge: помощь с заездом, интернет и коммуналка, уборка, аренда машины, трансфер и ремонт. Так вашу квартиру проще сдать."),
+     "Every tenant can use The Reserve concierge: move-in help, internet and utilities, cleaning, car rental, airport transfers and repairs. It makes your unit easier to rent.",
+     "ผู้เช่าทุกคนใช้บริการ The Reserve concierge ได้ ทั้งช่วยย้ายเข้า น้ำไฟอินเทอร์เน็ต แม่บ้าน เช่ารถ รับส่งสนามบิน และแจ้งซ่อม ทำให้ห้องของคุณปล่อยเช่าได้ง่ายขึ้น",
+     "Каждый арендатор пользуется The Reserve concierge: помощь с заездом, интернет и коммуналка, уборка, аренда машины, трансфер и ремонт. Так вашу квартиру проще сдать."),
 ]
 
 OWNER_EXTRA_CSS = """
@@ -1009,7 +1009,7 @@ def owners_page():
     <div class="answer">
       <div>
         <h2 data-th="สรุปสั้นๆ" data-ru="Коротко">In short</h2>
-        <p data-th="MGROUP Estates ช่วยเจ้าของคอนโดในบางเทา เชิงทะเล และลากูน่า ภูเก็ต ปล่อยเช่าห้อง เราทำประกาศ ยิงโฆษณา คัดกรองผู้เช่า พาดูห้อง และทำสัญญาเช่า ไม่มีค่าใช้จ่ายล่วงหน้า เราได้รับค่าคอมมิชชั่นเมื่อปล่อยเช่าได้เท่านั้น" data-ru="MGROUP Estates помогает владельцам кондо в Банг Тао, Ченг Талае и Лагуне на Пхукете сдавать квартиры. Мы готовим объявление, даём рекламу, проверяем арендаторов, проводим показы и оформляем договор. Без предоплаты: комиссия только после сдачи.">MGROUP Estates helps condominium owners in Bang Tao, Cherng Talay and Laguna, Phuket rent out their units. We prepare the listing, run the ads, screen tenants, arrange viewings and prepare the lease. There is nothing to pay upfront; we earn a commission only when your unit is rented.</p>
+        <p data-th="เราช่วยเจ้าของคอนโดในบางเทา เชิงทะเล และลากูน่า ภูเก็ต ปล่อยเช่าห้อง เราทำประกาศ ยิงโฆษณา คัดกรองผู้เช่า พาดูห้อง และทำสัญญาเช่า ไม่มีค่าใช้จ่ายล่วงหน้า เราได้รับค่าคอมมิชชั่นเมื่อปล่อยเช่าได้เท่านั้น" data-ru="MGROUP Estates помогает владельцам кондо в Банг Тао, Ченг Талае и Лагуне на Пхукете сдавать квартиры. Мы готовим объявление, даём рекламу, проверяем арендаторов, проводим показы и оформляем договор. Без предоплаты: комиссия только после сдачи.">We help condominium owners in Bang Tao, Cherng Talay and Laguna, Phuket rent out their units. We prepare the listing, run the ads, screen tenants, arrange viewings and prepare the lease. There is nothing to pay upfront; we earn a commission only when your unit is rented.</p>
       </div>
       <dl>
         <dt data-th="พื้นที่" data-ru="Районы">Areas</dt><dd data-th="บางเทา · เชิงทะเล · ลากูน่า" data-ru="Банг Тао · Ченг Талай · Лагуна">Bang Tao · Cherng Talay · Laguna</dd>

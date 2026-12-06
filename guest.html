@@ -443,7 +443,7 @@
     </form>
     <div class="lerr" id="lerr"></div>
     <div class="lnote">No account? Every booking we send you in chat opens without a sign-in.
-      Ask your MGROUP contact for your link.</div>
+      Ask your contact for your link.</div>
     <div class="lfoot">MGROUP Estates · Phuket</div>
   </div>
 </div>
@@ -691,8 +691,8 @@
       route();
     }).catch(function(e){
       $('boot').style.display='none';
-      var m={expired:['This link has expired','Ask your MGROUP contact to send you a fresh one.'],
-             revoked:['This link was withdrawn','Ask your MGROUP contact to send you a new one.'],
+      var m={expired:['This link has expired','Ask your contact to send you a fresh one.'],
+             revoked:['This link was withdrawn','Ask your contact to send you a new one.'],
              not_found:['We could not find this link','Please check it was copied in full.'],
              unauthorized:['Your session has ended','Please sign in again.']}[e.code]
              ||['Something went wrong','Please try again in a moment.'];

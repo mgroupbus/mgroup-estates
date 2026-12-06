@@ -508,7 +508,7 @@
     <div class="tablecard" id="guestTable"><div class="state">Loading…</div></div>
   </div>
 
-  <div class="sharebar" id="shareBar" style="display:none"><b>Shared by MGROUP</b><span id="shareExp"></span></div>
+  <div class="sharebar" id="shareBar" style="display:none"><b>Shared with you</b><span id="shareExp"></span></div>
   <div id="view-booking" style="display:none">
     <div class="back" onclick="goBack()">&larr; Back to bookings</div>
     <div id="bookingDetail"></div>
@@ -913,7 +913,7 @@
     var html='<div class="hd"><div><div class="crumb">'+esc(v.name||'Booking')+'</div>'
       +'<h2>'+esc(b.booking_ref||'—')+' <span class="st st-'+esc(st)+'" style="vertical-align:6px;font-size:11px">'
       +esc((b.status||'—').replace(/_/g,' '))+'</span></h2></div></div>'
-      +'<div class="sharenote">Shared by MGROUP'
+      +'<div class="sharenote">Shared with you'
       +(d.expires_at?' &nbsp;·&nbsp; summary link, valid until '+fmtD(String(d.expires_at).slice(0,10)):'')+'</div>'
       +'<div class="sec" style="margin-top:14px"><div class="detbox">'
       +'<div class="dgh">Stay</div>'
