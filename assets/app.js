@@ -673,6 +673,41 @@ const IMG_BY_COLL = {
 function getDefaultImg(id, coll) {
   return IMG_BY_ID[id] || IMG_BY_COLL[coll] || IMG_BY_COLL['exclusive'];
 }
+/* Card images.
+
+   The properties table has no image column at all, so `p.img_url` was
+   always undefined and every card fell through to getDefaultImg() — a
+   hand-kept list of ids plus one stock photograph per collection. Any
+   listing added after that list was last edited therefore advertised
+   itself with a stock house: The Tales Story Two, a 49.5M baht villa,
+   was showing a brick house in Spain.
+
+   The photograph to lead with is already recorded: it is the row flagged
+   is_hero in property_images, which is what the listing page opens with
+   too. One request, newest flag wins, and the hand-kept list stays only
+   as the fallback for a listing with no photographs yet. */
+async function applyHeroImages() {
+  try {
+    const r = await fetch(SB_URL +
+      '/rest/v1/property_images?image_type=eq.project' +
+      '&select=property_id,url,is_hero,sort_order' +
+      '&order=property_id.asc,is_hero.desc,sort_order.asc',
+      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } });
+    if (!r.ok) return;
+    const rows = await r.json();
+    if (!Array.isArray(rows)) return;
+    const lead = {};
+    rows.forEach(function (row) {
+      if (!(row.property_id in lead)) lead[row.property_id] = row.url;
+    });
+    let n = 0;
+    PROPS.forEach(function (p) { if (lead[p.id]) { p.img = lead[p.id]; n++; } });
+    console.log('MGROUP: ' + n + ' cards using their own photograph');
+  } catch (e) {
+    /* leave each card with whatever image it already had */
+  }
+}
+
 async function loadPropsFromSupabase() {
   try {
     const r = await fetch(
@@ -716,6 +751,8 @@ async function loadPropsFromSupabase() {
         ptype:      p.property_type || '',
       };
     });
+
+    await applyHeroImages();
 
     console.log('MGROUP: Loaded ' + PROPS.length + ' properties from Supabase');
     return true;
