@@ -155,10 +155,11 @@ NEST_CSS = """
 .nest .top>div{display:grid;gap:4px;min-width:0}
 .nest .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--accent)}
 .nest h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,4vw,40px);line-height:1;color:var(--ink)}
-.nest h2.mark{display:inline-grid;justify-items:start;gap:2px;margin-block:2px 4px}
-.nest h2 .word{font-size:clamp(38px,5vw,52px);line-height:.9;letter-spacing:-.01em}
-.nest h2 .plus{color:var(--accent);font-style:italic;margin-left:1px}
-.nest h2 .sub{font-family:var(--body);font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--mid);padding-left:3px}
+.nest h2.mark{display:inline-flex;align-items:center;gap:14px;margin-block:6px 6px;font-family:var(--body)}
+.nest h2 .glyph{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#d6b679,#8a6d3b);color:#fffaf2;font:600 23px/1 var(--body);letter-spacing:-.03em;box-shadow:0 10px 22px -12px rgba(138,109,59,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.nest h2 .wm{display:grid;gap:5px}
+.nest h2 .word{font:600 clamp(26px,3.4vw,34px)/1 var(--body);letter-spacing:-.025em;color:var(--ink)}
+.nest h2 .sub{font:600 10px/1 var(--body);letter-spacing:.42em;text-transform:uppercase;color:var(--accent);padding-left:1px}
 .nest .lead{color:var(--mid);font-size:14.5px}
 .nest .ask{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
 .nest .ask:hover{text-decoration:underline}
@@ -190,10 +191,10 @@ def nest_block():
     <div class="top">
       <div>
         <p class="eyebrow" data-th="MGROUP Estates ดูแลอะไรให้คุณ" data-ru="Чем помогает MGROUP Estates">What MGROUP Estates takes care of</p>
-        <h2 class="mark" aria-label="Nest+ concierge"><span class="word">Nest<span class="plus">+</span></span><span class="sub">concierge</span></h2>
-        <p class="lead" data-th="เช่ากับเรา ใช้บริการ Nest+ concierge ได้ตลอดสัญญาเช่า" data-ru="Арендуйте у нас и пользуйтесь Nest+ concierge весь срок аренды.">Rent with us and you can use Nest+ concierge for as long as your lease runs.</p>
+        <h2 class="mark" aria-label="The Reserve concierge"><span class="glyph" aria-hidden="true">R</span><span class="wm"><span class="word">The Reserve</span><span class="sub">concierge</span></span></h2>
+        <p class="lead" data-th="เช่ากับเรา ใช้บริการ The Reserve concierge ได้ตลอดสัญญาเช่า" data-ru="Арендуйте у нас и пользуйтесь The Reserve concierge весь срок аренды.">Rent with us and you can use The Reserve concierge for as long as your lease runs.</p>
       </div>
-      <a class="ask" href="https://wa.me/{PHONE}?text=Nest%2B%20concierge" target="_blank" rel="noopener" data-th="สอบถาม Nest+ →" data-ru="Узнать о Nest+ →">Ask about Nest+ →</a>
+      <a class="ask" href="https://wa.me/{PHONE}?text=The%20Reserve%20concierge" target="_blank" rel="noopener" data-th="สอบถาม The Reserve →" data-ru="Узнать о The Reserve →">Ask about The Reserve →</a>
     </div>
     <ul>
 {items}
@@ -245,7 +246,7 @@ def menu_block(prefix, logo, owners_url):
     items = [
         (home + "#tenant", "", "Tenant", "ผู้เช่า", "Арендаторам", "Find a condominium and book a viewing", "หาคอนโดและนัดดูห้อง", "Выберите кондо и запишитесь на просмотр"),
         (owners_url, "", "Owner", "เจ้าของห้อง", "Владельцам", "List your condominium with us", "ลงประกาศปล่อยเช่ากับเรา", "Сдайте квартиру с нами"),
-        ("#nest", "", "Nest+ concierge", "Nest+ concierge", "Nest+ concierge", "What we take care of for tenants", "บริการดูแลผู้เช่า", "Сервис для арендаторов"),
+        ("#nest", "", "The Reserve concierge", "The Reserve concierge", "The Reserve concierge", "What we take care of for tenants", "บริการดูแลผู้เช่า", "Сервис для арендаторов"),
         (f"https://wa.me/{PHONE}", ' target="_blank" rel="noopener"', "Contact us", "ติดต่อเรา", "Связаться с нами", "Chat with us on WhatsApp", "แชตกับเราทาง WhatsApp", "Напишите нам в WhatsApp"),
     ]
     links = "\n".join(
@@ -839,9 +840,9 @@ OWNER_FAQ = [
      "คุณเป็นผู้กำหนด เราแนะนำราคาจากห้องใกล้เคียงและฤดูกาล แล้วคุณตัดสินใจ",
      "Вы. Мы предлагаем цену на основе похожих квартир и сезона, решение за вами."),
     ("What do my tenants get?", "ผู้เช่าของฉันจะได้อะไร", "Что получают мои арендаторы?",
-     "Every MGROUP Estates tenant can use Nest+ concierge: move-in help, internet and utilities, cleaning, car or scooter rental, airport transfers and repairs. It makes your unit easier to rent.",
-     "ผู้เช่าของ MGROUP Estates ทุกคนใช้บริการ Nest+ concierge ได้ ทั้งช่วยย้ายเข้า น้ำไฟอินเทอร์เน็ต แม่บ้าน เช่ารถ รับส่งสนามบิน และแจ้งซ่อม ทำให้ห้องของคุณปล่อยเช่าได้ง่ายขึ้น",
-     "Каждый арендатор MGROUP Estates пользуется Nest+ concierge: помощь с заездом, интернет и коммуналка, уборка, аренда машины или байка, трансфер и ремонт. Так вашу квартиру проще сдать."),
+     "Every MGROUP Estates tenant can use The Reserve concierge: move-in help, internet and utilities, cleaning, car or scooter rental, airport transfers and repairs. It makes your unit easier to rent.",
+     "ผู้เช่าของ MGROUP Estates ทุกคนใช้บริการ The Reserve concierge ได้ ทั้งช่วยย้ายเข้า น้ำไฟอินเทอร์เน็ต แม่บ้าน เช่ารถ รับส่งสนามบิน และแจ้งซ่อม ทำให้ห้องของคุณปล่อยเช่าได้ง่ายขึ้น",
+     "Каждый арендатор MGROUP Estates пользуется The Reserve concierge: помощь с заездом, интернет и коммуналка, уборка, аренда машины или байка, трансфер и ремонт. Так вашу квартиру проще сдать."),
 ]
 
 OWNER_EXTRA_CSS = """
