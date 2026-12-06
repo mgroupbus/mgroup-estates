@@ -4100,10 +4100,6 @@ body[data-page="how-to-buy"] #processPage, body[data-page="insights"] #insightsP
 .svc3{padding:88px 0 96px;background:var(--page,#F5F4F0)}
 .svc3-head{text-align:center;max-width:720px;margin:0 auto;padding:0 24px 40px}
 .svc3-sub{font-family:var(--font-body);font-size:15px;line-height:1.8;color:rgba(51,41,31,.6);margin:16px auto 28px;max-width:520px}
-.svc3-explore{display:inline-block;background:transparent;border:1px solid rgba(51,41,31,.55);color:var(--ink,#33291F);
-  padding:16px 44px;font-family:var(--font-body);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
-  font-weight:500;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
-.svc3-explore:hover{background:var(--ink,#33291F);color:#fff;border-color:var(--ink,#33291F)}
 
 .svc3-wrap{position:relative;margin-top:8px}
 .svc3-rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
@@ -4377,12 +4373,10 @@ html.mg-locked{overflow:hidden!important}
    into the card rail. Give each step room. */
 .svc3-heading{margin:0 0 28px!important}
 .svc3-head{padding:0 24px 8px!important}
-.svc3-explore{padding:15px 40px!important;margin-bottom:4px}
 .svc3-wrap{margin-top:34px!important}
 @media(max-width:760px){
   .svc3-heading{margin:0 0 20px!important}
-  .svc3-explore{padding:13px 32px!important}
-  .svc3-wrap{margin-top:24px!important}
+    .svc3-wrap{margin-top:24px!important}
 }
 
 /* ═══ LIFESTYLE CONCIERGE — service cards ═══════════════════════
