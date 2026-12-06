@@ -328,8 +328,6 @@ def card(p):
         f'<span class="card"{style}><span class="ttl">'
         f'<span class="area" data-th="{esc(p["area_th"])}">{esc(p["area"])}</span><h3>{esc(p["name"])}</h3>'
         f'<span class="price">฿{baht(p["lo"])} – {baht(p["hi"])} <small data-th="/ เดือน">/ month</small></span>'
-        f'<span class="beds" data-th="1–3 ห้องนอน · ดู 5 ห้อง">1–3 bedrooms · see 5 units</span>'
-        f'<span class="fitline">{" · ".join(tag_span(k) for k in FITS[p["slug"]][:3])}</span>'
         f'</span><span class="chev">{ARROW}</span></span></a>'
     )
 
@@ -376,6 +374,7 @@ def update_main():
     for p in PROJECTS:
         s = re.sub(r'"url":"https://mgroupestates.com/rent-condo#' + re.escape(p["slug"]) + '"',
                    f'"url":"{SITE}/rent/{p["slug"]}"', s)
+    s = re.sub(r"\n{3,}(?=/\* )", "\n\n", s)  # keep the CSS from gaining a blank line per build
     open(path, "w", encoding="utf-8").write(s)
 
 
