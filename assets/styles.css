@@ -6398,6 +6398,10 @@ p + p{margin-top:14px}
      padding moves off the hero and onto the text wrapper */
   padding-left:0!important;padding-right:0!important}
 .proc-hero-inner{padding-left:40px;padding-right:40px}
+/* the photograph starts at the very top of the page; the bar is already
+   transparent with a dark top gradient at scroll 0, so it reads over it */
+body[data-page="how-to-buy"] #processPage{padding-top:0!important}
+.proc-hero-bg{min-height:240px}
 @media(max-width:1160px){.proc-hero-inner{padding-left:28px;padding-right:28px}}
 @media(max-width:600px){.proc-hero-inner{padding-left:16px;padding-right:16px}}
 .proc-hero-bg{display:block;line-height:0;height:clamp(190px,26vw,300px);margin-bottom:48px}
