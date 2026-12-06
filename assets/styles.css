@@ -6402,6 +6402,10 @@ p + p{margin-top:14px}
    transparent with a dark top gradient at scroll 0, so it reads over it */
 body[data-page="how-to-buy"] #processPage{padding-top:0!important}
 .proc-hero-bg{min-height:240px}
+/* the standfirst is gone, so the headline no longer needs the room that
+   followed it */
+.proc-hero{padding-bottom:26px!important}
+.proc-hero-h{margin-bottom:0!important}
 @media(max-width:1160px){.proc-hero-inner{padding-left:28px;padding-right:28px}}
 @media(max-width:600px){.proc-hero-inner{padding-left:16px;padding-right:16px}}
 .proc-hero-bg{display:block;line-height:0;height:clamp(190px,26vw,300px);margin-bottom:48px}
