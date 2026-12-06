@@ -6231,18 +6231,22 @@ p + p{margin-top:14px}
    so the bar keeps its shape. */
 .nav-center a {
   font-family: var(--font-display-serif) !important;
-  font-size: 13px !important;
+  font-size: 16px !important;
   font-weight: 500 !important;
-  letter-spacing: 0.14em !important;
+  /* Sentence case, not caps. Wide tracking belongs to small uppercase
+     labels; on a serif in mixed case it just pulls the word apart. */
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
 }
 @media screen and (max-width: 1160px) {
-  .nav-center a { font-size: 12px !important; letter-spacing: 0.12em !important; }
+  .nav-center a { font-size: 14px !important; }
 }
 #mobileNav a {
   font-family: var(--font-display-serif) !important;
-  font-size: 19px !important;
+  font-size: 22px !important;
   font-weight: 500 !important;
-  letter-spacing: 0.06em !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
 }
 
 /* ═══ DEVELOPER PROJECTS (/developers) ════════════════════════════ */
@@ -6276,3 +6280,35 @@ p + p{margin-top:14px}
   .dev-stats{gap:24px}
   .dev-block-count{margin-left:0;width:100%}
 }
+
+/* ═══ LIFESTYLE & INVESTMENT (/lifestyle-investment) ══════════════ */
+.li-wrap{max-width:860px;margin:0 auto;padding:0 24px 90px}
+.li-loading{color:var(--stone);font-size:15px;padding:40px 0;text-align:center}
+.li-item{padding:40px 0;border-top:1px solid var(--line)}
+.li-tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+.li-title{font-family:var(--font-display-serif);font-weight:400;
+  font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.2;color:var(--black);
+  margin:10px 0 6px;letter-spacing:-.01em}
+.li-meta{font-size:12px;color:var(--stone)}
+.li-excerpt{margin-top:14px;color:var(--mid);font-size:15.5px;line-height:1.8}
+.li-read{margin-top:14px;background:none;border:0;padding:0;cursor:pointer;
+  font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--black);
+  border-bottom:1px solid var(--line);transition:border-color .25s ease}
+.li-read:hover{border-color:var(--stone)}
+/* Listings attached to a piece. Absent unless that piece names a
+   collection and the collection currently has something live in it. */
+.li-props:empty{display:none}
+.li-props{margin-top:26px;padding-top:20px;border-top:1px dashed var(--line)}
+.li-props-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--stone);margin-bottom:12px}
+.li-props-row{display:grid;gap:1px;background:var(--line);
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.li-prop{display:flex;flex-direction:column;gap:4px;padding:16px 18px;
+  background:var(--page);text-decoration:none;transition:background .25s ease}
+.li-prop:hover{background:var(--ivory)}
+.li-prop-name{font-family:var(--font-display-serif);font-size:1.02rem;color:var(--black);line-height:1.25}
+.li-prop-loc{font-size:12px;color:var(--stone)}
+.li-prop-price{margin-top:4px;font-size:13px;font-weight:600;color:var(--black);
+  font-variant-numeric:tabular-nums}
+@media(max-width:700px){ .li-wrap{padding:0 18px 70px} .li-item{padding:30px 0} }
