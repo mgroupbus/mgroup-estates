@@ -341,5 +341,22 @@ body{background:#fff}
   });
 })();
 </script>
+<script>
+/* app.js makes the bar solid at 60px, which on this page happens while the
+   photograph is still behind it. Here it stays transparent for as long as
+   the band is behind it and turns solid once the band has passed, both on
+   the way down and on the way back up. This listener is registered after
+   app.js's, so it has the last word on each scroll. */
+(function(){
+  var nav=document.getElementById('mainNav'),band=document.querySelector('.proc-hero-bg');
+  if(!nav||!band)return;
+  function sync(){
+    nav.classList.toggle('scrolled', window.scrollY > band.offsetHeight - nav.offsetHeight);
+  }
+  addEventListener('scroll',sync,{passive:true});
+  addEventListener('resize',sync);
+  sync();
+})();
+</script>
 </body>
 </html>
