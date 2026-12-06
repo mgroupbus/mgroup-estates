@@ -2698,6 +2698,8 @@ nav.scrolled .lang-option.active { color: #000; }
 /* ═══ FONT: Tenor Sans + Raleway ══════════ */
 :root {
   --font-display: 'Figtree','Noto Sans Thai',sans-serif;
+  /* the face the section headings use, e.g. "Recommended Collection" */
+  --font-display-serif: 'Cormorant Garamond','Playfair Display',Georgia,'Noto Serif Thai',serif;
   --font-body:    'Figtree','Noto Sans Thai',sans-serif;
 }
 body {
@@ -6220,3 +6222,25 @@ p + p{margin-top:14px}
   transition:border-color .25s ease;
 }
 .hub-rent-note a:hover{border-color:var(--stone)}
+
+/* ═══ MENU TYPE ═══════════════════════════════════════════════════
+   The menu now uses the display serif, the same face as
+   "Recommended Collection". Cormorant is a light face: at the 9–10px
+   the nav used it would have all but vanished, so the sizes come up to
+   where a serif is actually readable. Case and tracking are unchanged,
+   so the bar keeps its shape. */
+.nav-center a {
+  font-family: var(--font-display-serif) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+}
+@media screen and (max-width: 1160px) {
+  .nav-center a { font-size: 12px !important; letter-spacing: 0.12em !important; }
+}
+#mobileNav a {
+  font-family: var(--font-display-serif) !important;
+  font-size: 19px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+}
