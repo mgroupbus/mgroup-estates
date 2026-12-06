@@ -6211,7 +6211,7 @@ p + p{margin-top:14px}
    in the menu — but nothing linked to it at all, which left it orphaned
    for readers and for search. */
 .hub-rent-note{
-  margin-top:18px; text-align:center;
+  margin:34px auto 6px; text-align:center;
   font-family:var(--font-body); font-size:13.5px; color:var(--stone);
 }
 .hub-rent-note a{

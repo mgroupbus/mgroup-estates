@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=189">
+<link rel="stylesheet" href="assets/styles.css?v=190">
 
 <link rel="canonical" href="https://mgroupestates.com/collections">
 <meta property="og:type" content="website">
@@ -239,12 +239,6 @@
 
     <div class="hub-view-all-row">
       <button class="hub-view-all-btn" onclick="openCollFromHub('all','All Collections')">View All 26 Properties →</button>
-      <!-- Everything above this line is for sale. Renting is a different
-           site, and the condominium rental page had nothing linking to it
-           from here at all. -->
-      <p class="hub-rent-note">Looking to rent instead?
-        <a href="/rent-condo">Branded condominium rentals in Bang Tao &amp; Cherng Talay →</a>
-      </p>
     </div>
   </div><!-- /#hubView -->
 
@@ -317,6 +311,14 @@
 
 
   </div><!-- /#gridView -->
+
+  <!-- Outside both view containers on purpose: #hubView is hidden
+       whenever the page opens on the grid, and this line was invisible
+       there. Everything on this page is for sale; renting lives
+       elsewhere, and nothing else links to the condominium rental page. -->
+  <p class="hub-rent-note">Looking to rent instead?
+    <a href="/rent-condo">Branded condominium rentals in Bang Tao &amp; Cherng Talay →</a>
+  </p>
 
 </div><div class="det-overlay" id="detOverlay">
   <div class="det-panel" id="detPanel">
