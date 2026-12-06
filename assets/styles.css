@@ -6205,3 +6205,18 @@ p + p{margin-top:14px}
   .ff-video{display:none}
   .ff-cta{transition:none}
 }
+
+/* A quiet line under the collection cards pointing at the condominium
+   rental page. It is a rental on a sales site, so it is deliberately not
+   in the menu — but nothing linked to it at all, which left it orphaned
+   for readers and for search. */
+.hub-rent-note{
+  margin-top:18px; text-align:center;
+  font-family:var(--font-body); font-size:13.5px; color:var(--stone);
+}
+.hub-rent-note a{
+  color:var(--black); text-decoration:none;
+  border-bottom:1px solid var(--line); padding-bottom:1px;
+  transition:border-color .25s ease;
+}
+.hub-rent-note a:hover{border-color:var(--stone)}
