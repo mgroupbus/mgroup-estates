@@ -853,6 +853,17 @@ function filterBudget(val, btn) {
   renderGrid();
 }
 
+/* Card icons, written once. They used to be pasted inline into every
+   card's template string, which made the grid markup unreadable and the
+   same path data ship dozens of times per render. */
+var MGI = {
+  bed:  '<svg viewBox="0 0 24 24"><path d="M2.5 18.5v-6a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v6M2.5 18.5h19M5.5 10.5V8a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 18.5 8v2.5"/></svg>',
+  bath: '<svg viewBox="0 0 24 24"><path d="M3 12.5h18v2.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2.5ZM6.5 12.5V6.2A2.2 2.2 0 0 1 8.7 4a2.2 2.2 0 0 1 2.2 2.2"/></svg>',
+  area: '<svg viewBox="0 0 24 24"><path d="m3 10.6 9-7.1 9 7.1M5.4 9.2V20a.8.8 0 0 0 .8.8h11.6a.8.8 0 0 0 .8-.8V9.2"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.3-4.6-9.2-9A5 5 0 0 1 12 6.6a5 5 0 0 1 9.2 4.9c-1.9 4.4-9.2 9-9.2 9Z"/></svg>',
+  arrow:'<svg viewBox="0 0 15 9"><path d="M0 4.5h13M9.4 1l3.6 3.5L9.4 8"/></svg>'
+};
+
 function renderGrid() {
   if (!document.getElementById('collGrid')) return;  /* page split: not on this page */
   updateDropdownCounts();
@@ -868,49 +879,38 @@ function renderGrid() {
   }
 
   grid.innerHTML = list.map(p => {
-    const collLabel = (p.colls || [p.coll])[0] || '';
-    const collDisplay = collLabel.charAt(0).toUpperCase() + collLabel.slice(1).replace(/-/g,' ');
+    /* every listing in this grid is on the market; the view filters sold ones out */
+    const kind = 'For sale';
+    const shot = p.img ? mgImg(p.img, mgCardW()) : '';
+    const facts = [
+      p.beds  ? `<span>${MGI.bed}${p.beds}</span>`        : '',
+      p.baths ? `<span>${MGI.bath}${p.baths}</span>`      : '',
+      p.sqm   ? `<span>${MGI.area}${p.sqm} sqm</span>`    : '',
+    ].join('');
     return `
-    <div class="prop-card" onclick="location.href='${mgPropUrl(p.id)}'">
-      <div class="prop-card-img">
-        <div class="prop-card-img-inner" style="background-color:#0a0a0a;background-image:${p.img ? 'url('+mgImg(p.img, mgCardW())+')' : p.bg};background-size:cover;background-position:center;background-repeat:no-repeat;"></div>
-        <div class="prop-card-img-overlay"></div>
-        <div class="prop-badges">
-          ${p.badge ? `<span class="prop-badge">${p.badge}</span>` : ''}
-        </div>
-        <div class="prop-save" onclick="event.stopPropagation()">♡</div>
-        <div class="prop-card-over">
-          <span class="prop-card-coll-lbl">${collDisplay}</span>
-          <div class="prop-card-name">${p.name}</div>
+    <a class="mg-card" href="${mgPropUrl(p.id)}">
+      <div class="mg-shot">
+        ${shot ? `<img src="${shot}" alt="" loading="lazy">`
+               : `<div class="mg-shot-fallback" style="background:${p.bg}"></div>`}
+        ${p.badge ? `<span class="mg-chip">${p.badge}</span>` : ''}
+        <button class="mg-save" type="button" aria-label="Save ${p.name}" aria-pressed="false"
+          onclick="event.preventDefault();event.stopPropagation();this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')==='true'?'false':'true')">${MGI.heart}</button>
+      </div>
+      <div class="mg-body">
+        <div class="mg-eyebrow">${kind}<span class="sep">&middot;</span><span class="where">${p.loc}</span></div>
+        <h3 class="mg-name">${p.name}</h3>
+        ${facts ? `<div class="mg-facts">${facts}</div>` : ''}
+        <div class="mg-foot">
+          <span class="mg-price">${p.price}</span>
+          <span class="mg-go">View${MGI.arrow}</span>
         </div>
       </div>
-      <div class="prop-card-body">
-        <div class="prop-card-loc">${p.loc}</div>
-        <div class="prop-card-specs">
-          ${p.beds ? `<span class="prop-spec">
-            <svg class="spec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18.5v-6a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v6"/><path d="M2.5 18.5h19"/><path d="M5.5 10.5V8a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 18.5 8v2.5"/><path d="M4 18.5v2M20 18.5v2"/></svg>
-            <b class="spec-num">${p.beds}</b><span class="spec-lbl">Bedrooms</span></span>` : ''}
-          ${p.baths ? `<span class="prop-spec">
-            <svg class="spec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5h18v2.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2.5Z"/><path d="M6.5 12.5V6.2A2.2 2.2 0 0 1 8.7 4h.1a2.2 2.2 0 0 1 2.2 2.2"/><path d="M9.4 6.6h2.6"/><path d="M7.5 19.5 6.5 21M16.5 19.5l1 1.5"/></svg>
-            <b class="spec-num">${p.baths}</b><span class="spec-lbl">Bathrooms</span></span>` : ''}
-          ${p.sqm ? `<span class="prop-spec">
-            <svg class="spec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.6 9-7.1 9 7.1"/><path d="M5.4 9.2V20a.8.8 0 0 0 .8.8h11.6a.8.8 0 0 0 .8-.8V9.2"/><path d="M10 20.8v-5h4v5"/></svg>
-            <b class="spec-num">${p.sqm}</b><span class="spec-unit">sqm</span><span class="spec-lbl">Build</span></span>` : ''}
-          ${p.land ? `<span class="prop-spec">
-            <svg class="spec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.8h4.4M4 4.8v4.4M20 4.8h-4.4M20 4.8v4.4M4 19.2h4.4M4 19.2v-4.4M20 19.2h-4.4M20 19.2v-4.4"/></svg>
-            <b class="spec-num">${p.land}</b><span class="spec-unit">sqm</span><span class="spec-lbl">Plot</span></span>` : ''}
-        </div>
-        <div class="prop-card-footer">
-          <div class="prop-card-price">${p.price}</div>
-          <div class="prop-card-view">View →</div>
-        </div>
-      </div>
-    </div>
+    </a>
   `}).join('');
 
   // Staggered fade-in
   requestAnimationFrame(() => {
-    grid.querySelectorAll('.prop-card').forEach((el, i) => {
+    grid.querySelectorAll('.mg-card').forEach((el, i) => {
       el.style.opacity = '0';
       el.style.transform = 'translateY(14px)';
       el.style.transition = `opacity 0.38s ease ${i * 0.055}s, transform 0.38s ease ${i * 0.055}s, box-shadow 0.35s ease, border-color 0.3s, transform 0.35s ease`;
