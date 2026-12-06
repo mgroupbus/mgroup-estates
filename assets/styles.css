@@ -6331,3 +6331,80 @@ p + p{margin-top:14px}
   .nav-center{display:none !important}
   #hamburgerBtn{display:flex !important}
 }
+
+/* ═══ HOW TO BUY — card rails ═════════════════════════════════════
+   The three card groups used to be grids that stacked to one column on a
+   phone, which made the page very long to scroll. They are rails now:
+   swipe or use the arrows. The checklist of transfer documents and the
+   cost table are left as they were — those are meant to be read whole,
+   not paged through. */
+.proc-rail{position:relative}
+.proc-steps, .proc-own-grid, .proc-deed-grid{
+  display:flex !important;
+  grid-template-columns:none !important;
+  gap:18px !important;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  padding:6px 2px 10px;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.proc-steps::-webkit-scrollbar,
+.proc-own-grid::-webkit-scrollbar,
+.proc-deed-grid::-webkit-scrollbar{display:none}
+.proc-step, .proc-own-card, .proc-deed-card{
+  flex:0 0 min(330px, 78%);
+  scroll-snap-align:start;
+}
+/* The lift on hover needs room inside a clipping scroller, or the card
+   gets its top shaved off as it rises. */
+.proc-step:hover, .proc-own-card:hover, .proc-deed-card:hover{transform:translateY(-3px)}
+
+.proc-rail-nav{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:3;
+  width:42px; height:42px; border-radius:50%;
+  border:1px solid var(--line,#E6DED3); background:rgba(255,255,255,.94);
+  color:var(--ink,#33291F); font-size:18px; line-height:1; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 20px -8px rgba(51,41,31,.3);
+  transition:background .2s, opacity .2s;
+}
+.proc-rail-nav:hover{background:#fff}
+.proc-rail-nav.prev{left:-6px}
+.proc-rail-nav.next{right:-6px}
+/* dimmed, not hidden: the arrow still shows where the rail ends */
+.proc-rail-nav.is-off{opacity:.28;pointer-events:none}
+.proc-rail{padding:0 6px}
+@media(max-width:900px){
+  .proc-rail-nav{width:38px;height:38px;font-size:17px}
+  .proc-rail-nav.prev{left:0}
+  .proc-rail-nav.next{right:0}
+  .proc-step, .proc-own-card, .proc-deed-card{flex:0 0 min(300px, 84%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .proc-steps, .proc-own-grid, .proc-deed-grid{scroll-behavior:auto}
+}
+
+
+/* ═══ HOW TO BUY — photographic header, white ground ══════════════
+   Every other hero on the site is type on paper. This one opens with a
+   photograph because the page is about a transaction, not a property.
+   The band sits above the words so the first thing on screen is the
+   handshake. White ground and black body copy throughout. */
+.proc-hero{position:relative;overflow:hidden;background:#fff!important;
+  padding-top:0!important;border-bottom:none!important}
+.proc-hero-bg{display:block;line-height:0;height:clamp(190px,26vw,300px);margin-bottom:48px}
+.proc-hero-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.proc-hero-inner{position:relative;z-index:2}
+.proc-content{background:#fff!important}
+.proc-hero-sub,.proc-body,.proc-step-text,.proc-own-desc,.proc-deed-desc,
+.proc-transfer-list li,.proc-note{color:#000!important}
+.proc-step,.proc-own-card,.proc-deed-card{background:#fff!important}
+
+/* the title-deed drawings: colour of the emblem and the form band are the
+   two things that tell the deeds apart on sight */
+.deed-fig{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 14px}
+@media(max-width:600px){
+  .proc-hero-bg{height:clamp(150px,38vw,200px);margin-bottom:30px}
+}
