@@ -52,7 +52,10 @@ a{color:inherit}
 /* ─── NAV (static menu bar) ───────────────────────── */
 nav{position:absolute;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 44px;background:transparent}
 .nav-brand{display:inline-flex;align-items:center;text-decoration:none}
-.nav-logo{height:19px;width:auto;filter:invert(1) brightness(1.32) drop-shadow(0 1px 8px rgba(0,0,0,.5))}
+.nav-logo{height:28px;width:auto;filter:invert(1) brightness(1.32) drop-shadow(0 1px 8px rgba(0,0,0,.5))}
+/* 28 / 24 are the main site's own logo heights — this page was set to
+   19px, which is why the mark looked undersized next to it. */
+@media(max-width:1160px){.nav-logo{height:24px}}
 .nav-right{display:flex;align-items:center;gap:18px}
 .lang{display:inline-flex;gap:1px;border:1px solid rgba(255,255,255,.4);border-radius:100px;padding:3px}
 .lang button{background:none;border:none;color:rgba(255,255,255,.82);font-family:'Figtree',sans-serif;font-size:10px;letter-spacing:.1em;font-weight:600;padding:5px 11px;border-radius:100px;cursor:pointer;transition:background .2s,color .2s}
