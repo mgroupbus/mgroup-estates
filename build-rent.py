@@ -1129,8 +1129,7 @@ def update_index_files():
     open(lt, "w", encoding="utf-8").write(s)
 
 
-ORDER = ["angsana-oceanview", "standard-residence-bangtao", "the-aqua", "the-space", "the-base", "canvas-sansiri", "sky-park"]
-PROJECTS.sort(key=lambda p: ORDER.index(p["slug"]))
+# Display order is sort_order in rental_projects (see load_projects).
 
 
 if __name__ == "__main__":
