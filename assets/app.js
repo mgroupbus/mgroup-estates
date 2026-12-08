@@ -856,7 +856,7 @@ function filterBudget(val, btn) {
 /* Card icons, written once. They used to be pasted inline into every
    card's template string, which made the grid markup unreadable and the
    same path data ship dozens of times per render. */
-var MGI = {
+var MGCARD = {
   bed:  '<svg viewBox="0 0 24 24"><path d="M2.5 18.5v-6a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v6M2.5 18.5h19M5.5 10.5V8a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 18.5 8v2.5"/></svg>',
   bath: '<svg viewBox="0 0 24 24"><path d="M3 12.5h18v2.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2.5ZM6.5 12.5V6.2A2.2 2.2 0 0 1 8.7 4a2.2 2.2 0 0 1 2.2 2.2"/></svg>',
   area: '<svg viewBox="0 0 24 24"><path d="m3 10.6 9-7.1 9 7.1M5.4 9.2V20a.8.8 0 0 0 .8.8h11.6a.8.8 0 0 0 .8-.8V9.2"/></svg>',
@@ -883,9 +883,9 @@ function renderGrid() {
     const kind = 'For sale';
     const shot = p.img ? mgImg(p.img, mgCardW()) : '';
     const facts = [
-      p.beds  ? `<span>${MGI.bed}${p.beds}</span>`        : '',
-      p.baths ? `<span>${MGI.bath}${p.baths}</span>`      : '',
-      p.sqm   ? `<span>${MGI.area}${p.sqm} sqm</span>`    : '',
+      p.beds  ? `<span>${MGCARD.bed}${p.beds}</span>`        : '',
+      p.baths ? `<span>${MGCARD.bath}${p.baths}</span>`      : '',
+      p.sqm   ? `<span>${MGCARD.area}${p.sqm} sqm</span>`    : '',
     ].join('');
     return `
     <a class="mg-card" href="${mgPropUrl(p.id)}">
@@ -894,7 +894,7 @@ function renderGrid() {
                : `<div class="mg-shot-fallback" style="background:${p.bg}"></div>`}
         ${p.badge ? `<span class="mg-chip">${p.badge}</span>` : ''}
         <button class="mg-save" type="button" aria-label="Save ${p.name}" aria-pressed="false"
-          onclick="event.preventDefault();event.stopPropagation();this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')==='true'?'false':'true')">${MGI.heart}</button>
+          onclick="event.preventDefault();event.stopPropagation();this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')==='true'?'false':'true')">${MGCARD.heart}</button>
       </div>
       <div class="mg-body">
         <div class="mg-eyebrow">${kind}<span class="sep">&middot;</span><span class="where">${p.loc}</span></div>
@@ -902,7 +902,7 @@ function renderGrid() {
         ${facts ? `<div class="mg-facts">${facts}</div>` : ''}
         <div class="mg-foot">
           <span class="mg-price">${p.price}</span>
-          <span class="mg-go">View${MGI.arrow}</span>
+          <span class="mg-go">View${MGCARD.arrow}</span>
         </div>
       </div>
     </a>
