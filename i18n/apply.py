@@ -80,6 +80,23 @@ def report(html):
     return seen
 
 
+def half_translated(html):
+    """A translated element with bare words beside it: the page would show
+    one language mid-sentence. These cannot be fixed by the dictionary —
+    the words need wrapping in an element of their own."""
+    lo, hi = body_of(html)
+    b = html[lo:hi]
+    b = re.sub(r'<script.*?</script>', '', b, flags=re.S)
+    b = re.sub(r'<svg.*?</svg>', '', b, flags=re.S)
+    out = []
+    pat = r'data-th="[^"]*"[^>]*>[^<]*</[a-z]+>\s*(?:<br\s*/?>)?\s*([A-Za-z][^<>]{2,40})<'
+    for m in re.finditer(pat, b):
+        t = m.group(1).strip()
+        if t and not t.startswith('&') and '@' not in t:
+            out.append(t)
+    return out
+
+
 if __name__ == '__main__':
     args = sys.argv[1:]
     mode = 'report' if '--report' in args else 'apply'
@@ -92,6 +109,11 @@ if __name__ == '__main__':
             print('\n%s — ยังไม่มีคำแปล %d ชิ้น' % (f, len(miss)))
             for t, n in sorted(miss.items(), key=lambda kv: -kv[1])[:40]:
                 print('   %2dx  %s' % (n, t[:78]))
+            half = half_translated(html)
+            if half:
+                print('   !! แปลครึ่งเดียว %d จุด — ต้องครอบ element เอง:' % len(half))
+                for t in half[:10]:
+                    print('      %s' % t[:70])
         else:
             out, n = apply_to(html)
             if n:
