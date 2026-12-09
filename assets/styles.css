@@ -6553,3 +6553,48 @@ body[data-page="how-to-buy"] #processPage{padding-top:0!important}
   .svc3-card,.svc3-img{transition:none!important}
   .svc3-card:hover{transform:none!important}
 }
+
+/* ═══ Units & Prices table (replaces the Layouts tabs) ═══════════ */
+.ut-wrap{margin-top:4px}
+.ut-specs{display:none}
+.ut-table tr.ut-plans[hidden]{display:none!important}
+.ut-table{width:100%;border-collapse:collapse;font-family:var(--font-body);font-size:14px;color:var(--black)}
+.ut-table thead th{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);
+  text-align:left;padding:0 12px 12px;border-bottom:1px solid var(--line)}
+.ut-table thead th:first-child,.ut-table tbody th,.ut-table tbody td:first-child{padding-left:0}
+.ut-table tbody th,.ut-table tbody td{padding:16px 12px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top;font-weight:400}
+.ut-table .ut-name{font-weight:600}
+.ut-table .ut-price{font-weight:600;white-space:nowrap}
+.ut-table td[data-l="Size"]{white-space:nowrap}
+.ut-table .ut-onreq{font-weight:400;color:var(--mid);font-style:normal}
+.ut-sub{display:block;font-size:12px;font-weight:400;color:var(--stone);margin-top:3px}
+.ut-series th{font-size:10px!important;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)!important;
+  font-weight:600!important;padding:22px 0 8px!important;border-bottom:1px solid var(--line)!important}
+.ut-plan{text-align:right!important;padding-right:0!important}
+.ut-table thead th:last-child{text-align:right;padding-right:0}
+.ut-view{font:inherit;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  background:none;border:1px solid var(--black);color:var(--black);padding:7px 16px;cursor:pointer;transition:background .2s,color .2s}
+.ut-view:hover,.ut-view[aria-expanded="true"]{background:var(--black);color:#fff}
+.ut-none{color:var(--silver)}
+.ut-plans td{padding:4px 0 24px!important;background:transparent}
+.ut-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.ut-plan-grid figure{margin:0}
+.ut-plan-grid img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line2)}
+.ut-plan-grid figcaption{font-size:12px;color:var(--stone);margin-top:6px;letter-spacing:.04em}
+
+@media (max-width:700px){
+  .ut-table thead{display:none}
+  .ut-table,.ut-table tbody{display:block}
+  .ut-table tr.ut-row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:16px 0;border-bottom:1px solid var(--line2)}
+  .ut-table tr.ut-row > *{border:0!important;padding:0!important}
+  .ut-table .ut-name{grid-column:1;font-size:15px}
+  .ut-table .ut-price{grid-column:2;grid-row:1;text-align:right}
+  .ut-table tr.ut-row td[data-l="Bedrooms"],.ut-table tr.ut-row td[data-l="Bathrooms"],.ut-table tr.ut-row td[data-l="Size"]{display:none}
+  .ut-table .ut-specs{display:block!important;grid-column:1;font-size:13px;color:var(--mid)}
+  .ut-table .ut-plan{grid-column:2;grid-row:2 / span 2;align-self:center}
+  .ut-table tr.ut-plans{display:block}
+  .ut-table tr.ut-plans td{display:block;padding:0 0 20px!important;border:0}
+  .ut-series{display:block}
+  .ut-series th{display:block}
+  .ut-plan-grid{grid-template-columns:1fr}
+}

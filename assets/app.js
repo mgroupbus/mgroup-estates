@@ -908,6 +908,8 @@ function renderGrid() {
     </a>
   `}).join('');
 
+  if (typeof mgApplyLang === 'function') mgApplyLang(grid);
+
   // Staggered fade-in
   requestAnimationFrame(() => {
     grid.querySelectorAll('.mg-card').forEach((el, i) => {
@@ -1037,6 +1039,7 @@ function buildInvCardsFromProps() {
     }));
   if (typeof renderInvSlider === 'function') renderInvSlider();
   attachInvCardLoops();
+  if (typeof mgApplyLang === 'function') mgApplyLang();
 }
 
 /* A listing may carry a short silent clip (property_videos, video_type
@@ -1940,32 +1943,96 @@ async function loadUnitTypes(propertyId) {
 }
 
 function renderUnitTypes(units) {
+  /* One table, every unit type at a glance: Unit | Price | Beds | Baths |
+     Size | Plan. It replaced a row of tabs where only one type's price
+     was visible at a time. "View" opens that type's floor plans in a row
+     underneath. More than one series → a header row per series. */
   var section = document.getElementById('detLayouts');
-  if (!section) return;
-  if (!units || !units.length) { section.style.display = 'none'; return; }
+  var box = document.getElementById('detUnitsTable');
+  if (!section || !box) return;
+  if (!units || !units.length) { section.style.display = 'none'; box.innerHTML = ''; return; }
   section.style.display = '';
 
-  var series = [];
-  var seriesMap = {};
-  units.forEach(function(u) {
-    var s = (u.series && String(u.series).trim()) ? String(u.series).trim() : 'Units';
-    if (!seriesMap[s]) { seriesMap[s] = []; series.push(s); }
-    seriesMap[s].push(u);
+  var esc = function(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); };
+  var num = function(v){ return (v == null || v === '' || Number(v) === 0) ? '—' : esc(v); };
+  var size = function(u){
+    if (!u.sqm) return '—';
+    var t = Number(u.sqm).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' m²';
+    if (u.land_sqm) t += '<span class="ut-sub">Plot ' + Number(u.land_sqm).toLocaleString('en-US') + ' m²</span>';
+    return t;
+  };
+
+  var series = [], bySeries = {};
+  units.forEach(function(u){
+    var k = (u.series && String(u.series).trim()) || '';
+    if (!bySeries[k]) { bySeries[k] = []; series.push(k); }
+    bySeries[k].push(u);
+  });
+  var showSeries = series.length > 1;
+
+  var rows = '';
+  series.forEach(function(k){
+    if (showSeries) rows += '<tr class="ut-series"><th colspan="6" scope="colgroup">' + esc(k || 'Other') + '</th></tr>';
+    bySeries[k].forEach(function(u){
+      var plans = u.floorplans || [];
+      var price = u.price_display || 'Upon request';
+      var onReq = !/\d/.test(price);
+      var usd = u.price_usd ? '<span class="ut-sub">' + esc(u.price_usd) + '</span>' : '';
+      rows += '<tr class="ut-row">' +
+        '<th scope="row" class="ut-name" data-l="Unit">' + esc(u.name || 'Unit') + '</th>' +
+        '<td class="ut-price' + (onReq ? ' ut-onreq' : '') + '" data-l="Price">' + esc(price) + usd + '</td>' +
+        '<td data-l="Bedrooms">' + num(u.bedrooms) + '</td>' +
+        '<td data-l="Bathrooms">' + num(u.bathrooms) + '</td>' +
+        '<td data-l="Size">' + size(u) + '</td>' +
+        '<td class="ut-specs" aria-hidden="true">' + [u.bedrooms ? u.bedrooms + ' bed' : '', u.bathrooms ? u.bathrooms + ' bath' : '',
+          u.sqm ? Number(u.sqm).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' m²' : ''].filter(Boolean).join(' · ') + '</td>' +
+        '<td class="ut-plan" data-l="Layout">' + (plans.length
+          ? '<button type="button" class="ut-view" aria-expanded="false" onclick="mgToggleUnitPlan(this,' + u.id + ')">View</button>'
+          : '<span class="ut-none">—</span>') + '</td>' +
+      '</tr>';
+      if (plans.length) {
+        rows += '<tr class="ut-plans" id="utPlans' + u.id + '" hidden><td colspan="6"><div class="ut-plan-grid">' +
+          plans.map(function(img){
+            return '<figure><img loading="lazy" src="' + esc(img.url) + '" alt="' + esc((u.name || 'Unit') + ' floor plan') + '">' +
+              (img.caption ? '<figcaption>' + esc(img.caption) + '</figcaption>' : '') + '</figure>';
+          }).join('') + '</div></td></tr>';
+      }
+    });
   });
 
-  var seriesBar = document.getElementById('detSeriesTabs');
-  if (seriesBar) {
-    if (series.length > 1) {
-      seriesBar.innerHTML = series.map(function(s, i) {
-        return '<button type="button" class="det-series-tab' + (i === 0 ? ' active' : '') + '" data-series="' + String(s).replace(/"/g, '&quot;') + '" onclick="selectSeries(' + JSON.stringify(s) + ')">' + String(s) + '</button>';
-      }).join('');
-    } else {
-      seriesBar.innerHTML = '';
-    }
-  }
+  box.innerHTML = '<table class="ut-table"><thead><tr>' +
+    '<th scope="col">Unit</th><th scope="col">Price</th><th scope="col">Beds</th>' +
+    '<th scope="col">Baths</th><th scope="col">Size</th><th scope="col">Layout</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table>';
 
-  window._UNIT_DATA = { units: units, seriesMap: seriesMap };
-  selectSeries(series[0]);
+  window._UNIT_DATA = { units: units };
+  mgSpecRanges(units);
+}
+
+function mgToggleUnitPlan(btn, id) {
+  var row = document.getElementById('utPlans' + id);
+  if (!row) return;
+  var open = row.hasAttribute('hidden');
+  if (open) row.removeAttribute('hidden'); else row.setAttribute('hidden', '');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.textContent = open ? 'Hide' : 'View';
+}
+
+/* The key-facts strip shows one unit's beds/baths/size. When the project
+   sells several types, show the range instead (e.g. "3–4" bedrooms), so
+   the headline does not undersell the larger units. */
+function mgSpecRanges(units) {
+  function range(field) {
+    var v = units.map(function(u){ return Number(u[field]); }).filter(function(n){ return n > 0; });
+    if (!v.length) return null;
+    var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+    var f = function(n){ return n.toLocaleString('en-US', { maximumFractionDigits: 0 }); };
+    return lo === hi ? f(lo) : f(lo) + '–' + f(hi);
+  }
+  [['dsBeds','bedrooms'],['dsBaths','bathrooms'],['dsSqm','sqm']].forEach(function(p){
+    var el = document.getElementById(p[0]), r = range(p[1]);
+    if (el && r && r.indexOf('–') > 0) el.textContent = r;
+  });
 }
 
 function selectSeries(s) {
@@ -2513,20 +2580,80 @@ function toggleLangMenu(e) {
   if (!isOpen) dd.classList.add('open');
 }
 
+/* ─── LANGUAGE ──────────────────────────────────────────────────────
+   setLang used to change the label on the button, close the menu and
+   save a preference that nothing ever read. It translated nothing,
+   because the pages carried no translations: a visitor who picked RU
+   watched the site stay in English and reasonably concluded it was
+   broken.
+
+   Text to translate carries data-th / data-ru. The English is whatever
+   is already in the element, captured the first time it is seen, so a
+   page needs no data-en and nothing is lost if a translation is absent.
+   Attributes use data-ph-* for placeholders and data-al-* for aria-labels.
+
+   Cards are drawn from Supabase after load, so mgApplyLang runs again
+   after each render; elements it has already seen are skipped by the
+   data-en check. Anything without a translation stays English — a miss
+   can only ever leave the original text in place. */
+var MG_LANG = 'en';
+
+function mgApplyLang(root) {
+  var scope = root || document;
+  try {
+    scope.querySelectorAll('[data-th],[data-ru]').forEach(function (el) {
+      if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.textContent);
+      var t = el.getAttribute('data-' + MG_LANG);
+      el.textContent = (t && t.length) ? t : el.getAttribute('data-en');
+    });
+    scope.querySelectorAll('[data-ph-th],[data-ph-ru]').forEach(function (el) {
+      if (!el.hasAttribute('data-ph-en')) el.setAttribute('data-ph-en', el.getAttribute('placeholder') || '');
+      var t = el.getAttribute('data-ph-' + MG_LANG);
+      el.setAttribute('placeholder', (t && t.length) ? t : el.getAttribute('data-ph-en'));
+    });
+    scope.querySelectorAll('[data-al-th],[data-al-ru]').forEach(function (el) {
+      if (!el.hasAttribute('data-al-en')) el.setAttribute('data-al-en', el.getAttribute('aria-label') || '');
+      var t = el.getAttribute('data-al-' + MG_LANG);
+      el.setAttribute('aria-label', (t && t.length) ? t : el.getAttribute('data-al-en'));
+    });
+  } catch (e) { /* leave the page in English rather than half-translated */ }
+}
+window.mgApplyLang = mgApplyLang;
+
 function setLang(code, label) {
-  // Update button label
+  if (code !== 'th' && code !== 'ru') code = 'en';
+  MG_LANG = code;
+  document.documentElement.lang = code;
+
   var langCode = document.getElementById('langCode');
-  if (langCode) langCode.textContent = label;
-  // Close dropdown
-  document.querySelectorAll('.lang-dropdown').forEach(function(d){ d.classList.remove('open'); });
-  // Mark active
-  document.querySelectorAll('.lang-option').forEach(function(o){
+  if (langCode) langCode.textContent = label || code.toUpperCase();
+
+  document.querySelectorAll('.lang-dropdown').forEach(function (d) { d.classList.remove('open'); });
+  document.querySelectorAll('.lang-option').forEach(function (o) {
     o.classList.toggle('active', o.getAttribute('data-lang') === code);
   });
-  // Store preference
-  try { localStorage.setItem('mgroup_lang', code); } catch(e){}
-  console.log('Language set to:', code);
+
+  mgApplyLang();
+
+  /* the rental pages already use mg-lang, so one choice now carries
+     across the whole site instead of resetting at the rent section */
+  try { localStorage.setItem('mg-lang', code); } catch (e) {}
 }
+window.setLang = setLang;
+
+/* restore the visitor's choice; runs before the cards are drawn, and
+   mgApplyLang runs again after each render */
+(function () {
+  var saved = 'en';
+  try { saved = localStorage.getItem('mg-lang') || 'en'; } catch (e) {}
+  if (saved === 'th' || saved === 'ru') {
+    MG_LANG = saved;
+    document.documentElement.lang = saved;
+    var go = function () { setLang(saved, saved.toUpperCase()); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+    else go();
+  }
+})();
 
 // Close lang dropdown when clicking outside
 document.addEventListener('click', function(e) {
@@ -4067,17 +4194,23 @@ async function downloadPropertyPDF(){
     }
 
     /* ── layouts (property_unit_types) ─────────────────────── */
-    var units = [].slice.call(document.querySelectorAll('.det-unit-tabs .det-unit-tab, .det-unit-tabs button'))
-      .map(function(b){ return b.textContent.trim(); }).filter(Boolean);
-    var unitMeta = q('#detUnitMeta');
-    if (units.length || unitMeta){
-      head('Layouts');
-      if (units.length){
-        doc.setFont('helvetica','bold'); doc.setFontSize(9);
-        doc.setTextColor.apply(doc, MG_BROWN);
-        doc.text(mgT(units.join('   /   ')), M, y); y += 6;
-      }
-      if (unitMeta) body(unitMeta, 9);
+    var units = (window._UNIT_DATA && window._UNIT_DATA.units) || [];
+    if (units.length){
+      head('Units & Prices');
+      doc.setFontSize(9);
+      units.forEach(function(u){
+        if (y > H - 22){ doc.addPage(); y = M + 6; }
+        var spec = [u.bedrooms ? u.bedrooms + ' bed' : '', u.bathrooms ? u.bathrooms + ' bath' : '',
+                    u.sqm ? u.sqm + ' m²' : ''].filter(Boolean).join(' · ');
+        doc.setFont('helvetica','bold'); doc.setTextColor.apply(doc, MG_BROWN);
+        doc.text(mgT(u.name || 'Unit'), M, y);
+        doc.setFont('helvetica','normal'); doc.setTextColor.apply(doc, MG_MUTED);
+        doc.text(mgT(spec), M + 62, y);
+        doc.setFont('helvetica','bold'); doc.setTextColor.apply(doc, MG_BROWN);
+        doc.text(mgT(u.price_display || 'Upon request'), W - M, y, { align:'right' });
+        y += 5.4;
+      });
+      y += 2;
     }
 
     /* ── location & nearby ─────────────────────────────────── */

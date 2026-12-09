@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=197">
+<link rel="stylesheet" href="/assets/styles.css?v=198">
 <style>
 /* the detail panel was an overlay; on its own page it is just content */
 #detOverlay{position:static!important;transform:none!important;inset:auto!important;
@@ -184,26 +184,10 @@
               <div class="det-media-grid" id="detMediaGrid" style="display:none;margin-top:20px;"></div>
             </div>
 
-            <!-- Features — always open -->
-            <div class="det-open-section">
-              <div class="det-section-title">Features &amp; Amenities</div>
-              <div class="det-feats" id="detFeats"></div>
-            </div>
-
-            <!-- Unit layouts (from property_unit_types) -->
+            <!-- Units & prices (from property_unit_types) -->
             <section class="det-open-section det-layouts" id="detLayouts" style="display:none">
-              <h2 class="det-section-title">Layouts</h2>
-              <div class="det-series-tabs" id="detSeriesTabs"></div>
-              <div class="det-unit-tabs" id="detUnitTabs"></div>
-              <div class="det-unit-panel" id="detUnitPanel">
-                <div class="det-unit-meta" id="detUnitMeta">
-                  <span class="um-sqm">—</span> ·
-                  <span class="um-br">—</span> BR ·
-                  <span class="um-ba">—</span> BA ·
-                  <span class="um-price">—</span>
-                </div>
-                <div class="det-unit-floorplans" id="detUnitFloorplans"></div>
-              </div>
+              <h2 class="det-section-title">Units &amp; Prices</h2>
+              <div class="ut-wrap" id="detUnitsTable"></div>
             </section>
 
             <!-- General floor plans (property_images floorplan) -->
@@ -217,6 +201,12 @@
               <h2 class="det-section-title">Video Tour</h2>
               <div class="det-video-wrap" id="detVideoWrap"></div>
             </section>
+
+            <!-- Features — always open -->
+            <div class="det-open-section">
+              <div class="det-section-title">Features &amp; Amenities</div>
+              <div class="det-feats" id="detFeats"></div>
+            </div>
 
             <!-- Location & Nearby — always open, with category icons -->
             <div class="det-open-section">
@@ -590,7 +580,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="/assets/analytics.js?v=2"></script>
-<script src="/assets/app.js?v=200"></script>
+<script src="/assets/app.js?v=201"></script>
 
 
 
