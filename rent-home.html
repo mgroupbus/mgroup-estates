@@ -466,7 +466,7 @@ var I18N={
   f_projects:"All Projects",f_beds:"All Bedrooms",bed_1:"1 Bedroom",bed_2:"2 Bedrooms",bed_3:"3 Bedrooms",bed_4:"4 Bedrooms",bed_5:"5+ Bedrooms",
   c_tag:"Reservations",c_title1:"Let’s find your",c_title2:"escape.",c_sub:"Tell us your dates and preferred stay. We’ll send confirmed rates, availability and a private viewing.",c_cta:"Enquire on WhatsApp",foot_present:"Presented by",
   residence:"Residence",residences:"Residences",bedroom:"Bedroom",bedrooms:"Bedrooms",bathroom:"Bathroom",bathrooms:"Bathrooms",private_pool:"Private Pool",rate_request:"Rate on request",
-  stay_high:"High Season",stay_yearly:"Yearly",stay_monthly:"Monthly",stay_enquire:"Enquire",rented:"Rented",
+  stay_high:"High Season",stay_yearly:"Yearly",stay_monthly:"Monthly",stay_enquire:"Enquire",rented:"Rented",booked_until:"Booked until",
   empty_title:"Nothing here — yet.",empty_sub:"No residences match this stay. Try “All Collections”, or message us for options.",
   cs_title:"Coming Soon",cs_sub:"This experience is being crafted. Check back shortly for the full offering.",cs_back:"Back to Rentals"},
  ru:{nav_rentals:"Аренда",nav_concierge:"Консьерж",nav_wellness:"Велнес",nav_benefit:"Привилегии",nav_contact:"Контакты",
@@ -479,7 +479,7 @@ var I18N={
   f_projects:"Все проекты",f_beds:"Все спальни",bed_1:"1 спальня",bed_2:"2 спальни",bed_3:"3 спальни",bed_4:"4 спальни",bed_5:"5+ спален",
   c_tag:"Бронирование",c_title1:"Найдём ваш",c_title2:"отдых.",c_sub:"Укажите даты и предпочтения — мы пришлём цены, наличие и организуем частный показ.",c_cta:"Написать в WhatsApp",foot_present:"Представлено",
   residence:"Резиденция",residences:"Резиденции",bedroom:"спальня",bedrooms:"спальни",bathroom:"ванная",bathrooms:"ванные",private_pool:"Частный бассейн",rate_request:"Цена по запросу",
-  stay_high:"Высокий сезон",stay_yearly:"Год",stay_monthly:"Месяц",stay_enquire:"Запрос",rented:"Занято",
+  stay_high:"Высокий сезон",stay_yearly:"Год",stay_monthly:"Месяц",stay_enquire:"Запрос",rented:"Занято",booked_until:"Занято до",
   empty_title:"Пока ничего нет.",empty_sub:"Нет подходящих вариантов. Попробуйте «Все коллекции» или напишите нам.",
   cs_title:"Скоро",cs_sub:"Раздел в разработке. Загляните чуть позже.",cs_back:"К виллам"},
  th:{nav_rentals:"เช่าวิลล่า",nav_concierge:"คอนเซียร์จ",nav_wellness:"สุขภาพ",nav_benefit:"สิทธิพิเศษ",nav_contact:"ติดต่อ",
@@ -492,7 +492,7 @@ var I18N={
   f_projects:"ทุกโครงการ",f_beds:"ทุกจำนวนห้องนอน",bed_1:"1 ห้องนอน",bed_2:"2 ห้องนอน",bed_3:"3 ห้องนอน",bed_4:"4 ห้องนอน",bed_5:"5+ ห้องนอน",
   c_tag:"การจอง",c_title1:"มาหาที่พัก",c_title2:"ในฝัน",c_sub:"บอกวันที่และสไตล์ที่พักที่ต้องการ แล้วเราจะส่งราคา ห้องว่าง และนัดชมแบบส่วนตัวให้",c_cta:"สอบถามทาง WhatsApp",foot_present:"นำเสนอโดย",
   residence:"ที่พัก",residences:"ที่พัก",bedroom:"ห้องนอน",bedrooms:"ห้องนอน",bathroom:"ห้องน้ำ",bathrooms:"ห้องน้ำ",private_pool:"สระส่วนตัว",rate_request:"สอบถามราคา",
-  stay_high:"ไฮซีซัน",stay_yearly:"รายปี",stay_monthly:"รายเดือน",stay_enquire:"สอบถาม",rented:"ไม่ว่าง",
+  stay_high:"ไฮซีซัน",stay_yearly:"รายปี",stay_monthly:"รายเดือน",stay_enquire:"สอบถาม",rented:"ไม่ว่าง",booked_until:"จองถึง",
   empty_title:"ยังไม่มีรายการ",empty_sub:"ไม่มีที่พักตรงเงื่อนไขนี้ ลอง “ทุกคอลเล็กชัน” หรือทักเราได้เลย",
   cs_title:"เร็วๆ นี้",cs_sub:"กำลังจัดเตรียม เร็วๆ นี้",cs_back:"กลับไปหน้าเช่า"}
 };
@@ -663,7 +663,7 @@ function cardHTML(v,idx){
   var beds=num(v.bedrooms),baths=num(v.bathrooms);
   var rented=v.is_rented===true;
   var av=rented?'av-rented':'av-open';
-  var avTxt=rented?t('rented'):stayLabel(v);
+  var avTxt=rented?(v.rented_until?t('booked_until')+' '+v.rented_until:t('rented')):stayLabel(v);
   var pr=priceFor(v,STATE.period);
   var dates=Array.isArray(v.high_season_dates)?v.high_season_dates:[];
   var chips=dates.map(function(d){return '<span class="d-chip">'+esc(d)+'</span>';}).join('');
@@ -863,7 +863,7 @@ window.viewPhotos=function(idx){
 
 /* LOAD */
 (function load(){
-  var sel='name,slug,villa_type,view_type,area,location,bedrooms,bathrooms,max_guests,pool_type,cover_image,images,price_high_season,price_yearly,price_per_month,price_per_night,high_season_availability,high_season_dates,show_on_high_season,is_featured,sort_order,is_rented';
+  var sel='name,slug,villa_type,view_type,area,location,bedrooms,bathrooms,max_guests,pool_type,cover_image,images,price_high_season,price_yearly,price_per_month,price_per_night,high_season_availability,high_season_dates,show_on_high_season,is_featured,sort_order,is_rented,rented_until';
   fetch(SB_URL+'/rest/v1/rental_villas?is_active=eq.true&select='+sel+'&order=is_featured.desc,created_at.desc',
     {headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
