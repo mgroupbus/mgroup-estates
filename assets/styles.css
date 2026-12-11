@@ -6570,11 +6570,13 @@ body[data-page="how-to-buy"] #processPage{padding-top:0!important}
 .ut-sub{display:block;font-size:12px;font-weight:400;color:var(--stone);margin-top:3px}
 .ut-series th{font-size:10px!important;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)!important;
   font-weight:600!important;padding:22px 0 8px!important;border-bottom:1px solid var(--line)!important}
-.ut-plan{text-align:right!important;padding-right:0!important}
+.ut-plan{text-align:right!important;padding-right:0!important;width:32px}
 .ut-table thead th:last-child{text-align:right;padding-right:0}
-.ut-view{font:inherit;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-  background:none;border:1px solid var(--black);color:var(--black);padding:7px 16px;cursor:pointer;transition:background .2s,color .2s}
-.ut-view:hover,.ut-view[aria-expanded="true"]{background:var(--black);color:#fff}
+.ut-view{background:none;border:0;padding:6px;margin:-6px -6px -6px 0;color:var(--stone);cursor:pointer;line-height:0}
+.ut-view svg{transition:transform .25s ease}
+.ut-view[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ut-click{cursor:pointer}
+.ut-click:hover .ut-view{color:var(--black)}
 .ut-none{color:var(--silver)}
 .ut-plans td{padding:4px 0 24px!important;background:transparent}
 .ut-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -6591,10 +6593,21 @@ body[data-page="how-to-buy"] #processPage{padding-top:0!important}
   .ut-table .ut-price{grid-column:2;grid-row:1;text-align:right}
   .ut-table tr.ut-row td[data-l="Bedrooms"],.ut-table tr.ut-row td[data-l="Bathrooms"],.ut-table tr.ut-row td[data-l="Size"]{display:none}
   .ut-table .ut-specs{display:block!important;grid-column:1;font-size:13px;color:var(--mid)}
-  .ut-table .ut-plan{grid-column:2;grid-row:2 / span 2;align-self:center}
+  .ut-table .ut-plan{grid-column:2;grid-row:2;justify-self:end;align-self:start}
   .ut-table tr.ut-plans{display:block}
   .ut-table tr.ut-plans td{display:block;padding:0 0 20px!important;border:0}
   .ut-series{display:block}
   .ut-series th{display:block}
   .ut-plan-grid{grid-template-columns:1fr}
 }
+
+/* ═══ Empty-section placeholder (fixed section list) ═══════════ */
+.mg-empty{padding:22px 24px;border:1px dashed var(--line);background:var(--ivory);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;grid-column:1 / -1}
+.mg-empty p{margin:0!important;font-size:14px;color:var(--mid);line-height:1.6}
+.mg-empty-btn{font:inherit;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  background:none;border:1px solid var(--black);color:var(--black);padding:9px 18px;cursor:pointer;white-space:nowrap}
+.mg-empty-btn:hover{background:var(--black);color:#fff}
+.ut-table .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.det-video-wrap:has(> .mg-empty),.det-fp-grid:has(> .mg-empty),#detUnitsTable:has(> .mg-empty){aspect-ratio:auto!important;height:auto!important;padding:0!important;background:none!important;display:block!important}
+.det-video-wrap:has(> .mg-empty)::before,.det-video-wrap:has(> .mg-empty)::after{display:none!important}

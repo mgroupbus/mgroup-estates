@@ -1978,7 +1978,8 @@ function renderUnitTypes(units) {
       var price = u.price_display || 'Upon request';
       var onReq = !/\d/.test(price);
       var usd = u.price_usd ? '<span class="ut-sub">' + esc(u.price_usd) + '</span>' : '';
-      rows += '<tr class="ut-row">' +
+      rows += '<tr class="ut-row' + (plans.length ? ' ut-click' : '') + '"' +
+        (plans.length ? ' onclick="mgToggleUnitPlan(this.querySelector(\'.ut-view\'),' + u.id + ')"' : '') + '>' +
         '<th scope="row" class="ut-name" data-l="Unit">' + esc(u.name || 'Unit') + '</th>' +
         '<td class="ut-price' + (onReq ? ' ut-onreq' : '') + '" data-l="Price">' + esc(price) + usd + '</td>' +
         '<td data-l="Bedrooms">' + num(u.bedrooms) + '</td>' +
@@ -1987,7 +1988,8 @@ function renderUnitTypes(units) {
         '<td class="ut-specs" aria-hidden="true">' + [u.bedrooms ? u.bedrooms + ' bed' : '', u.bathrooms ? u.bathrooms + ' bath' : '',
           u.sqm ? Number(u.sqm).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' m²' : ''].filter(Boolean).join(' · ') + '</td>' +
         '<td class="ut-plan" data-l="Layout">' + (plans.length
-          ? '<button type="button" class="ut-view" aria-expanded="false" onclick="mgToggleUnitPlan(this,' + u.id + ')">View</button>'
+          ? '<button type="button" class="ut-view" aria-expanded="false" aria-label="Show layout" onclick="event.stopPropagation();mgToggleUnitPlan(this,' + u.id + ')">' +
+            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>'
           : '<span class="ut-none">—</span>') + '</td>' +
       '</tr>';
       if (plans.length) {
@@ -2002,7 +2004,7 @@ function renderUnitTypes(units) {
 
   box.innerHTML = '<table class="ut-table"><thead><tr>' +
     '<th scope="col">Unit</th><th scope="col">Price</th><th scope="col">Beds</th>' +
-    '<th scope="col">Baths</th><th scope="col">Size</th><th scope="col">Layout</th>' +
+    '<th scope="col">Baths</th><th scope="col">Size</th><th scope="col"><span class="sr-only">Layout</span></th>' +
     '</tr></thead><tbody>' + rows + '</tbody></table>';
 
   window._UNIT_DATA = { units: units };
@@ -2015,7 +2017,7 @@ function mgToggleUnitPlan(btn, id) {
   var open = row.hasAttribute('hidden');
   if (open) row.removeAttribute('hidden'); else row.setAttribute('hidden', '');
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  btn.textContent = open ? 'Hide' : 'View';
+  btn.setAttribute('aria-label', open ? 'Hide layout' : 'Show layout');
 }
 
 /* The key-facts strip shows one unit's beds/baths/size. When the project
@@ -4453,4 +4455,82 @@ function mgNearbyIcon(cat){
     if (arm() || ++tries > 60) return;
     setTimeout(attempt, 300);
   })();
+})();
+
+;/* ── Fixed section list on every sale listing ─────────────────────
+   Every listing carries the same seven sections, in the same order, so
+   the section menu always reads the same. A section whose data has not
+   been entered yet still appears, with a line inviting an enquiry,
+   instead of vanishing (which used to make each listing's menu a
+   different length). Renderers still hide empty sections; this puts
+   them back, and steps aside the moment real content lands. */
+(function(){
+  if ((document.body && document.body.getAttribute('data-page')) !== 'property') return;
+
+  var FIXED = [
+    { sec: 'detHighlightsSection', box: 'detHighlights', name: 'Key Highlights' },
+    { sec: null, box: 'detDesc',          name: 'Property Description' },
+    { sec: 'detVideoSection',      box: 'detVideoWrap',   name: 'Video Tour' },
+    { sec: 'detLayouts',           box: 'detUnitsTable',  name: 'Units & Prices' },
+    { sec: 'detFloorplansSection', box: 'detFpGrid',      name: 'Floor Plans' },
+    { sec: null, box: 'detFeats',         name: 'Features & Amenities' },
+    { sec: null, box: 'detNearby',        name: 'Location & Nearby' }
+  ];
+
+  function hasContent(el){
+    if (!el) return false;
+    var kids = [].slice.call(el.children).filter(function(c){ return !c.classList.contains('mg-empty'); });
+    if (el.querySelector('img,iframe,video,table')) return true;
+    return kids.some(function(c){ return c.textContent.trim().length > 0; }) ||
+           (!kids.length && el.textContent.trim().length > 0 && !el.querySelector('.mg-empty'));
+  }
+
+  function placeholder(name){
+    return '<div class="mg-empty"><p>' + name + ' for this property is available on request.</p>' +
+      '<button type="button" class="mg-empty-btn" onclick="mgAskSection(\'' + name.replace(/'/g, "\\'") + '\')">Ask our advisor</button></div>';
+  }
+
+  function enforce(){
+    FIXED.forEach(function(f){
+      var box = document.getElementById(f.box);
+      if (!box) return;
+      var sec = f.sec ? document.getElementById(f.sec) : box.closest('.det-open-section');
+      if (!sec) return;
+      if (hasContent(box)) {
+        var ph = box.querySelector(':scope > .mg-empty');
+        if (ph && box.children.length > 1) ph.remove();
+        return;
+      }
+      if (sec.style.display === 'none') sec.style.display = '';
+      if (!box.querySelector('.mg-empty')) box.innerHTML = placeholder(f.name);
+    });
+  }
+
+  window.mgAskSection = function(name){
+    var title = (document.getElementById('detTitle') || {}).textContent || 'this property';
+    var acc = document.getElementById('sidAcc2');
+    if (acc && !acc.classList.contains('open') && typeof toggleSidAcc === 'function') toggleSidAcc(2);
+    var msg = document.getElementById('enqMsg');
+    if (msg) {
+      var v = msg.value.trim();
+      var ask = 'Please send me the ' + name + '.';
+      if (!v) msg.value = 'Hello, I am interested in ' + title.trim() + '. ' + ask;
+      else if (v.indexOf(ask) < 0) msg.value = v.replace(/[.\s]*$/, '') + '. ' + ask;
+    }
+    (acc || msg || document.body).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (msg) setTimeout(function(){ msg.focus({ preventScroll: true }); }, 400);
+  };
+
+  /* The renderers are async and some run more than once, so watch for
+     any of them hiding a section again rather than guessing a delay. */
+  var t = null;
+  function soon(){ clearTimeout(t); t = setTimeout(enforce, 150); }
+  function start(){
+    var root = document.querySelector('.det-sections') || document.body;
+    new MutationObserver(soon).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
+    soon();
+    setTimeout(enforce, 2500);
+    setTimeout(enforce, 6000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
