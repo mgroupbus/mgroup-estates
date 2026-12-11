@@ -1778,6 +1778,29 @@ function filterNearby(btn, cat) {
     const elCat = el.getAttribute('data-cat') || 'all';
     el.style.display = (cat==='all' || elCat===cat) ? '' : 'none';
   });
+  /* A category shows all its places; "All" goes back to the short view. */
+  var grid = document.getElementById('detNearby');
+  if (grid) grid.classList.toggle('nb-open', cat !== 'all');
+  mgNearbyMore();
+}
+
+/* Nearby is a tile grid that shows the first few places and a
+   "Show all" button, instead of a long list down the page. */
+function mgNearbyMore() {
+  var grid = document.getElementById('detNearby');
+  if (!grid) return;
+  var n = grid.querySelectorAll('.det-near').length;
+  var btn = document.getElementById('detNearbyMore');
+  var limit = window.matchMedia('(min-width: 901px)').matches ? 8 : 6;
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'detNearbyMore'; btn.className = 'nb-more';
+    btn.onclick = function(){ grid.classList.toggle('nb-open'); mgNearbyMore(); };
+    grid.insertAdjacentElement('afterend', btn);
+  }
+  var allMode = !!document.querySelector('.det-ncat.active[data-cat="all"]');
+  btn.hidden = !allMode || n <= limit;
+  btn.textContent = grid.classList.contains('nb-open') ? 'Show fewer' : 'Show all ' + n + ' places';
 }
 
 // Floor plan choice
@@ -2311,6 +2334,8 @@ async function openDetail(id) {
     return `<div class="det-near" data-cat="${cat||'all'}"><span class="det-near-name">${ico}${n}</span><span class="det-near-dist">${dist}</span></div>`;
   }).join('');
   renderNearbyCats(det.nearby || []);
+  document.getElementById('detNearby').classList.remove('nb-open');
+  mgNearbyMore();
   document.querySelectorAll('.det-ncat').forEach(b=>b.classList.toggle('active',b.getAttribute('data-cat')==='all'));
 
   loadUnitTypes(id).then(renderUnitTypes);
@@ -4267,9 +4292,11 @@ async function downloadPropertyPDF(){
       doc.line(M, H - 14, W - M, H - 14);
       doc.setFont('helvetica','normal'); doc.setFontSize(6.8);
       doc.setTextColor.apply(doc, MG_TAUPE);
-      doc.text(mgT('M GROUP BUSINESS CO.,LTD  -  63/202 Thepkasattri Road, Kohkaew, Muang, Phuket 83000'), M, H - 9.5);
-      doc.text(mgT('contact@mgroupestates.com  ·  mgroupestates.com'), M, H - 6);
-      doc.text(mgT(String(p) + ' / ' + pages), W - M - 8, H - 6);
+      /* Contact only — the company name and street address were
+         dropped from the brochure at the owner's request. */
+      doc.setFontSize(7.5);
+      doc.textWithLink('contact@mgroupestates.com', M, H - 7.5, { url: 'mailto:contact@mgroupestates.com' });
+      doc.text(mgT(String(p) + ' / ' + pages), W - M, H - 7.5, { align: 'right' });
     }
 
     var safe = name.replace(/[^\w\s—-]/g, '').replace(/\s+/g, ' ').trim();

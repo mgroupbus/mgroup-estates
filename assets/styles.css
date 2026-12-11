@@ -6611,3 +6611,27 @@ body[data-page="how-to-buy"] #processPage{padding-top:0!important}
 .ut-table .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .det-video-wrap:has(> .mg-empty),.det-fp-grid:has(> .mg-empty),#detUnitsTable:has(> .mg-empty){aspect-ratio:auto!important;height:auto!important;padding:0!important;background:none!important;display:block!important}
 .det-video-wrap:has(> .mg-empty)::before,.det-video-wrap:has(> .mg-empty)::after{display:none!important}
+
+/* ═══ Location & Nearby — tile grid, not a long list ═════════════ */
+.det-nearby-cats{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  margin-left:0;padding-bottom:2px;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.det-nearby-cats::-webkit-scrollbar{display:none}
+.det-ncat{flex:0 0 auto;white-space:nowrap}
+
+#detNearby.det-nearby-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin-top:16px}
+#detNearby .det-near{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start;
+  gap:6px!important;padding:14px 14px 13px!important;border:1px solid var(--line)!important;background:var(--ivory)!important;min-height:0}
+#detNearby .det-near:last-child{border-bottom:1px solid var(--line)!important}
+#detNearby .det-near-dist{order:-1;min-width:0!important;text-align:left!important;font-size:19px!important;font-weight:500!important;
+  color:var(--black)!important;letter-spacing:0!important;line-height:1.1}
+#detNearby .det-near-name{font-size:12.5px!important;line-height:1.35;color:var(--mid)!important;gap:7px!important;align-items:flex-start!important;font-weight:400!important}
+#detNearby .det-near-name svg,#detNearby .det-near-name .mgi{flex:0 0 14px!important;width:14px!important;height:14px!important;margin-top:1px}
+#detNearby:not(.nb-open) .det-near:nth-child(n+9){display:none!important}
+.nb-more{display:block;margin:14px 0 0;background:none;border:0;padding:6px 0;font:inherit;font-size:12px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--black);cursor:pointer;border-bottom:1px solid var(--black)}
+.nb-more[hidden]{display:none}
+@media (max-width:900px){
+  #detNearby.det-nearby-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  #detNearby:not(.nb-open) .det-near:nth-child(n+7){display:none!important}
+}
+@media print{ #detNearby .det-near{display:flex!important} .nb-more{display:none!important} }
