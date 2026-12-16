@@ -69,6 +69,35 @@ def load_projects():
 PROJECTS = load_projects()
 
 
+# Real, per-unit listings live in rental_units (optional). When a project has
+# rows here they replace the sample units below and carry their own photos;
+# when it has none, the project still shows the generated sample listings.
+UNITS_TABLE = "rental_units"
+
+
+def load_units():
+    import urllib.request
+    url = (f"{SB_API}/rest/v1/{UNITS_TABLE}"
+           "?select=*&is_active=eq.true&order=sort_order.asc,ref.asc")
+    req = urllib.request.Request(url, headers={
+        "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows = json.loads(r.read().decode())
+    except Exception as e:
+        # Units are an enhancement; if the table can't be reached, every
+        # project simply falls back to its sample listings.
+        print(f"  ! {e} — no real units, using sample listings")
+        return {}
+    by = {}
+    for r in rows:
+        by.setdefault(r.get("project_slug"), []).append(r)
+    return by
+
+
+REAL_UNITS = load_units()
+
+
 # Lifestyle fits. Which condo gets which is a first guess; confirm with the team.
 TAGS = {
     "nomad":    ("Digital nomad", "ดิจิทัลโนแมด", "Цифровые кочевники", "Quiet corners to work and reliable Wi-Fi.", "มุมทำงานเงียบ และ Wi-Fi เสถียร", "Тихие места для работы и стабильный Wi-Fi."),
@@ -294,12 +323,25 @@ def baht(n):
 
 
 def units_for(p):
+    real = REAL_UNITS.get(p["slug"])
+    if real:
+        out = []
+        for r in real:
+            imgs = r.get("images") or []
+            cover = r.get("cover_image") or (imgs[0] if imgs else "")
+            out.append(dict(
+                ref=r.get("ref") or "", beds=int(r.get("beds") or 0),
+                baths=int(r.get("baths") or 0), sqm=int(r.get("sqm") or 0),
+                floor=int(r.get("floor") or 0), view=r.get("view") or "",
+                view_th=r.get("view_th") or "", price=int(r.get("price") or 0),
+                crop="center", cover=cover, images=imgs, real=True))
+        return out
     out = []
     for i, (beds, baths, sqm, floor, view, view_th, share, crop) in enumerate(UNITS):
         price = p["lo"] + (p["hi"] - p["lo"]) * share
         price = int(round(price / 1000.0) * 1000)
         ref = f"{p['code']}-{floor}{chr(65 + i)}"
-        out.append(dict(ref=ref, beds=beds, baths=baths, sqm=sqm, floor=floor, view=view, view_th=view_th, price=price, crop=crop))
+        out.append(dict(ref=ref, beds=beds, baths=baths, sqm=sqm, floor=floor, view=view, view_th=view_th, price=price, crop=crop, cover="", images=[], real=False))
     return out
 
 
@@ -532,9 +574,10 @@ JS = r"""
     var th=lang==="th";
     $$(".unit").forEach(function(u){
       var d=u.dataset;
+      var det=th?(d.beds+" ห้องนอน"+(d.sqm?", "+d.sqm+" ตร.ม.":"")+(d.price?", ฿"+d.price+"/เดือน":"")):(d.beds+" bed"+(d.sqm?", "+d.sqm+" sqm":"")+(d.price?", ฿"+d.price+"/month":""));
       $(".ask",u).href=wa(th
-        ?"สวัสดีค่ะ ขอนัดดูห้อง "+NAME+" ห้อง "+d.ref+" ("+d.beds+" ห้องนอน, "+d.sqm+" ตร.ม., ฿"+d.price+"/เดือน) ค่ะ"
-        :"Hello, I'd like to book a viewing at "+NAME+", unit "+d.ref+" ("+d.beds+" bed, "+d.sqm+" sqm, ฿"+d.price+"/month).");
+        ?"สวัสดีค่ะ ขอนัดดูห้อง "+NAME+" ห้อง "+d.ref+" ("+det+") ค่ะ"
+        :"Hello, I'd like to book a viewing at "+NAME+", unit "+d.ref+" ("+det+").");
     });
     $$(".ask-all").forEach(function(a){a.href=wa(th?"สวัสดีค่ะ สนใจเช่าคอนโด "+NAME+" ค่ะ ขอห้องว่างและราคาล่าสุด":"Hello, I'm interested in renting at "+NAME+". Could you send available units and rates?")});
   }
@@ -568,19 +611,43 @@ JS = r"""
 
 
 def unit_card(p, u, i):
-    url = img_url(p, "../")
-    style = []
-    if url:
-        style += [f"--img:url('{esc(url)}')", f"--pos:{u['crop']}", "--zoom:" + ("cover" if i == 0 else f"{150 + i * 12}%")]
+    if u.get("real"):
+        url = u.get("cover") or ""
+        style = [f"--img:url('{esc(url)}')", "--pos:center", "--zoom:cover"] if url else []
+    else:
+        url = img_url(p, "../")
+        style = []
+        if url:
+            style += [f"--img:url('{esc(url)}')", f"--pos:{u['crop']}", "--zoom:" + ("cover" if i == 0 else f"{150 + i * 12}%")]
     st = f' style="{";".join(style)}"' if style else ""
     bed_en = f"{u['beds']} bedroom" + ("s" if u["beds"] > 1 else "")
     bed_th = f"{u['beds']} ห้องนอน"
-    return f"""      <article class="unit" data-beds="{u['beds']}" data-ref="{u['ref']}" data-sqm="{u['sqm']}" data-price="{baht(u['price'])}">
+    # Title: bedroom count, plus the view when we have one.
+    title = f'<span data-th="{bed_th}">{bed_en}</span>'
+    if u["view"]:
+        title += f' · <span data-th="{esc(u["view_th"])}">{esc(u["view"])}</span>'
+    # Meta: only the facts we actually have.
+    meta = ""
+    if u["sqm"]:
+        meta += f'<span data-th="{u["sqm"]} ตร.ม.">{u["sqm"]} sqm</span>'
+    if u["baths"]:
+        meta += f'<span data-th="{u["baths"]} ห้องน้ำ">{u["baths"]} bath</span>'
+    if u["floor"]:
+        meta += f'<span data-th="ชั้น {u["floor"]}">Floor {u["floor"]}</span>'
+    meta_html = f'\n          <p class="meta">{meta}</p>' if meta else ""
+    # Price: a real rate when set, otherwise an elegant "on request".
+    if u["price"]:
+        price_html = f'฿{baht(u["price"])} <small data-th="/ เดือน">/ month</small>'
+        price_attr = baht(u["price"])
+    else:
+        price_html = '<span data-th="สอบถามราคา">Rate on request</span>'
+        price_attr = ""
+    sqm_attr = baht(u["sqm"]) if u["sqm"] else ""
+    return f"""      <article class="unit" data-beds="{u['beds']}" data-ref="{u['ref']}" data-sqm="{sqm_attr}" data-price="{price_attr}">
         <div class="ph"{st}><span class="bd" data-th="{bed_th}">{bed_en}</span><span class="ref">{u['ref']}</span>{'' if url else f'<span class="big" aria-hidden="true">{u["beds"]} BR</span>'}</div>
         <div class="in">
-          <h3><span data-th="{bed_th}">{bed_en}</span> · <span data-th="{esc(u['view_th'])}">{esc(u['view'])}</span></h3>
-          <p class="meta"><span data-th="{u['sqm']} ตร.ม.">{u['sqm']} sqm</span><span data-th="{u['baths']} ห้องน้ำ">{u['baths']} bath</span><span data-th="ชั้น {u['floor']}">Floor {u['floor']}</span></p>
-          <div class="row"><span class="pr">฿{baht(u['price'])} <small data-th="/ เดือน">/ month</small></span><a class="btn wa sm ask" href="https://wa.me/{PHONE}" target="_blank" rel="noopener">{WA_ICON}<span data-th="นัดดูห้อง">Book viewing</span></a></div>
+          <h3>{title}</h3>{meta_html}
+          <div class="row"><span class="pr">{price_html}</span><a class="btn wa sm ask" href="https://wa.me/{PHONE}" target="_blank" rel="noopener">{WA_ICON}<span data-th="นัดดูห้อง">Book viewing</span></a></div>
         </div>
       </article>"""
 
@@ -594,6 +661,11 @@ def project_page(p):
     desc = (f"Rent at {p['name']}, {p['area']}, Phuket. 1–3 bedroom units from ฿{baht(p['lo'])} to ฿{baht(p['hi'])} a month. "
             f"Book a viewing on WhatsApp with MGROUP Estates.")
     counts = {b: sum(1 for u in units if u["beds"] == b) for b in (1, 2, 3)}
+    # Bedroom filter buttons — only offer sizes this project actually has.
+    _bed_lbl = {1: ("1 ห้องนอน", "1 bedroom"), 2: ("2 ห้องนอน", "2 bedrooms"), 3: ("3 ห้องนอน", "3 bedrooms")}
+    bed_btns = "".join(
+        f'\n      <button type="button" data-b="{b}"><span data-th="{_bed_lbl[b][0]}" style="opacity:1;margin:0">{_bed_lbl[b][1]}</span><span>{counts[b]}</span></button>'
+        for b in (1, 2, 3) if counts[b] > 0)
     others = "\n".join(
         f'      <a href="{o["slug"]}.html"' + (f' style="--img:url(\'{esc(img_url(o, "../"))}\')"' if o["img"] else "") +
         f'><b>{esc(o["name"])}</b><small>฿{baht(o["lo"])} – {baht(o["hi"])} <span data-th="/ เดือน">/ month</span></small></a>'
@@ -615,7 +687,10 @@ def project_page(p):
         f'<span data-th="{esc(TAGS[k][4])}" data-ru="{esc(TAGS[k][5])}">{esc(TAGS[k][3])}</span></div>'
         for k in FITS[p["slug"]])
     js = JS.replace("%PHONE%", PHONE).replace("%PAGE%", page_url).replace("%NAME%", json.dumps(p["name"]))
-    sample = ('<span class="sample" data-th="ตัวอย่างข้อมูล">Sample listings</span>' if SAMPLE else "")
+    # The "Sample listings" badge only applies to the generated placeholders;
+    # a project with real rows in rental_units shows none.
+    is_sample = not REAL_UNITS.get(p["slug"])
+    sample = ('<span class="sample" data-th="ตัวอย่างข้อมูล">Sample listings</span>' if (SAMPLE and is_sample) else "")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -672,10 +747,7 @@ def project_page(p):
       {sample}
     </div>
     <div class="filters" role="group" aria-label="Bedrooms">
-      <button type="button" class="on" data-b="all"><span data-th="ทั้งหมด" style="opacity:1;margin:0">All</span><span>{len(units)}</span></button>
-      <button type="button" data-b="1"><span data-th="1 ห้องนอน" style="opacity:1;margin:0">1 bedroom</span><span>{counts[1]}</span></button>
-      <button type="button" data-b="2"><span data-th="2 ห้องนอน" style="opacity:1;margin:0">2 bedrooms</span><span>{counts[2]}</span></button>
-      <button type="button" data-b="3"><span data-th="3 ห้องนอน" style="opacity:1;margin:0">3 bedrooms</span><span>{counts[3]}</span></button>
+      <button type="button" class="on" data-b="all"><span data-th="ทั้งหมด" style="opacity:1;margin:0">All</span><span>{len(units)}</span></button>{bed_btns}
     </div>
     <div class="units">
 {chr(10).join(unit_card(p, u, i) for i, u in enumerate(units))}

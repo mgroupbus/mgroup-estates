@@ -423,9 +423,10 @@ body.menu-open{overflow:hidden}
     var th=lang==="th";
     $$(".unit").forEach(function(u){
       var d=u.dataset;
+      var det=th?(d.beds+" ห้องนอน"+(d.sqm?", "+d.sqm+" ตร.ม.":"")+(d.price?", ฿"+d.price+"/เดือน":"")):(d.beds+" bed"+(d.sqm?", "+d.sqm+" sqm":"")+(d.price?", ฿"+d.price+"/month":""));
       $(".ask",u).href=wa(th
-        ?"สวัสดีค่ะ ขอนัดดูห้อง "+NAME+" ห้อง "+d.ref+" ("+d.beds+" ห้องนอน, "+d.sqm+" ตร.ม., ฿"+d.price+"/เดือน) ค่ะ"
-        :"Hello, I'd like to book a viewing at "+NAME+", unit "+d.ref+" ("+d.beds+" bed, "+d.sqm+" sqm, ฿"+d.price+"/month).");
+        ?"สวัสดีค่ะ ขอนัดดูห้อง "+NAME+" ห้อง "+d.ref+" ("+det+") ค่ะ"
+        :"Hello, I'd like to book a viewing at "+NAME+", unit "+d.ref+" ("+det+").");
     });
     $$(".ask-all").forEach(function(a){a.href=wa(th?"สวัสดีค่ะ สนใจเช่าคอนโด "+NAME+" ค่ะ ขอห้องว่างและราคาล่าสุด":"Hello, I'm interested in renting at "+NAME+". Could you send available units and rates?")});
   }
