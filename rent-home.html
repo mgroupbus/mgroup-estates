@@ -882,7 +882,7 @@ window.viewPhotos=function(idx){
      shown here as one card per project that links to its full units page. */
   Promise.all([
     j('rental_villas?is_active=eq.true&select='+sel+'&order=is_featured.desc,created_at.desc'),
-    j('rental_projects?is_active=eq.true&select=slug,name,area,area_th,img,price_lo,price_hi,lease,lease_th&order=sort_order.asc'),
+    j('rental_projects?is_active=eq.true&select=slug,name,area,area_th,img,home_cover_image,price_lo,price_hi,lease,lease_th&order=sort_order.asc'),
     j('rental_units?is_active=eq.true&select=project_slug,beds')
   ])
     .then(function(res){
@@ -901,10 +901,11 @@ window.viewPhotos=function(idx){
         var bs=(byProj[p.slug]||[]).filter(function(x){return x>0;});
         if(!bs.length)return; /* only projects with real units show on rent-home */
         var img=p.img||'';
+        var cov=p.home_cover_image?p.home_cover_image:(img?(img.indexOf('http')===0?img:'/'+img.replace(/^\//,'')):'');
         projCards.push({
           is_project:true, name:p.name, slug:p.slug, villa_type:'condo',
           area:p.area, location:p.area, view_type:'',
-          cover_image:img?(img.indexOf('http')===0?img:'/'+img.replace(/^\//,'')):'',
+          cover_image:cov,
           beds_lo:Math.min.apply(null,bs), beds_hi:Math.max.apply(null,bs), unit_count:bs.length,
           lease:p.lease||'', lease_th:p.lease_th||'',
           detail_url:'/rent/'+p.slug
