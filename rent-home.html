@@ -723,8 +723,9 @@ function render(){
     function hsRank(v){var n=(v.name||'').toLowerCase();for(var i=0;i<HSORDER.length;i++){if(n.indexOf(HSORDER[i])!==-1)return i;}return 99;}
     list=list.slice().sort(function(a,b){return hsRank(a)-hsRank(b);});
   }
-  /* Rented always sinks to the bottom (stable — keeps the order above) */
-  list=list.slice().sort(function(a,b){return (a.is_rented===true?1:0)-(b.is_rented===true?1:0);});
+  /* Rented sinks to the bottom (stable — keeps the order above), EXCEPT featured villas which stay pinned in place even when booked */
+  function sinkRank(v){return (v.is_rented===true&&v.is_featured!==true)?1:0;}
+  list=list.slice().sort(function(a,b){return sinkRank(a)-sinkRank(b);});
   if(list.length===0){
     grid.innerHTML='<div class="empty"><div class="serif">'+t('empty_title')+'</div><p>'+t('empty_sub')+'</p></div>';
   }else{
