@@ -73,6 +73,7 @@ PROJECTS = load_projects()
 # rows here they replace the sample units below and carry their own photos;
 # when it has none, the project still shows the generated sample listings.
 UNITS_TABLE = "rental_units"
+UNITS_CACHE = os.path.join(ROOT, "units.json")
 
 
 def load_units():
@@ -84,11 +85,16 @@ def load_units():
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             rows = json.loads(r.read().decode())
+        json.dump(rows, open(UNITS_CACHE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except Exception as e:
-        # Units are an enhancement; if the table can't be reached, every
-        # project simply falls back to its sample listings.
-        print(f"  ! {e} — no real units, using sample listings")
-        return {}
+        # Never let a failed fetch swap real units for sample listings:
+        # use the last saved copy, and only fall back to samples without one.
+        if os.path.exists(UNITS_CACHE):
+            print(f"  ! {e} — falling back to {os.path.basename(UNITS_CACHE)}")
+            rows = json.load(open(UNITS_CACHE, encoding="utf-8"))
+        else:
+            print(f"  ! {e} — no real units, using sample listings")
+            return {}
     by = {}
     for r in rows:
         by.setdefault(r.get("project_slug"), []).append(r)
@@ -504,8 +510,10 @@ section{padding-block:44px}
 .unit .ph .big{position:absolute;left:14px;bottom:8px;font:500 54px/1 var(--display);color:rgba(255,250,242,.28)}
 .unit .in{padding:16px;display:grid;gap:10px;flex:1}
 .unit h3{font-size:24px;font-variant-numeric:lining-nums}
-.unit .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mid);font-variant-numeric:tabular-nums}
-.unit .meta span+span::before{content:"·";margin-right:14px;color:var(--stone)}
+.unit .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.unit .meta span{display:inline-flex;align-items:center;gap:7px}
+.unit .meta b{font-weight:500}
+.unit .meta svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .unit .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .unit .pr{font:600 20px var(--body);font-variant-numeric:tabular-nums}
 .unit .pr small{font-weight:400;font-size:12.5px;color:var(--mid)}
@@ -610,6 +618,18 @@ JS = r"""
 """
 
 
+UNIT_ICONS = {
+    "bed": '<path d="M3 18v-6.5A2.5 2.5 0 0 1 5.5 9h13a2.5 2.5 0 0 1 2.5 2.5V18"/><path d="M3 14.5h18"/><path d="M6.5 9V7.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V9M12.5 9V7.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V9"/><path d="M3 18v2M21 18v2"/>',
+    "bath": '<path d="M3.5 12h17v2.5a4.5 4.5 0 0 1-4.5 4.5H8a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M6 12V6.5a2 2 0 0 1 3.8-.9"/><path d="M7.5 19l-1 2M16.5 19l1 2"/>',
+    "area": '<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.5h3.5M9.5 4v3.5M20 14.5h-3.5M14.5 20v-3.5"/>',
+    "floor": '<path d="M4 20h4v-4h4v-4h4V8h4"/>',
+}
+
+
+def ico(k):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{UNIT_ICONS[k]}</svg>'
+
+
 def unit_card(p, u, i):
     if u.get("real"):
         url = u.get("cover") or ""
@@ -626,14 +646,14 @@ def unit_card(p, u, i):
     title = f'<span data-th="{bed_th}">{bed_en}</span>'
     if u["view"]:
         title += f' · <span data-th="{esc(u["view_th"])}">{esc(u["view"])}</span>'
-    # Meta: only the facts we actually have.
-    meta = ""
-    if u["sqm"]:
-        meta += f'<span data-th="{u["sqm"]} ตร.ม.">{u["sqm"]} sqm</span>'
+    # Meta: icons with the facts we have; bedrooms always, the rest when known.
+    meta = f'<span>{ico("bed")}<b data-th="{u["beds"]} ห้องนอน">{u["beds"]} bed</b></span>'
     if u["baths"]:
-        meta += f'<span data-th="{u["baths"]} ห้องน้ำ">{u["baths"]} bath</span>'
+        meta += f'<span>{ico("bath")}<b data-th="{u["baths"]} ห้องน้ำ">{u["baths"]} bath</b></span>'
+    if u["sqm"]:
+        meta += f'<span>{ico("area")}<b data-th="{u["sqm"]} ตร.ม.">{u["sqm"]} sqm</b></span>'
     if u["floor"]:
-        meta += f'<span data-th="ชั้น {u["floor"]}">Floor {u["floor"]}</span>'
+        meta += f'<span>{ico("floor")}<b data-th="ชั้น {u["floor"]}">Floor {u["floor"]}</b></span>'
     meta_html = f'\n          <p class="meta">{meta}</p>' if meta else ""
     # Price: a real rate when set, otherwise an elegant "on request".
     if u["price"]:
@@ -1123,7 +1143,7 @@ def owners_page():
 
 
 RU = json.load(open(os.path.join(ROOT, "rent", "i18n-ru.json"), encoding="utf-8"))
-RU_PATTERNS = [(r"^(\d+) sqm$", r"\1 м²"), (r"^(\d+) bath$", r"\1 ванн."), (r"^Floor (\d+)$", r"Этаж \1")]
+RU_PATTERNS = [(r"^(\d+) bed$", r"\1 спальн."), (r"^(\d+) sqm$", r"\1 м²"), (r"^(\d+) bath$", r"\1 ванн."), (r"^Floor (\d+)$", r"Этаж \1")]
 
 
 def ru_for(en):
