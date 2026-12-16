@@ -608,6 +608,7 @@ function stayLabel(v){
 
 /* price for a given period → {txt, unit} */
 function priceFor(v,period){
+  if(v.price_display&&String(v.price_display).trim()) return {txt:esc(String(v.price_display).trim()),unit:''}; /* per-villa custom price string */
   return {txt:t('rate_request'),unit:''}; /* prices hidden for now — show elegant placeholder on every card */
   if(forcePOA(v)) return {txt:'POA',unit:''};
   var map={high_season:['price_high_season','season'],yearly:['price_yearly','year'],monthly:['price_per_month','month']};
@@ -864,7 +865,7 @@ window.viewPhotos=function(idx){
 
 /* LOAD */
 (function load(){
-  var sel='name,slug,villa_type,view_type,area,location,bedrooms,bathrooms,max_guests,pool_type,cover_image,images,price_high_season,price_yearly,price_per_month,price_per_night,high_season_availability,high_season_dates,show_on_high_season,is_featured,sort_order,is_rented,rented_until';
+  var sel='name,slug,villa_type,view_type,area,location,bedrooms,bathrooms,max_guests,pool_type,cover_image,images,price_high_season,price_yearly,price_per_month,price_per_night,high_season_availability,high_season_dates,show_on_high_season,is_featured,sort_order,is_rented,rented_until,price_display';
   fetch(SB_URL+'/rest/v1/rental_villas?is_active=eq.true&select='+sel+'&order=is_featured.desc,created_at.desc',
     {headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
