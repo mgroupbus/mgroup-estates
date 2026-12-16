@@ -509,12 +509,11 @@ section{padding-block:44px}
 .unit .ph .big{position:absolute;left:14px;bottom:8px;font:500 54px/1 var(--display);color:rgba(255,250,242,.28)}
 .unit .in{padding:16px;display:grid;gap:10px;flex:1}
 .unit h3{font-size:24px;font-variant-numeric:lining-nums}
-.unit .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
-.unit .facts>div{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;min-width:0}
-.unit .facts svg{width:34px;height:34px;padding:7px;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,var(--paper));fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.unit .facts span{display:grid;gap:1px;min-width:0}
-.unit .facts small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--stone)}
-.unit .facts b{font-weight:500;font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.unit .facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.unit .facts>div{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.unit .facts svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--stone);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.unit .facts b{font-weight:500}
+.unit .facts .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .unit .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .unit .pr{font:600 20px var(--body);font-variant-numeric:tabular-nums}
 .unit .pr small{font-weight:400;font-size:12.5px;color:var(--mid)}
@@ -640,11 +639,11 @@ JS = r"""
 
 
 UNIT_ICONS = {
-    "bed": '<path d="M3 18v-6.5A2.5 2.5 0 0 1 5.5 9h13a2.5 2.5 0 0 1 2.5 2.5V18"/><path d="M3 14.5h18"/><path d="M6.5 9V7.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V9M12.5 9V7.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V9"/><path d="M3 18v2M21 18v2"/>',
-    "bath": '<path d="M3.5 12h17v2.5a4.5 4.5 0 0 1-4.5 4.5H8a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M6 12V6.5a2 2 0 0 1 3.8-.9"/><path d="M7.5 19l-1 2M16.5 19l1 2"/>',
-    "area": '<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.5h3.5M9.5 4v3.5M20 14.5h-3.5M14.5 20v-3.5"/>',
+    "bed": '<path d="M3 18V6.5M3 14h18v4M21 14v-1.5A2.5 2.5 0 0 0 18.5 10H11v4"/><circle cx="7" cy="11.5" r="1.8"/>',
+    "bath": '<path d="M3 12.5h18v1.5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6.5 12.5V6.8a2.3 2.3 0 0 1 4.4-.9"/><path d="M8 19l-.8 1.6M16 19l.8 1.6"/>',
+    "area": '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
     "floor": '<path d="M4 20h4v-4h4v-4h4V8h4"/>',
-    "view": '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    "view": '<path d="M2.5 19l6.5-8.5 4.5 5.5 3-3.5 5 6.5z"/><circle cx="16.5" cy="6.5" r="2"/>',
 }
 
 
@@ -668,8 +667,8 @@ def unit_card(p, u, i):
     title = f'<span data-th="{bed_th}">{bed_en}</span>'
     DASH = "–"
     def fact(icon, en, th, ru, value_html):
-        return (f'<div>{ico(icon)}<span><small data-th="{th}" data-ru="{ru}">{en}</small>'
-                f'<b>{value_html}</b></span></div>')
+        return (f'<div title="{en}">{ico(icon)}<small class="sr" data-th="{th}" data-ru="{ru}">{en}</small>'
+                f'<b>{value_html}</b></div>')
     sqm_html = f'<span data-th="{u["sqm"]} ตร.ม.">{u["sqm"]} sqm</span>' if u["sqm"] else DASH
     view_html = (f'<span data-th="{esc(u["view_th"] or u["view"])}">{esc(u["view"])}</span>' if u["view"] else DASH)
     facts = (fact("bed", "Bedrooms", "ห้องนอน", "Спальни", u["beds"] or DASH)
