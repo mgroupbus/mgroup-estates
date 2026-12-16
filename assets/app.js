@@ -1638,17 +1638,12 @@ function mgPostEnquiry(payload){
   });
 }
 
-/* Email is a best-effort extra: FormSubmit needs the address activated
-   from the inbox, so it must never decide what the customer is told. */
-function mgEmailCopy(subject, fields){
-  var d = new FormData();
-  Object.keys(fields).forEach(function(k){ d.append(k, fields[k] || ''); });
-  d.append('_subject', subject);
-  d.append('_captcha', 'false');
-  d.append('_template', 'table');
-  return fetch('https://formsubmit.co/ajax/contact@mgroupestates.com', { method:'POST', body:d })
-    .catch(function(e){ console.warn('MGROUP: email copy failed', e.message); });
-}
+/* Email to the team is sent server-side now: an AFTER INSERT trigger on
+   public.enquiries calls the enquiry-notify edge function (Resend), so
+   every row that lands is mailed to contact@ once. The FormSubmit copy
+   was never activated and would only duplicate it, so this is a no-op
+   kept for the callers. */
+function mgEmailCopy(){ return Promise.resolve(); }
 
 function sidConfirmSchedule(){
   var name  = (document.getElementById('schName')  || {}).value;
@@ -1917,8 +1912,27 @@ async function hydratePropertyDetailRows(propertyId, det) {
 /* Amenities are ticked in the admin and stored in property_features,
    but nothing ever read them back, so Features & Amenities sat empty on
    every listing that was not hand-coded in PD. */
+/* Features & Amenities: an item with a photo shows as an image card
+   (photo, name, optional caption); the rest stay as icon + name. */
+function mgRenderFeats(det, icon) {
+  var esc = function(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); };
+  var items = (det.featItems && det.featItems.length) ? det.featItems
+            : (det.feats || []).map(function(f){ return { feature: f }; });
+  var withImg = items.filter(function(x){ return x.image_url; });
+  var plain   = items.filter(function(x){ return !x.image_url; });
+  var cards = withImg.length ? '<div class="det-feat-cards">' + withImg.map(function(x){
+    return '<figure class="det-feat-card"><div class="det-feat-ph"><img src="' + esc(x.image_url) + '" alt="' + esc(x.feature) + '" loading="lazy"></div>' +
+      '<figcaption><span class="det-feat-name">' + esc(x.feature) + '</span>' +
+      (x.caption ? '<span class="det-feat-cap">' + esc(x.caption) + '</span>' : '') + '</figcaption></figure>';
+  }).join('') + '</div>' : '';
+  return cards + plain.map(function(x){
+    return '<div class="det-feat"><span class="det-feat-emoji">' + icon(x.feature) + '</span><span>' + esc(x.feature) + '</span></div>';
+  }).join('');
+}
+
 async function hydratePropertyFeatures(propertyId, det) {
-  if (det.feats && det.feats.length) return;
+  /* The database wins over any hard-coded list, because only it carries
+     the per-item photos entered in admin/description. */
   var base = mgRestUrl();
   var key = mgAnonKey();
   if (!base || !key) return;
@@ -1930,6 +1944,7 @@ async function hydratePropertyFeatures(propertyId, det) {
     var rows = await r.json();
     if (Array.isArray(rows) && rows.length) {
       det.feats = rows.map(function(x) { return x.feature; }).filter(Boolean);
+      det.featItems = rows.filter(function(x) { return x.feature; });
     }
   } catch(e) {
     console.warn('MGROUP: property_features', e.message);
@@ -2218,7 +2233,7 @@ async function openDetail(id) {
   // Content
   document.getElementById('detDesc').innerHTML = renderDescBlocks(det);
   const featEmoji = (f) => MGI.icon(f, 'mgi-feat');
-  document.getElementById('detFeats').innerHTML=det.feats.map(f=>`<div class="det-feat"><span class="det-feat-emoji">${featEmoji(f)}</span><span>${f}</span></div>`).join('');
+  document.getElementById('detFeats').innerHTML = mgRenderFeats(det, featEmoji);
   var detailRows = (det.details || []).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
   if (det.developer) {
     var logoHtml = det.developerLogo
@@ -3605,13 +3620,8 @@ function sendQuickForm(e){
       .catch(function(err){ console.error('Supabase enquiry insert error:',err); });
   }catch(err){ console.error(err); }
 
-  var d=new FormData();
-  d.append('Name',name); d.append('Email',email); d.append('Phone',phone); d.append('Message',msg);
-  d.append('_subject','New Enquiry from '+name+' \u2014 MGROUP Estates (home form)');
-  d.append('_captcha','false'); d.append('_template','table');
-  fetch('https://formsubmit.co/ajax/contact@mgroupestates.com',{method:'POST',body:d})
-    .then(function(r){return r.json();})
-    .catch(function(){})
+  /* The team is emailed by the enquiries trigger (enquiry-notify). */
+  Promise.resolve()
     .finally(function(){
       f.hidden=true;
       var ok=document.getElementById('quickOk');

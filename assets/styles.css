@@ -6635,3 +6635,25 @@ body[data-page="how-to-buy"] #processPage{padding-top:0!important}
   #detNearby:not(.nb-open) .det-near:nth-child(n+7){display:none!important}
 }
 @media print{ #detNearby .det-near{display:flex!important} .nb-more{display:none!important} }
+
+/* ═══ Features & Amenities: photo cards for items that have a photo ═══ */
+.det-feat-cards{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin:4px 0 22px}
+.det-feat-card{margin:0}
+.det-feat-ph{aspect-ratio:4/3;overflow:hidden;background:var(--line2)}
+.det-feat-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.det-feat-card:hover .det-feat-ph img{transform:scale(1.03)}
+.det-feat-card figcaption{padding-top:10px}
+.det-feat-name{display:block;font-size:14px;font-weight:600;color:var(--black);letter-spacing:.01em}
+.det-feat-cap{display:block;font-size:13px;color:var(--mid);line-height:1.6;margin-top:3px}
+@media (max-width:700px){.det-feat-cards{grid-template-columns:1fr 1fr;gap:14px}.det-feat-name{font-size:13px}.det-feat-cap{font-size:12px}}
+
+/* ═══ Brochure box: black, with the MGROUP Estates logo ══════════ */
+.sid-brochure{background:#0B0B0B!important;border:0!important;color:#F7F3ED;padding:30px 26px 26px!important;text-align:center}
+.sid-brochure-brand{display:flex!important;flex-direction:column;align-items:center;gap:0!important;margin-bottom:14px!important}
+.sid-brochure-logo{width:78%;max-width:230px;height:auto;display:block;margin:0 auto 22px}
+.sid-brochure .sid-brochure-lbl{color:#B9A17C!important;letter-spacing:.24em!important}
+.sid-brochure .sid-brochure-title{color:#F7F3ED!important;margin-top:4px}
+.sid-brochure .sid-brochure-sub{color:rgba(247,243,237,.66)!important;margin:0 auto 20px!important;max-width:260px}
+.sid-brochure .sid-brochure-btn{background:#F7F3ED!important;color:#0B0B0B!important;border:1px solid #F7F3ED!important;justify-content:center}
+.sid-brochure .sid-brochure-btn:hover{background:transparent!important;color:#F7F3ED!important}
+.sid-brochure .sid-brochure-ico{display:none!important}

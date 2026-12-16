@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=201">
+<link rel="stylesheet" href="assets/styles.css?v=202">
 <link rel="canonical" href="https://mgroupestates.com/contact">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MGROUP Estates">
@@ -153,15 +153,9 @@ function sendContactPage(e){
     }).then(function(r){if(!r.ok)r.text().then(function(t){console.error('Supabase enquiry insert failed:',r.status,t)});})
      .catch(function(e){console.error('Supabase enquiry insert error:',e)});
   }catch(err){}
-  /* 2) real email via FormSubmit */
-  var d=new FormData();
-  d.append('Name',name); d.append('Email',email); d.append('Phone',phone);
-  d.append('Interested in',interest); d.append('Message',msg);
-  d.append('_subject','New Enquiry from '+name+' \u2014 MGROUP Estates');
-  d.append('_captcha','false'); d.append('_template','table');
-  fetch('https://formsubmit.co/ajax/contact@mgroupestates.com',{method:'POST',body:d})
-    .then(function(r){return r.json();})
-    .catch(function(){})
+  /* 2) the team is emailed server-side by the enquiries trigger
+        (enquiry-notify edge function, Resend) */
+  Promise.resolve()
     .finally(function(){
       f.hidden=true;
       document.getElementById('ctOk').hidden=false;
@@ -284,6 +278,6 @@ function sendContactPage(e){
   </div>
 </div>
 <script src="assets/analytics.js?v=2"></script>
-<script src="assets/app.js?v=205"></script>
+<script src="assets/app.js?v=206"></script>
 </body>
 </html>
