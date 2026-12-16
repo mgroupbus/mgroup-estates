@@ -374,7 +374,7 @@ def card(p):
         f'      <a class="item" id="{p["slug"]}" href="rent/{p["slug"]}.html" data-name="{esc(p["name"])}" data-area="{p["filt"]}" data-tags="{" ".join(FITS[p["slug"]])}">'
         f'<span class="card"{style}><span class="ttl">'
         f'<span class="area" data-th="{esc(p["area_th"])}">{esc(p["area"])}</span><h3>{esc(p["name"])}</h3>'
-        f'<span class="price">฿{baht(p["lo"])} – {baht(p["hi"])} <small data-th="/ เดือน">/ month</small></span>'
+        f'<span class="price"><small class="from" data-th="เริ่มต้น" data-ru="от">From</small> ฿{baht(p["lo"])} <small data-th="/ เดือน">/ month</small></span>'
         f'</span><span class="chev">{ARROW}</span></span></a>'
     )
 
