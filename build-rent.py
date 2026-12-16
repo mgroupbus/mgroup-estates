@@ -510,10 +510,12 @@ section{padding-block:44px}
 .unit .ph .big{position:absolute;left:14px;bottom:8px;font:500 54px/1 var(--display);color:rgba(255,250,242,.28)}
 .unit .in{padding:16px;display:grid;gap:10px;flex:1}
 .unit h3{font-size:24px;font-variant-numeric:lining-nums}
-.unit .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
-.unit .meta span{display:inline-flex;align-items:center;gap:7px}
-.unit .meta b{font-weight:500}
-.unit .meta svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.unit .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.unit .facts>div{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;min-width:0}
+.unit .facts svg{width:34px;height:34px;padding:7px;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,var(--paper));fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.unit .facts span{display:grid;gap:1px;min-width:0}
+.unit .facts small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--stone)}
+.unit .facts b{font-weight:500;font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .unit .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .unit .pr{font:600 20px var(--body);font-variant-numeric:tabular-nums}
 .unit .pr small{font-weight:400;font-size:12.5px;color:var(--mid)}
@@ -538,12 +540,23 @@ section{padding-block:44px}
 .steps li.now>div{border-color:var(--accent)}
 .steps small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent)}
 .steps b{font-weight:600;font-size:15.5px;line-height:1.3}
-.steps span{font-size:13.5px;color:var(--mid)}
+.steps b{font-size:16px}
+.steps li.now .n::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:steppulse 2.2s ease-out infinite}
+@keyframes steppulse{0%{transform:scale(.85);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+.steps li::after{transform-origin:left center}
+.steps.go li .n{transform:scale(.3);opacity:0}
+.steps.go li>div{opacity:0;transform:translateY(16px)}
+.steps.go li::after{transform:scaleX(0)}
+.steps.go.in li .n{transform:none;opacity:1;transition:transform .5s cubic-bezier(.3,1.5,.5,1) calc(var(--i) * .5s),opacity .3s ease calc(var(--i) * .5s)}
+.steps.go.in li>div{opacity:1;transform:none;transition:opacity .5s ease calc(var(--i) * .5s + .15s),transform .5s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .5s + .15s)}
+.steps.go.in li::after{transform:none;transition:transform .45s ease calc(var(--i) * .5s + .3s)}
+@media (prefers-reduced-motion:reduce){.steps li.now .n::after{animation:none}.steps.go li .n,.steps.go li>div,.steps.go li::after{opacity:1!important;transform:none!important}}
 .steps-cta{display:flex;flex-wrap:wrap;gap:10px}
 .steps-cta .btn.wa{min-height:52px;padding:0 24px;font-size:14px}
 @media(max-width:860px){
   .steps{grid-template-columns:1fr;gap:10px}
-  .steps li:not(:last-child)::after{left:21px;right:auto;top:44px;bottom:-10px;width:2px;height:auto}
+  .steps li:not(:last-child)::after{left:21px;right:auto;top:44px;bottom:-10px;width:2px;height:auto;transform-origin:center top}
+  .steps.go li::after{transform:scaleY(0)}
   .steps li{grid-template-columns:44px 1fr;gap:14px}
   .steps-cta .btn{flex:1 1 100%}
 }
@@ -612,6 +625,15 @@ JS = r"""
   })});
 
 
+  (function(){
+    var ol=document.getElementById("steps4");
+    if(!ol||!("IntersectionObserver" in window))return;
+    try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}
+    if(ol.getBoundingClientRect().top<window.innerHeight*0.85)return;
+    ol.classList.add("go");
+    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){ol.classList.add("in");io.disconnect()}},{threshold:.3});
+    io.observe(ol);
+  })();
   if(lang==="en"){try{var sl=localStorage.getItem("mg-lang");if(sl==="th"||sl==="ru")lang=sl}catch(e){}}
   setLang(lang);
 })();
@@ -623,6 +645,7 @@ UNIT_ICONS = {
     "bath": '<path d="M3.5 12h17v2.5a4.5 4.5 0 0 1-4.5 4.5H8a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M6 12V6.5a2 2 0 0 1 3.8-.9"/><path d="M7.5 19l-1 2M16.5 19l1 2"/>',
     "area": '<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.5h3.5M9.5 4v3.5M20 14.5h-3.5M14.5 20v-3.5"/>',
     "floor": '<path d="M4 20h4v-4h4v-4h4V8h4"/>',
+    "view": '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
 }
 
 
@@ -642,19 +665,19 @@ def unit_card(p, u, i):
     st = f' style="{";".join(style)}"' if style else ""
     bed_en = f"{u['beds']} bedroom" + ("s" if u["beds"] > 1 else "")
     bed_th = f"{u['beds']} ห้องนอน"
-    # Title: bedroom count, plus the view when we have one.
+    # Title: the bedroom count; the facts below always list all four.
     title = f'<span data-th="{bed_th}">{bed_en}</span>'
-    if u["view"]:
-        title += f' · <span data-th="{esc(u["view_th"])}">{esc(u["view"])}</span>'
-    # Meta: icons with the facts we have; bedrooms always, the rest when known.
-    meta = f'<span>{ico("bed")}<b data-th="{u["beds"]} ห้องนอน">{u["beds"]} bed</b></span>'
-    if u["baths"]:
-        meta += f'<span>{ico("bath")}<b data-th="{u["baths"]} ห้องน้ำ">{u["baths"]} bath</b></span>'
-    if u["sqm"]:
-        meta += f'<span>{ico("area")}<b data-th="{u["sqm"]} ตร.ม.">{u["sqm"]} sqm</b></span>'
-    if u["floor"]:
-        meta += f'<span>{ico("floor")}<b data-th="ชั้น {u["floor"]}">Floor {u["floor"]}</b></span>'
-    meta_html = f'\n          <p class="meta">{meta}</p>' if meta else ""
+    DASH = "–"
+    def fact(icon, en, th, ru, value_html):
+        return (f'<div>{ico(icon)}<span><small data-th="{th}" data-ru="{ru}">{en}</small>'
+                f'<b>{value_html}</b></span></div>')
+    sqm_html = f'<span data-th="{u["sqm"]} ตร.ม.">{u["sqm"]} sqm</span>' if u["sqm"] else DASH
+    view_html = (f'<span data-th="{esc(u["view_th"] or u["view"])}">{esc(u["view"])}</span>' if u["view"] else DASH)
+    facts = (fact("bed", "Bedrooms", "ห้องนอน", "Спальни", u["beds"] or DASH)
+             + fact("bath", "Bathrooms", "ห้องน้ำ", "Ванные", u["baths"] or DASH)
+             + fact("area", "Size", "ขนาด", "Площадь", sqm_html)
+             + fact("view", "View", "วิว", "Вид", view_html))
+    meta_html = f'\n          <div class="facts">{facts}</div>'
     # Price: a real rate when set, otherwise an elegant "on request".
     if u["price"]:
         price_html = f'฿{baht(u["price"])} <small data-th="/ เดือน">/ month</small>'
@@ -789,13 +812,12 @@ def project_page(p):
   <div class="wrap" style="display:grid;gap:14px">
     <div class="steps-head">
       <h2 style="font-size:clamp(26px,3.4vw,34px)" data-th="เช่าง่ายใน 4 ขั้นตอน">Rent in four steps</h2>
-      <p data-th="ใช้เวลาแค่ 1 นาทีสำหรับขั้นตอนแรก ที่เหลือเราดูแลให้">Step 1 takes a minute. We handle the rest.</p>
     </div>
-    <ol class="steps">
-      <li class="now"><span class="n">1</span><div><small data-th="ขั้นตอนที่ 1 · ตอนนี้">Step 1 · Now</small><b data-th="เลือกห้องแล้วกดนัดดู">Pick a unit and tap Book viewing</b><span data-th="ข้อความ WhatsApp ถูกเตรียมไว้ให้แล้ว แค่กดส่ง">Your WhatsApp message is ready. Just send it.</span></div></li>
-      <li><span class="n">2</span><div><small data-th="ขั้นตอนที่ 2 · ภายในวันทำการ">Step 2 · Same business day</small><b data-th="แอดมินโทรหรือแชตกลับ">Our admin gets back to you</b><span data-th="ส่งห้องว่าง รูป และราคาล่าสุดให้">With available units, photos and rates.</span></div></li>
-      <li><span class="n">3</span><div><small data-th="ขั้นตอนที่ 3 · วันที่คุณสะดวก">Step 3 · A day that suits you</small><b data-th="ดูห้องจริงหรือวิดีโอคอล">View the unit</b><span data-th="ไปดูที่ห้อง หรือดูผ่านวิดีโอคอลก็ได้">In person or by video call.</span></div></li>
-      <li><span class="n">4</span><div><small data-th="ขั้นตอนที่ 4 · ย้ายเข้า">Step 4 · Move in</small><b data-th="เซ็นสัญญา รับกุญแจ">Sign the lease, get the keys</b><span data-th="เราเตรียมสัญญาและส่งมอบห้องให้">We prepare the agreement and hand over the unit.</span></div></li>
+    <ol class="steps" id="steps4">
+      <li class="now" style="--i:0"><span class="n">1</span><div><small data-th="ขั้นตอนที่ 1 · ตอนนี้" data-ru="Шаг 1 · Сейчас">Step 1 · Now</small><b data-th="นัดดูห้อง" data-ru="Запишитесь на просмотр">Book a viewing</b></div></li>
+      <li style="--i:1"><span class="n">2</span><div><small data-th="ขั้นตอนที่ 2 · วันเดียวกัน" data-ru="Шаг 2 · В тот же день">Step 2 · Same day</small><b data-th="เราตอบกลับทาง WhatsApp" data-ru="Ответим в WhatsApp">We reply on WhatsApp</b></div></li>
+      <li style="--i:2"><span class="n">3</span><div><small data-th="ขั้นตอนที่ 3 · เวลาที่คุณสะดวก" data-ru="Шаг 3 · Когда удобно">Step 3 · Your time</small><b data-th="ดูห้อง" data-ru="Посмотрите квартиру">View the unit</b></div></li>
+      <li style="--i:3"><span class="n">4</span><div><small data-th="ขั้นตอนที่ 4 · ย้ายเข้า" data-ru="Шаг 4 · Заезд">Step 4 · Move in</small><b data-th="เซ็นสัญญา รับกุญแจ" data-ru="Договор и ключи">Sign and get the keys</b></div></li>
     </ol>
     <div class="steps-cta">
       <a class="btn wa ask-all" href="https://wa.me/{PHONE}" target="_blank" rel="noopener">{WA_ICON}<span data-th="เริ่มขั้นตอนที่ 1 · นัดดูห้องทาง WhatsApp">Start step 1 · Book on WhatsApp</span></a>
@@ -826,8 +848,6 @@ def project_page(p):
 </footer>
 
 <div class="sticky"><a class="btn gold" href="#units" data-th="ดูห้องว่าง">See units</a><a class="btn wa ask-all" href="https://wa.me/{PHONE}" target="_blank" rel="noopener">WhatsApp</a></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="sticky"><a class="btn gold" href="#list" data-th="ลงประกาศห้อง" data-ru="Разместить">List my condominium</a><a class="btn wa est" href="https://wa.me/{PHONE}" target="_blank" rel="noopener" data-th="ประเมินฟรี" data-ru="Оценка">Free estimate</a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>{js}</script>
 </body>
@@ -1136,6 +1156,8 @@ def owners_page():
     <p>M GROUP BUSINESS CO.,LTD · 63/202 Thepkasattri Rd, Kohkaew, Muang, Phuket 83000<br><a href="https://wa.me/{PHONE}" target="_blank" rel="noopener" data-th="แชตกับเราทาง WhatsApp" data-ru="Написать нам в WhatsApp">Chat with us on WhatsApp</a> · contact@mgroupestates.com</p>
   </div>
 </footer>
+<div class="sticky"><a class="btn gold" href="#list" data-th="ลงประกาศห้อง" data-ru="Разместить">List my condominium</a><a class="btn wa est" href="https://wa.me/{PHONE}" target="_blank" rel="noopener" data-th="ประเมินฟรี" data-ru="Оценка">Free estimate</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>{js}</script>
 </body>
 </html>
