@@ -465,7 +465,7 @@ var I18N={
   f_types:"All Types",ty_villa:"Villa",ty_condo:"Condominium",ty_pent:"Penthouse",ty_apt:"Apartment",ty_town:"Townhouse",
   f_projects:"All Projects",f_beds:"All Bedrooms",bed_1:"1 Bedroom",bed_2:"2 Bedrooms",bed_3:"3 Bedrooms",bed_4:"4 Bedrooms",bed_5:"5+ Bedrooms",
   c_tag:"Reservations",c_title1:"Let’s find your",c_title2:"escape.",c_sub:"Tell us your dates and preferred stay. We’ll send confirmed rates, availability and a private viewing.",c_cta:"Enquire on WhatsApp",foot_present:"Presented by",
-  residence:"Residence",residences:"Residences",bedroom:"Bedroom",bedrooms:"Bedrooms",bathroom:"Bathroom",bathrooms:"Bathrooms",private_pool:"Private Pool",rate_request:"Rate on request",
+  residence:"Residence",residences:"Residences",bedroom:"Bedroom",bedrooms:"Bedrooms",bathroom:"Bathroom",bathrooms:"Bathrooms",private_pool:"Private Pool",units:"units",rate_request:"Rate on request",
   stay_high:"High Season",stay_yearly:"Yearly",stay_monthly:"Monthly",stay_enquire:"Enquire",rented:"Rented",booked_until:"Booked until",
   empty_title:"Nothing here — yet.",empty_sub:"No residences match this stay. Try “All Collections”, or message us for options.",
   cs_title:"Coming Soon",cs_sub:"This experience is being crafted. Check back shortly for the full offering.",cs_back:"Back to Rentals"},
@@ -478,7 +478,7 @@ var I18N={
   f_types:"Все типы",ty_villa:"Вилла",ty_condo:"Кондоминиум",ty_pent:"Пентхаус",ty_apt:"Апартаменты",ty_town:"Таунхаус",
   f_projects:"Все проекты",f_beds:"Все спальни",bed_1:"1 спальня",bed_2:"2 спальни",bed_3:"3 спальни",bed_4:"4 спальни",bed_5:"5+ спален",
   c_tag:"Бронирование",c_title1:"Найдём ваш",c_title2:"отдых.",c_sub:"Укажите даты и предпочтения — мы пришлём цены, наличие и организуем частный показ.",c_cta:"Написать в WhatsApp",foot_present:"Представлено",
-  residence:"Резиденция",residences:"Резиденции",bedroom:"спальня",bedrooms:"спальни",bathroom:"ванная",bathrooms:"ванные",private_pool:"Частный бассейн",rate_request:"Цена по запросу",
+  residence:"Резиденция",residences:"Резиденции",bedroom:"спальня",bedrooms:"спальни",bathroom:"ванная",bathrooms:"ванные",private_pool:"Частный бассейн",units:"квартир",rate_request:"Цена по запросу",
   stay_high:"Высокий сезон",stay_yearly:"Год",stay_monthly:"Месяц",stay_enquire:"Запрос",rented:"Занято",booked_until:"Занято до",
   empty_title:"Пока ничего нет.",empty_sub:"Нет подходящих вариантов. Попробуйте «Все коллекции» или напишите нам.",
   cs_title:"Скоро",cs_sub:"Раздел в разработке. Загляните чуть позже.",cs_back:"К виллам"},
@@ -491,7 +491,7 @@ var I18N={
   f_types:"ทุกประเภท",ty_villa:"วิลล่า",ty_condo:"คอนโด",ty_pent:"เพนท์เฮาส์",ty_apt:"อพาร์ตเมนต์",ty_town:"ทาวน์เฮาส์",
   f_projects:"ทุกโครงการ",f_beds:"ทุกจำนวนห้องนอน",bed_1:"1 ห้องนอน",bed_2:"2 ห้องนอน",bed_3:"3 ห้องนอน",bed_4:"4 ห้องนอน",bed_5:"5+ ห้องนอน",
   c_tag:"การจอง",c_title1:"มาหาที่พัก",c_title2:"ในฝัน",c_sub:"บอกวันที่และสไตล์ที่พักที่ต้องการ แล้วเราจะส่งราคา ห้องว่าง และนัดชมแบบส่วนตัวให้",c_cta:"สอบถามทาง WhatsApp",foot_present:"นำเสนอโดย",
-  residence:"ที่พัก",residences:"ที่พัก",bedroom:"ห้องนอน",bedrooms:"ห้องนอน",bathroom:"ห้องน้ำ",bathrooms:"ห้องน้ำ",private_pool:"สระส่วนตัว",rate_request:"สอบถามราคา",
+  residence:"ที่พัก",residences:"ที่พัก",bedroom:"ห้องนอน",bedrooms:"ห้องนอน",bathroom:"ห้องน้ำ",bathrooms:"ห้องน้ำ",private_pool:"สระส่วนตัว",units:"ยูนิต",rate_request:"สอบถามราคา",
   stay_high:"ไฮซีซัน",stay_yearly:"รายปี",stay_monthly:"รายเดือน",stay_enquire:"สอบถาม",rented:"ไม่ว่าง",booked_until:"จองถึง",
   empty_title:"ยังไม่มีรายการ",empty_sub:"ไม่มีที่พักตรงเงื่อนไขนี้ ลอง “ทุกคอลเล็กชัน” หรือทักเราได้เลย",
   cs_title:"เร็วๆ นี้",cs_sub:"กำลังจัดเตรียม เร็วๆ นี้",cs_back:"กลับไปหน้าเช่า"}
@@ -528,6 +528,7 @@ function landingFor(v){
   if(n.indexOf('6222')!==-1) return 'https://angsanabeachfrontb2.netlify.app';
   if(n.indexOf('aqua')!==-1) return 'https://theaquaresidence.netlify.app';
   if(n.indexOf('laguna link')!==-1 && n.indexOf('13')!==-1) return 'https://lagunalinkvilla.netlify.app/';
+  if(n.indexOf('banyan')!==-1 && n.indexOf('nammu')!==-1) return 'https://banyantreenammu.netlify.app';
   return '';
 }
 
@@ -570,6 +571,7 @@ function projectOf(v){
 /* does a villa match the bedrooms filter? ('5' = 5 or more) */
 function bedsMatch(v){
   if(STATE.beds==='all')return true;
+  if(v.is_project){var lo=num(v.beds_lo),hi=num(v.beds_hi);return STATE.beds==='5'?hi>=5:(+STATE.beds>=lo&&+STATE.beds<=hi);}
   var b=num(v.bedrooms);
   return STATE.beds==='5'?b>=5:b===+STATE.beds;
 }
@@ -584,6 +586,7 @@ function cleanLoc(v){
 
 /* which stay periods does a villa offer? (value !=0 → offered; -1 → POA) */
 function periodsOf(v){
+  if(v.is_project) return v.periods||['monthly','yearly']; /* condo project card: lease periods */
   var p=[];
   if(num(v.price_high_season)!==0 || v.show_on_high_season===true) p.push('high_season');
   if(num(v.price_yearly)!==0) p.push('yearly');
@@ -658,13 +661,15 @@ var BED_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 var BATH_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4H4v-4z"/></svg>';
 var POOL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 var PIN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+var UNITS_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>';
 
 function cardHTML(v,idx){
   var img=v.cover_image||(Array.isArray(v.images)&&v.images[0])||FALLBACK_IMG;
   var beds=num(v.bedrooms),baths=num(v.bathrooms);
   var rented=v.is_rented===true;
+  var isProj=v.is_project===true;
   var av=rented?'av-rented':'av-open';
-  var avTxt=rented?(v.rented_until?t('booked_until')+' '+v.rented_until:t('rented')):stayLabel(v);
+  var avTxt=isProj?(v.lease||t('stay_monthly')):(rented?(v.rented_until?t('booked_until')+' '+v.rented_until:t('rented')):stayLabel(v));
   var pr=priceFor(v,STATE.period);
   var dates=Array.isArray(v.high_season_dates)?v.high_season_dates:[];
   var chips=dates.map(function(d){return '<span class="d-chip">'+esc(d)+'</span>';}).join('');
@@ -678,16 +683,19 @@ function cardHTML(v,idx){
     '<div class="card-top"><span class="c-type">'+esc(typeLabel(v))+'</span><span class="c-avail '+av+'">'+esc(avTxt)+'</span></div>'+
     '<div class="card-body">'+
       '<div class="card-name serif">'+esc(displayName(v))+'</div>'+
-      '<div class="card-specs">'+
-        '<div class="c-spec">'+BED_SVG+'<strong>'+beds+'</strong>&nbsp;'+(beds===1?t('bedroom'):t('bedrooms'))+'</div>'+
-        '<div class="c-spec">'+BATH_SVG+'<strong>'+baths+'</strong>&nbsp;'+(baths===1?t('bathroom'):t('bathrooms'))+'</div>'+poolSpec+
+      '<div class="card-specs">'+(isProj?
+        ('<div class="c-spec">'+BED_SVG+'<strong>'+(v.beds_lo===v.beds_hi?String(v.beds_lo):v.beds_lo+'–'+v.beds_hi)+'</strong>&nbsp;'+t('bedrooms')+'</div>'+
+         '<div class="c-spec">'+UNITS_SVG+'<strong>'+num(v.unit_count)+'</strong>&nbsp;'+t('units')+'</div>')
+        :
+        ('<div class="c-spec">'+BED_SVG+'<strong>'+beds+'</strong>&nbsp;'+(beds===1?t('bedroom'):t('bedrooms'))+'</div>'+
+         '<div class="c-spec">'+BATH_SVG+'<strong>'+baths+'</strong>&nbsp;'+(baths===1?t('bathroom'):t('bathrooms'))+'</div>'+poolSpec))+
       '</div>'+datesBlock+
       '<div class="card-footer">'+
         '<div><div class="c-price serif">'+pr.txt+' <span class="unit">'+pr.unit+'</span></div>'+
         '<div class="c-loc">'+PIN_SVG+esc(loc)+'</div></div>'+
         '<div class="c-btns">'+
           '<a class="c-btn c-btn--wa" href="https://wa.me/'+WA+'?text='+waMsg+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="WhatsApp">'+WA_SVG+'</a>'+
-          '<a class="c-btn c-btn--photo" href="javascript:void(0)" onclick="event.stopPropagation();viewPhotos('+idx+')" aria-label="Photos">'+PHOTO_SVG+'</a>'+
+          (isProj?'':'<a class="c-btn c-btn--photo" href="javascript:void(0)" onclick="event.stopPropagation();viewPhotos('+idx+')" aria-label="Photos">'+PHOTO_SVG+'</a>')+
         '</div>'+
       '</div>'+
     '</div>'+
@@ -735,6 +743,7 @@ function render(){
       card.addEventListener('click',function(e){
         if(e.target.closest('.c-btn'))return;
         var v=STATE.villas[+card.dataset.idx];
+        if(v&&v.detail_url){window.location.href=v.detail_url;return;} /* condo project → full listing page */
         if(v&&v.is_rented===true)return; /* rented → not clickable */
         var url=landingFor(v);
         if(url){window.location.href=url;return;} /* same tab → browser back returns to this rental page */
@@ -865,16 +874,43 @@ window.viewPhotos=function(idx){
 
 /* LOAD */
 (function load(){
+  var hdr={headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}};
+  function j(u){return fetch(SB_URL+'/rest/v1/'+u,hdr).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
   var sel='name,slug,villa_type,view_type,area,location,bedrooms,bathrooms,max_guests,pool_type,cover_image,images,price_high_season,price_yearly,price_per_month,price_per_night,high_season_availability,high_season_dates,show_on_high_season,is_featured,sort_order,is_rented,rented_until,price_display';
-  fetch(SB_URL+'/rest/v1/rental_villas?is_active=eq.true&select='+sel+'&order=is_featured.desc,created_at.desc',
-    {headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
-    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-    .then(function(data){
-      STATE.villas=Array.isArray(data)?data:[];
+  /* rent-home shows the villas (rental_villas) AND condo projects that have real
+     units listed (rental_projects + rental_units) — same data as /rent-condo,
+     shown here as one card per project that links to its full units page. */
+  Promise.all([
+    j('rental_villas?is_active=eq.true&select='+sel+'&order=is_featured.desc,created_at.desc'),
+    j('rental_projects?is_active=eq.true&select=slug,name,area,area_th,img,price_lo,price_hi,lease,lease_th&order=sort_order.asc'),
+    j('rental_units?is_active=eq.true&select=project_slug,beds')
+  ])
+    .then(function(res){
+      var villas=Array.isArray(res[0])?res[0]:[];
+      var projects=Array.isArray(res[1])?res[1]:[];
+      var units=Array.isArray(res[2])?res[2]:[];
       /* rename Angsana Beachfront 222 → 6222 */
-      STATE.villas.forEach(function(v){
+      villas.forEach(function(v){
         if(/angsana/i.test(v.name||'')&&/(^|\D)222\s*$/.test(v.name||''))v.name='Angsana Beachfront 6222';
       });
+      /* one project card per condo project that has real units */
+      var byProj={};
+      units.forEach(function(u){(byProj[u.project_slug]=byProj[u.project_slug]||[]).push(num(u.beds));});
+      var projCards=[];
+      projects.forEach(function(p){
+        var bs=(byProj[p.slug]||[]).filter(function(x){return x>0;});
+        if(!bs.length)return; /* only projects with real units show on rent-home */
+        var img=p.img||'';
+        projCards.push({
+          is_project:true, name:p.name, slug:p.slug, villa_type:'condo',
+          area:p.area, location:p.area, view_type:'',
+          cover_image:img?(img.indexOf('http')===0?img:'/'+img.replace(/^\//,'')):'',
+          beds_lo:Math.min.apply(null,bs), beds_hi:Math.max.apply(null,bs), unit_count:bs.length,
+          lease:p.lease||'', lease_th:p.lease_th||'',
+          detail_url:'/rent/'+p.slug
+        });
+      });
+      STATE.villas=villas.concat(projCards);
       /* populate Project dropdown from the loaded villas (distinct, alphabetical) */
       (function(){
         var seen={},projs=[];
