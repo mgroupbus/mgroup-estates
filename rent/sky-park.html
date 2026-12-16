@@ -234,7 +234,22 @@ header.top.over .menu-btn{background:rgba(255,250,242,.12);border-color:rgba(255
 .drawer .pf{margin-top:auto;font-size:12.5px;color:var(--mid)}
 body.menu-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.drawer .panel,.drawer .scrim{transition:none}}
-/* end menu drawer */</style>
+/* end menu drawer */
+section.pa{padding-top:0}
+section.pa .wrap{display:grid;gap:14px}
+section.pa h2{font-size:clamp(26px,3.4vw,34px)}
+.ca{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ca div{display:grid;justify-items:center;gap:8px;text-align:center;padding:14px 6px;min-width:0}
+.ca svg{width:44px;height:44px;padding:11px;border-radius:50%;background:color-mix(in srgb,var(--accent) 10%,var(--paper));fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ca b{font-weight:500;font-size:13.5px;line-height:1.3}
+@media(max-width:860px){.ca{grid-template-columns:repeat(3,1fr)}}
+.nb{list-style:none;display:grid;border-top:1px solid var(--line)}
+.nb li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
+.nb svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nb b{font-weight:500;font-size:15px}
+.nb span{font-size:13.5px;color:var(--mid);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nb-note{font-size:12.5px;color:var(--stone)}
+</style>
 </head>
 <body>
 <header class="top over">
@@ -274,7 +289,6 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <span class="area" data-th="ลากูน่า · เชิงทะเล" data-ru="Лагуна · Ченг Талай">Laguna · Cherng Talay</span>
     <h1>Sky Park</h1>
-    <span class="price">฿25,000 – 55,000 <small data-th="/ เดือน · 1–3 ห้องนอน" data-ru="/ месяц · 1–3 спальни">/ month · 1–3 bedrooms</small></span>
     <p class="desc" data-th="คอนโดในย่านลากูน่า เชิงทะเล ใกล้ร้านอาหาร คาเฟ่ และสิ่งอำนวยความสะดวกของลากูน่า เหมาะกับผู้เช่าที่อยากได้ความสะดวกครบในที่เดียว" data-ru="Кондо в районе Лагуны в Ченг Талае, рядом с ресторанами, кафе и инфраструктурой Лагуны. Всё нужное — в паре минут.">A condominium in the Laguna area of Cherng Talay, close to Laguna&#x27;s restaurants, cafés and facilities. Everything you need within a short walk or drive.</p>
     <div class="facts"><span><b data-th="ระยะเช่า" data-ru="Срок аренды">Lease</b><span data-th="รายเดือน – รายปี" data-ru="От месяца до года">Monthly – yearly</span></span><span><b data-th="เหมาะกับ" data-ru="Подходит для">Best for</b><span data-th="คนทำงาน · คู่รัก" data-ru="Специалисты · пары">Professionals · couples</span></span></div>
   </div>
@@ -335,6 +349,35 @@ body.menu-open{overflow:hidden}
       </article>
     </div>
     <p class="empty" id="empty" hidden data-th="ยังไม่มีห้องแบบนี้ ทักมาทาง WhatsApp เราจะหาให้" data-ru="Сейчас нет квартир такого размера. Напишите в WhatsApp — мы подберём.">No units of this size right now. Message us on WhatsApp and we'll find one.</p>
+  </div>
+</section>
+
+
+<section class="pa" id="common">
+  <div class="wrap">
+    <h2 data-th="ส่วนกลาง" data-ru="Общая зона">Common area</h2>
+    <div class="ca">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 14V5.5a2 2 0 0 1 4 0M16 14V5.5a2 2 0 0 0-4 0M8 9h8"/></svg><b data-th="สระว่ายน้ำ" data-ru="Бассейн">Swimming pool</b></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3.5 9.5v5M18 7v10M20.5 9.5v5M6 12h12"/></svg><b data-th="ฟิตเนส" data-ru="Фитнес-центр">Fitness centre</b></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c-4 0-6-3-6-7 4 0 6 3 6 7zM12 13c4 0 6-3 6-7-4 0-6 3-6 7z"/></svg><b data-th="สวน" data-ru="Сад">Garden</b></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20"/></svg><b data-th="พื้นที่ทำงาน" data-ru="Коворкинг">Co-working space</b></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg><b data-th="รปภ. 24 ชม." data-ru="Охрана 24/7">24-hour security</b></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><b data-th="ที่จอดรถ" data-ru="Парковка">Parking</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="pa" id="around">
+  <div class="wrap">
+    <h2 data-th="จุดเด่นรอบโครงการ" data-ru="Что рядом">Around the project</h2>
+    <ul class="nb">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b data-th="ลากูน่า ภูเก็ต" data-ru="Laguna Phuket">Laguna Phuket</b><span data-th="~3 นาที" data-ru="~3 мин">~3 min</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b data-th="Boat Avenue" data-ru="Boat Avenue">Boat Avenue</b><span data-th="~5 นาที" data-ru="~5 мин">~5 min</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b data-th="Porto de Phuket" data-ru="Porto de Phuket">Porto de Phuket</b><span data-th="~5 นาที" data-ru="~5 мин">~5 min</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b data-th="หาดบางเทา" data-ru="Пляж Банг Тао">Bang Tao Beach</b><span data-th="~8 นาที" data-ru="~8 мин">~8 min</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b data-th="สนามบินภูเก็ต" data-ru="Аэропорт Пхукета">Phuket Airport</b><span data-th="~25 นาที" data-ru="~25 мин">~25 min</span></li>
+    </ul>
+    <p class="nb-note" data-th="เวลาโดยประมาณเมื่อขับรถ" data-ru="Примерное время на машине">Approximate drive times.</p>
   </div>
 </section>
 

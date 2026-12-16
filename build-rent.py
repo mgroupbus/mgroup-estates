@@ -38,6 +38,7 @@ def _row_to_project(r):
         lease=r.get("lease") or "", lease_th=r.get("lease_th") or "",
         best=r.get("best_for") or "", best_th=r.get("best_for_th") or "",
         desc=r.get("description") or "", desc_th=r.get("description_th") or "",
+        common=r.get("common_area") or [], nearby=r.get("nearby") or [],
     )
 
 
@@ -692,6 +693,73 @@ def unit_card(p, u, i):
       </article>"""
 
 
+COMMON_ICONS = {
+    "pool": '<path d="M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 14V5.5a2 2 0 0 1 4 0M16 14V5.5a2 2 0 0 0-4 0M8 9h8"/>',
+    "gym": '<path d="M6 7v10M3.5 9.5v5M18 7v10M20.5 9.5v5M6 12h12"/>',
+    "garden": '<path d="M12 21v-8"/><path d="M12 13c-4 0-6-3-6-7 4 0 6 3 6 7zM12 13c4 0 6-3 6-7-4 0-6 3-6 7z"/>',
+    "security": '<path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
+    "parking": '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>',
+    "lounge": '<path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6"/><path d="M4 15h16M6 18v2M18 18v2"/><path d="M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>',
+    "sauna": '<path d="M3 20h18"/><path d="M5 20v-6h14v6"/><path d="M8 4c-1 1.3 1 2.7 0 4M12 4c-1 1.3 1 2.7 0 4M16 4c-1 1.3 1 2.7 0 4"/>',
+    "cowork": '<rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20"/>',
+}
+PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+
+
+def area_sections(p):
+    out = ""
+    if p["common"]:
+        tiles = "\n".join(
+            f'      <div><svg viewBox="0 0 24 24" aria-hidden="true">{COMMON_ICONS.get(c.get("icon"), COMMON_ICONS["lounge"])}</svg>'
+            f'<b data-th="{esc(c.get("th") or c["en"])}" data-ru="{esc(c.get("ru") or c["en"])}">{esc(c["en"])}</b></div>'
+            for c in p["common"])
+        out += f"""
+<section class="pa" id="common">
+  <div class="wrap">
+    <h2 data-th="ส่วนกลาง" data-ru="Общая зона">Common area</h2>
+    <div class="ca">
+{tiles}
+    </div>
+  </div>
+</section>
+"""
+    if p["nearby"]:
+        rows = "\n".join(
+            f'      <li>{PIN}<b data-th="{esc(n.get("th") or n["en"])}" data-ru="{esc(n.get("ru") or n["en"])}">{esc(n["en"])}</b>'
+            f'<span data-th="~{n["min"]} นาที" data-ru="~{n["min"]} мин">~{n["min"]} min</span></li>'
+            for n in p["nearby"])
+        out += f"""
+<section class="pa" id="around">
+  <div class="wrap">
+    <h2 data-th="จุดเด่นรอบโครงการ" data-ru="Что рядом">Around the project</h2>
+    <ul class="nb">
+{rows}
+    </ul>
+    <p class="nb-note" data-th="เวลาโดยประมาณเมื่อขับรถ" data-ru="Примерное время на машине">Approximate drive times.</p>
+  </div>
+</section>
+"""
+    return out
+
+
+AREA_CSS = """
+section.pa{padding-top:0}
+section.pa .wrap{display:grid;gap:14px}
+section.pa h2{font-size:clamp(26px,3.4vw,34px)}
+.ca{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ca div{display:grid;justify-items:center;gap:8px;text-align:center;padding:14px 6px;min-width:0}
+.ca svg{width:44px;height:44px;padding:11px;border-radius:50%;background:color-mix(in srgb,var(--accent) 10%,var(--paper));fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ca b{font-weight:500;font-size:13.5px;line-height:1.3}
+@media(max-width:860px){.ca{grid-template-columns:repeat(3,1fr)}}
+.nb{list-style:none;display:grid;border-top:1px solid var(--line)}
+.nb li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
+.nb svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nb b{font-weight:500;font-size:15px}
+.nb span{font-size:13.5px;color:var(--mid);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nb-note{font-size:12.5px;color:var(--stone)}
+"""
+
+
 def project_page(p):
     units = units_for(p)
     url = img_url(p, "../")
@@ -757,7 +825,7 @@ def project_page(p):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Figtree:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>{CSS}{NEST_CSS}{MENU_CSS}</style>
+<style>{CSS}{NEST_CSS}{MENU_CSS}{AREA_CSS}</style>
 </head>
 <body>
 <header class="top over">
@@ -774,7 +842,6 @@ def project_page(p):
   <div class="wrap">
     <span class="area" data-th="{esc(p['area_th'])}">{esc(p['area'])}</span>
     <h1>{esc(p['name'])}</h1>
-    <span class="price">฿{baht(p['lo'])} – {baht(p['hi'])} <small data-th="/ เดือน · 1–3 ห้องนอน">/ month · 1–3 bedrooms</small></span>
     <p class="desc" data-th="{esc(p['desc_th'])}">{esc(p['desc'])}</p>
     <div class="facts"><span><b data-th="ระยะเช่า">Lease</b><span data-th="{esc(p['lease_th'])}">{esc(p['lease'])}</span></span><span><b data-th="เหมาะกับ">Best for</b><span data-th="{esc(p['best_th'])}">{esc(p['best'])}</span></span></div>
   </div>
@@ -796,6 +863,7 @@ def project_page(p):
   </div>
 </section>
 
+{area_sections(p)}
 <section style="padding-top:0">
   <div class="wrap" style="display:grid;gap:14px">
     <h2 style="font-size:clamp(26px,3.4vw,34px)" data-th="เหมาะกับคนที่">Great for</h2>

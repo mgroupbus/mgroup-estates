@@ -19,7 +19,78 @@
   "sort_order": 0,
   "is_active": true,
   "created_at": "2026-12-06T05:54:57.809896+00:00",
-  "updated_at": "2026-12-06T10:12:08.350403+00:00"
+  "updated_at": "2026-12-06T10:12:08.350403+00:00",
+  "common_area": [
+   {
+    "icon": "pool",
+    "en": "Swimming pool",
+    "th": "สระว่ายน้ำ",
+    "ru": "Бассейн"
+   },
+   {
+    "icon": "gym",
+    "en": "Fitness centre",
+    "th": "ฟิตเนส",
+    "ru": "Фитнес-центр"
+   },
+   {
+    "icon": "sauna",
+    "en": "Sauna",
+    "th": "ซาวน่า",
+    "ru": "Сауна"
+   },
+   {
+    "icon": "lounge",
+    "en": "Residents' lounge",
+    "th": "เลานจ์ลูกบ้าน",
+    "ru": "Лаунж для жильцов"
+   },
+   {
+    "icon": "security",
+    "en": "24-hour security",
+    "th": "รปภ. 24 ชม.",
+    "ru": "Охрана 24/7"
+   },
+   {
+    "icon": "parking",
+    "en": "Parking",
+    "th": "ที่จอดรถ",
+    "ru": "Парковка"
+   }
+  ],
+  "nearby": [
+   {
+    "en": "Bang Tao Beach",
+    "th": "หาดบางเทา",
+    "ru": "Пляж Банг Тао",
+    "min": 1
+   },
+   {
+    "en": "Laguna Golf Phuket",
+    "th": "สนามกอล์ฟลากูน่า",
+    "ru": "Гольф Laguna",
+    "min": 5
+   },
+   {
+    "en": "Boat Avenue",
+    "th": "Boat Avenue",
+    "ru": "Boat Avenue",
+    "min": 7
+   },
+   {
+    "en": "Porto de Phuket",
+    "th": "Porto de Phuket",
+    "ru": "Porto de Phuket",
+    "min": 10
+   },
+   {
+    "en": "Phuket Airport",
+    "th": "สนามบินภูเก็ต",
+    "ru": "Аэропорт Пхукета",
+    "min": 25
+   }
+  ],
+  "home_cover_image": null
  },
  {
   "id": "9eb203ab-e70a-43fd-b326-a62c21a83dfd",
@@ -41,7 +112,78 @@
   "sort_order": 1,
   "is_active": true,
   "created_at": "2026-12-06T05:54:57.809896+00:00",
-  "updated_at": "2026-12-06T10:12:08.350403+00:00"
+  "updated_at": "2026-12-06T10:12:08.350403+00:00",
+  "common_area": [
+   {
+    "icon": "pool",
+    "en": "Swimming pool",
+    "th": "สระว่ายน้ำ",
+    "ru": "Бассейн"
+   },
+   {
+    "icon": "gym",
+    "en": "Fitness centre",
+    "th": "ฟิตเนส",
+    "ru": "Фитнес-центр"
+   },
+   {
+    "icon": "sauna",
+    "en": "Sauna",
+    "th": "ซาวน่า",
+    "ru": "Сауна"
+   },
+   {
+    "icon": "lounge",
+    "en": "Residents' lounge",
+    "th": "เลานจ์ลูกบ้าน",
+    "ru": "Лаунж для жильцов"
+   },
+   {
+    "icon": "cowork",
+    "en": "Co-working space",
+    "th": "พื้นที่ทำงาน",
+    "ru": "Коворкинг"
+   },
+   {
+    "icon": "security",
+    "en": "24-hour security",
+    "th": "รปภ. 24 ชม.",
+    "ru": "Охрана 24/7"
+   }
+  ],
+  "nearby": [
+   {
+    "en": "Bang Tao Beach",
+    "th": "หาดบางเทา",
+    "ru": "Пляж Банг Тао",
+    "min": 5
+   },
+   {
+    "en": "Boat Avenue",
+    "th": "Boat Avenue",
+    "ru": "Boat Avenue",
+    "min": 5
+   },
+   {
+    "en": "Laguna Phuket",
+    "th": "ลากูน่า ภูเก็ต",
+    "ru": "Laguna Phuket",
+    "min": 5
+   },
+   {
+    "en": "Porto de Phuket",
+    "th": "Porto de Phuket",
+    "ru": "Porto de Phuket",
+    "min": 8
+   },
+   {
+    "en": "Phuket Airport",
+    "th": "สนามบินภูเก็ต",
+    "ru": "Аэропорт Пхукета",
+    "min": 25
+   }
+  ],
+  "home_cover_image": "https://iwipvfkjfsveycppqhxc.supabase.co/storage/v1/object/public/media/rental/stdres-home-cover-1797412157.jpg"
  },
  {
   "id": "116fa1b2-d647-4b94-acf7-036e8860679a",
@@ -63,7 +205,72 @@
   "sort_order": 2,
   "is_active": true,
   "created_at": "2026-12-06T05:54:57.809896+00:00",
-  "updated_at": "2026-12-06T10:12:08.350403+00:00"
+  "updated_at": "2026-12-06T10:12:08.350403+00:00",
+  "common_area": [
+   {
+    "icon": "pool",
+    "en": "Swimming pool",
+    "th": "สระว่ายน้ำ",
+    "ru": "Бассейн"
+   },
+   {
+    "icon": "gym",
+    "en": "Fitness centre",
+    "th": "ฟิตเนส",
+    "ru": "Фитнес-центр"
+   },
+   {
+    "icon": "lounge",
+    "en": "Residents' lounge",
+    "th": "เลานจ์ลูกบ้าน",
+    "ru": "Лаунж для жильцов"
+   },
+   {
+    "icon": "security",
+    "en": "24-hour security",
+    "th": "รปภ. 24 ชม.",
+    "ru": "Охрана 24/7"
+   },
+   {
+    "icon": "parking",
+    "en": "Parking",
+    "th": "ที่จอดรถ",
+    "ru": "Парковка"
+   }
+  ],
+  "nearby": [
+   {
+    "en": "Bang Tao Beach",
+    "th": "หาดบางเทา",
+    "ru": "Пляж Банг Тао",
+    "min": 5
+   },
+   {
+    "en": "Boat Avenue",
+    "th": "Boat Avenue",
+    "ru": "Boat Avenue",
+    "min": 5
+   },
+   {
+    "en": "Laguna Phuket",
+    "th": "ลากูน่า ภูเก็ต",
+    "ru": "Laguna Phuket",
+    "min": 5
+   },
+   {
+    "en": "Porto de Phuket",
+    "th": "Porto de Phuket",
+    "ru": "Porto de Phuket",
+    "min": 8
+   },
+   {
+    "en": "Phuket Airport",
+    "th": "สนามบินภูเก็ต",
+    "ru": "Аэропорт Пхукета",
+    "min": 25
+   }
+  ],
+  "home_cover_image": null
  },
  {
   "id": "f24f654f-d8e6-44f1-a0b1-f8daa84af52d",
@@ -85,7 +292,78 @@
   "sort_order": 3,
   "is_active": true,
   "created_at": "2026-12-06T05:54:57.809896+00:00",
-  "updated_at": "2026-12-06T10:12:08.350403+00:00"
+  "updated_at": "2026-12-06T10:12:08.350403+00:00",
+  "common_area": [
+   {
+    "icon": "pool",
+    "en": "Swimming pool",
+    "th": "สระว่ายน้ำ",
+    "ru": "Бассейн"
+   },
+   {
+    "icon": "gym",
+    "en": "Fitness centre",
+    "th": "ฟิตเนส",
+    "ru": "Фитнес-центр"
+   },
+   {
+    "icon": "sauna",
+    "en": "Sauna",
+    "th": "ซาวน่า",
+    "ru": "Сауна"
+   },
+   {
+    "icon": "garden",
+    "en": "Garden",
+    "th": "สวน",
+    "ru": "Сад"
+   },
+   {
+    "icon": "security",
+    "en": "24-hour security",
+    "th": "รปภ. 24 ชม.",
+    "ru": "Охрана 24/7"
+   },
+   {
+    "icon": "parking",
+    "en": "Parking",
+    "th": "ที่จอดรถ",
+    "ru": "Парковка"
+   }
+  ],
+  "nearby": [
+   {
+    "en": "Porto de Phuket",
+    "th": "Porto de Phuket",
+    "ru": "Porto de Phuket",
+    "min": 5
+   },
+   {
+    "en": "Boat Avenue",
+    "th": "Boat Avenue",
+    "ru": "Boat Avenue",
+    "min": 7
+   },
+   {
+    "en": "Bang Tao Beach",
+    "th": "หาดบางเทา",
+    "ru": "Пляж Банг Тао",
+    "min": 10
+   },
+   {
+    "en": "Laguna Phuket",
+    "th": "ลากูน่า ภูเก็ต",
+    "ru": "Laguna Phuket",
+    "min": 10
+   },
+   {
+    "en": "Phuket Airport",
+    "th": "สนามบินภูเก็ต",
+    "ru": "Аэропорт Пхукета",
+    "min": 25
+   }
+  ],
+  "home_cover_image": null
  },
  {
   "id": "ca194273-9070-49e6-b505-9f9ad6e5b42e",
@@ -107,7 +385,78 @@
   "sort_order": 4,
   "is_active": true,
   "created_at": "2026-12-06T05:54:57.809896+00:00",
-  "updated_at": "2026-12-06T10:12:08.350403+00:00"
+  "updated_at": "2026-12-06T10:12:08.350403+00:00",
+  "common_area": [
+   {
+    "icon": "pool",
+    "en": "Swimming pool",
+    "th": "สระว่ายน้ำ",
+    "ru": "Бассейн"
+   },
+   {
+    "icon": "gym",
+    "en": "Fitness centre",
+    "th": "ฟิตเนส",
+    "ru": "Фитнес-центр"
+   },
+   {
+    "icon": "garden",
+    "en": "Garden",
+    "th": "สวน",
+    "ru": "Сад"
+   },
+   {
+    "icon": "cowork",
+    "en": "Co-working space",
+    "th": "พื้นที่ทำงาน",
+    "ru": "Коворкинг"
+   },
+   {
+    "icon": "security",
+    "en": "24-hour security",
+    "th": "รปภ. 24 ชม.",
+    "ru": "Охрана 24/7"
+   },
+   {
+    "icon": "parking",
+    "en": "Parking",
+    "th": "ที่จอดรถ",
+    "ru": "Парковка"
+   }
+  ],
+  "nearby": [
+   {
+    "en": "Laguna Phuket",
+    "th": "ลากูน่า ภูเก็ต",
+    "ru": "Laguna Phuket",
+    "min": 3
+   },
+   {
+    "en": "Boat Avenue",
+    "th": "Boat Avenue",
+    "ru": "Boat Avenue",
+    "min": 5
+   },
+   {
+    "en": "Porto de Phuket",
+    "th": "Porto de Phuket",
+    "ru": "Porto de Phuket",
+    "min": 5
+   },
+   {
+    "en": "Bang Tao Beach",
+    "th": "หาดบางเทา",
+    "ru": "Пляж Банг Тао",
+    "min": 8
+   },
+   {
+    "en": "Phuket Airport",
+    "th": "สนามบินภูเก็ต",
+    "ru": "Аэропорт Пхукета",
+    "min": 25
+   }
+  ],
+  "home_cover_image": null
  },
  {
   "id": "823482cd-e6ba-4581-b199-01c057165544",
@@ -129,7 +478,78 @@
   "sort_order": 5,
   "is_active": true,
   "created_at": "2026-12-06T05:54:57.809896+00:00",
-  "updated_at": "2026-12-06T10:12:08.350403+00:00"
+  "updated_at": "2026-12-06T10:12:08.350403+00:00",
+  "common_area": [
+   {
+    "icon": "pool",
+    "en": "Swimming pool",
+    "th": "สระว่ายน้ำ",
+    "ru": "Бассейн"
+   },
+   {
+    "icon": "gym",
+    "en": "Fitness centre",
+    "th": "ฟิตเนส",
+    "ru": "Фитнес-центр"
+   },
+   {
+    "icon": "garden",
+    "en": "Garden",
+    "th": "สวน",
+    "ru": "Сад"
+   },
+   {
+    "icon": "cowork",
+    "en": "Co-working space",
+    "th": "พื้นที่ทำงาน",
+    "ru": "Коворкинг"
+   },
+   {
+    "icon": "security",
+    "en": "24-hour security",
+    "th": "รปภ. 24 ชม.",
+    "ru": "Охрана 24/7"
+   },
+   {
+    "icon": "parking",
+    "en": "Parking",
+    "th": "ที่จอดรถ",
+    "ru": "Парковка"
+   }
+  ],
+  "nearby": [
+   {
+    "en": "Porto de Phuket",
+    "th": "Porto de Phuket",
+    "ru": "Porto de Phuket",
+    "min": 5
+   },
+   {
+    "en": "Boat Avenue",
+    "th": "Boat Avenue",
+    "ru": "Boat Avenue",
+    "min": 7
+   },
+   {
+    "en": "Bang Tao Beach",
+    "th": "หาดบางเทา",
+    "ru": "Пляж Банг Тао",
+    "min": 10
+   },
+   {
+    "en": "Laguna Phuket",
+    "th": "ลากูน่า ภูเก็ต",
+    "ru": "Laguna Phuket",
+    "min": 10
+   },
+   {
+    "en": "Phuket Airport",
+    "th": "สนามบินภูเก็ต",
+    "ru": "Аэропорт Пхукета",
+    "min": 25
+   }
+  ],
+  "home_cover_image": null
  },
  {
   "id": "d0b933bd-3790-4e35-bda1-ccc98cb57972",
@@ -151,6 +571,77 @@
   "sort_order": 6,
   "is_active": true,
   "created_at": "2026-12-06T05:54:57.809896+00:00",
-  "updated_at": "2026-12-06T10:12:08.350403+00:00"
+  "updated_at": "2026-12-06T10:12:08.350403+00:00",
+  "common_area": [
+   {
+    "icon": "pool",
+    "en": "Swimming pool",
+    "th": "สระว่ายน้ำ",
+    "ru": "Бассейн"
+   },
+   {
+    "icon": "gym",
+    "en": "Fitness centre",
+    "th": "ฟิตเนส",
+    "ru": "Фитнес-центр"
+   },
+   {
+    "icon": "garden",
+    "en": "Garden",
+    "th": "สวน",
+    "ru": "Сад"
+   },
+   {
+    "icon": "cowork",
+    "en": "Co-working space",
+    "th": "พื้นที่ทำงาน",
+    "ru": "Коворкинг"
+   },
+   {
+    "icon": "security",
+    "en": "24-hour security",
+    "th": "รปภ. 24 ชม.",
+    "ru": "Охрана 24/7"
+   },
+   {
+    "icon": "parking",
+    "en": "Parking",
+    "th": "ที่จอดรถ",
+    "ru": "Парковка"
+   }
+  ],
+  "nearby": [
+   {
+    "en": "Porto de Phuket",
+    "th": "Porto de Phuket",
+    "ru": "Porto de Phuket",
+    "min": 5
+   },
+   {
+    "en": "Boat Avenue",
+    "th": "Boat Avenue",
+    "ru": "Boat Avenue",
+    "min": 7
+   },
+   {
+    "en": "Bang Tao Beach",
+    "th": "หาดบางเทา",
+    "ru": "Пляж Банг Тао",
+    "min": 10
+   },
+   {
+    "en": "Laguna Phuket",
+    "th": "ลากูน่า ภูเก็ต",
+    "ru": "Laguna Phuket",
+    "min": 10
+   },
+   {
+    "en": "Phuket Airport",
+    "th": "สนามบินภูเก็ต",
+    "ru": "Аэропорт Пхукета",
+    "min": 25
+   }
+  ],
+  "home_cover_image": null
  }
 ]
