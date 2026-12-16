@@ -1,0 +1,41 @@
+[
+ {
+  "id": "59f7557a-9dc5-4381-a813-43412d31623d",
+  "project_slug": "standard-residence-bangtao",
+  "ref": "B0705",
+  "beds": 2,
+  "baths": null,
+  "sqm": null,
+  "floor": null,
+  "view": null,
+  "view_th": null,
+  "price": null,
+  "cover_image": "https://iwipvfkjfsveycppqhxc.supabase.co/storage/v1/object/public/media/rental/stdres-1797410044-b0705-living.jpg",
+  "images": [
+   "https://iwipvfkjfsveycppqhxc.supabase.co/storage/v1/object/public/media/rental/stdres-1797410044-b0705-living.jpg",
+   "https://iwipvfkjfsveycppqhxc.supabase.co/storage/v1/object/public/media/rental/stdres-1797410044-b0705-balcony.jpg"
+  ],
+  "sort_order": 10,
+  "is_active": true,
+  "created_at": "2026-12-16T08:34:22.081065+00:00"
+ },
+ {
+  "id": "4cc9d71b-49ab-4144-80ce-fb5908fff5ca",
+  "project_slug": "standard-residence-bangtao",
+  "ref": "B0703",
+  "beds": 1,
+  "baths": null,
+  "sqm": null,
+  "floor": null,
+  "view": null,
+  "view_th": null,
+  "price": null,
+  "cover_image": "https://iwipvfkjfsveycppqhxc.supabase.co/storage/v1/object/public/media/rental/stdres-1797410044-b0703-living.jpg",
+  "images": [
+   "https://iwipvfkjfsveycppqhxc.supabase.co/storage/v1/object/public/media/rental/stdres-1797410044-b0703-living.jpg"
+  ],
+  "sort_order": 20,
+  "is_active": true,
+  "created_at": "2026-12-16T08:34:22.081065+00:00"
+ }
+]
