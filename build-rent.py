@@ -534,8 +534,7 @@ section{padding-block:44px}
 .steps li{position:relative;display:grid;gap:12px;align-content:start;min-width:0}
 .steps .n{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 17px var(--body);font-variant-numeric:tabular-nums;background:var(--paper);color:var(--accent);border:2px solid var(--accent)}
 .steps li.now .n{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 20%,transparent)}
-.steps li>div{display:grid;gap:3px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);height:100%}
-.steps li.now>div{border-color:var(--accent)}
+.steps li>div{display:grid;gap:3px;padding:2px 0 0}
 .steps small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent)}
 .steps b{font-weight:600;font-size:15.5px;line-height:1.3}
 .steps b{font-size:16px}
@@ -552,8 +551,8 @@ section{padding-block:44px}
 .steps-cta{display:flex;flex-wrap:wrap;gap:10px}
 .steps-cta .btn.wa{min-height:52px;padding:0 24px;font-size:14px}
 @media(max-width:860px){
-  .steps{grid-template-columns:1fr;gap:10px}
-  .steps li:not(:last-child)::after{left:21px;right:auto;top:44px;bottom:-10px;width:2px;height:auto;transform-origin:center top}
+  .steps{grid-template-columns:1fr;gap:22px}
+  .steps li:not(:last-child)::after{left:21px;right:auto;top:44px;bottom:-22px;width:2px;height:auto;transform-origin:center top}
   .steps.go li::after{transform:scaleY(0)}
   .steps li{grid-template-columns:44px 1fr;gap:14px}
   .steps-cta .btn{flex:1 1 100%}
