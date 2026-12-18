@@ -126,21 +126,18 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
   var BANNER_TEXT = {
     en: { t: 'We value your privacy',
           p: 'We are committed to protecting your personal data in accordance with the Personal Data Protection Act ' +
-             '(PDPA) of Thailand. With your consent we use cookies to analyze website traffic, measure our advertising ' +
-             'on Instagram, Facebook, YouTube and WhatsApp, and show you relevant ads (remarketing). ' +
-             'Tracking stays off until you accept, and declining keeps the site working exactly as it is.',
+             '(PDPA) of Thailand. We use cookies to enhance your browsing experience, analyze website traffic and ' +
+             'personalize ads. Tracking stays off until you accept.',
           l: 'Privacy Policy', no: 'Decline', yes: 'Accept' },
     th: { t: 'เราใส่ใจความเป็นส่วนตัวของคุณ',
           p: 'เรามุ่งมั่นปกป้องข้อมูลส่วนบุคคลของคุณตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล (PDPA) ของประเทศไทย ' +
-             'เมื่อได้รับความยินยอม เราจะใช้คุกกี้เพื่อวิเคราะห์การเข้าชมเว็บไซต์ วัดผลโฆษณาบน Instagram, Facebook, ' +
-             'YouTube และ WhatsApp และแสดงโฆษณาที่เกี่ยวข้องกับคุณ (รีมาร์เก็ตติ้ง) ' +
-             'โดยจะไม่เปิดใช้การติดตามจนกว่าคุณจะกดยอมรับ และหากปฏิเสธ เว็บไซต์ยังใช้งานได้ตามปกติ',
+             'เราใช้คุกกี้เพื่อพัฒนาประสบการณ์การใช้งาน วิเคราะห์การเข้าชมเว็บไซต์ และแสดงโฆษณาที่เหมาะกับคุณ ' +
+             'โดยจะไม่เปิดใช้จนกว่าคุณจะกดยอมรับ',
           l: 'นโยบายความเป็นส่วนตัว', no: 'ปฏิเสธ', yes: 'ยอมรับ' },
     ru: { t: 'Мы ценим вашу конфиденциальность',
           p: 'Мы защищаем ваши персональные данные в соответствии с Законом Таиланда о защите персональных данных ' +
-             '(PDPA). С вашего согласия мы используем cookie для анализа посещаемости, оценки эффективности рекламы ' +
-             'в Instagram, Facebook, YouTube и WhatsApp и показа релевантной рекламы (ремаркетинг). ' +
-             'Отслеживание отключено, пока вы не согласитесь; отказ не влияет на работу сайта.',
+             '(PDPA). Мы используем cookie, чтобы улучшить работу сайта, анализировать посещаемость и ' +
+             'персонализировать рекламу. Отслеживание отключено, пока вы не согласитесь.',
           l: 'Политика конфиденциальности', no: 'Отклонить', yes: 'Принять' }
   };
 
