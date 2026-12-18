@@ -11,7 +11,7 @@
    one file; every tag after that is configured inside GTM and needs no
    deploy. Create it at tagmanager.google.com, then add GA4 to it.      */
 
-var MG_GTM_ID = '';   /* e.g. 'GTM-XXXXXXX' — empty means measurement off */
+var MG_GTM_ID = 'GTM-5JJQXFXL8';   /* e.g. 'GTM-XXXXXXX' — empty means measurement off */
 
 (function () {
   'use strict';
