@@ -149,7 +149,7 @@
         '<td class="num" data-l="Bed · Bath">'+(p.beds||'–')+' · '+(p.baths||'–')+'</td>'+
         '<td class="num" data-l="Sqm">'+(p.sqm||'–')+'</td>'+
         '<td data-l="Data"><div class="dc"><div class="bar"><i style="width:'+pc+'%;background:'+col+'"></i></div><span style="color:'+col+'">'+pc+'%</span></div></td>'+
-        '<td class="rowact" data-l=""><a href="https://mgroupestates.com/property?id='+p.id+'" target="_blank">View</a></td>';
+        '<td class="rowact" data-l=""><a href="/admin/description.html?id='+p.id+'">Description</a> <a href="https://mgroupestates.com/property?id='+p.id+'" target="_blank">View</a></td>';
       tb.appendChild(tr);
     });
     document.getElementById('t-total').textContent=rows.length;

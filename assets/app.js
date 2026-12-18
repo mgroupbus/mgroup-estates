@@ -1849,7 +1849,19 @@ function renderDescBlocks(det){
         '<div class="det-desc-video">' + mgDescEmbed(b.content) + '</div>' +
         cap + '</figure>';
     }
-    return '<p>' + String(b.content || '').replace(/\n/g, '<br>') + '</p>';
+    if (b.type === 'heading') {
+      return '<h3 class="det-desc-h">' + String(b.content || '').replace(/</g, '&lt;') + '</h3>';
+    }
+    /* Text: blank line = new paragraph; lines starting "- " or "• " = a
+       bullet list (the Facilities / Services lists on a project page). */
+    return String(b.content || '').split(/\n\s*\n/).map(function(para){
+      var lines = para.split('\n');
+      if (lines.every(function(l){ return /^\s*[-•]\s+/.test(l) || !l.trim(); })) {
+        return '<ul class="det-desc-ul">' + lines.filter(function(l){ return l.trim(); })
+          .map(function(l){ return '<li>' + l.replace(/^\s*[-•]\s+/, '') + '</li>'; }).join('') + '</ul>';
+      }
+      return '<p>' + para.replace(/\n/g, '<br>') + '</p>';
+    }).join('');
   }).join('');
 }
 
@@ -4570,4 +4582,15 @@ function mgNearbyIcon(cat){
     setTimeout(enforce, 6000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+;/* A sign-in link that Supabase sends back to the site root (when the
+   admin page is not on its redirect allow-list) carries the session in
+   the hash. Hand it to the Property Description editor. */
+(function(){
+  var h = location.hash || '';
+  if (h.indexOf('access_token=') > -1 && h.indexOf('refresh_token=') > -1 &&
+      location.pathname.indexOf('/admin') !== 0) {
+    location.replace('/admin/description.html' + h);
+  }
 })();

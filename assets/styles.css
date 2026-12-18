@@ -6612,6 +6612,14 @@ body[data-page="how-to-buy"] #processPage{padding-top:0!important}
 .det-video-wrap:has(> .mg-empty),.det-fp-grid:has(> .mg-empty),#detUnitsTable:has(> .mg-empty){aspect-ratio:auto!important;height:auto!important;padding:0!important;background:none!important;display:block!important}
 .det-video-wrap:has(> .mg-empty)::before,.det-video-wrap:has(> .mg-empty)::after{display:none!important}
 
+/* ═══ Description blocks: sub-headings and bullet lists ═══════════ */
+.det-desc h3.det-desc-h{font-family:var(--font-display-serif);font-weight:400;font-size:26px;line-height:1.25;
+  color:var(--black);margin:36px 0 14px;letter-spacing:.01em;text-transform:none}
+.det-desc h3.det-desc-h:first-child{margin-top:0}
+.det-desc ul.det-desc-ul{margin:0 0 14px;padding-left:20px}
+.det-desc ul.det-desc-ul li{margin:0 0 6px;line-height:1.7}
+@media (max-width:700px){.det-desc h3.det-desc-h{font-size:22px;margin-top:28px}}
+
 /* ═══ Location & Nearby — tile grid, not a long list ═════════════ */
 .det-nearby-cats{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   margin-left:0;padding-bottom:2px;mask-image:linear-gradient(90deg,#000 88%,transparent)}

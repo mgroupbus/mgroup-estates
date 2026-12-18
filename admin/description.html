@@ -1,0 +1,310 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MGROUP · Property Description</title>
+<meta name="theme-color" content="#2f5069">
+<meta name="robots" content="noindex">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500&display=swap');
+  :root{--s7:#2f5069;--s6:#38617f;--s-t:#e9f0f5;--cream:#eef0f2;--card:#fff;--line:#dfe3e7;--ink:#1a2129;--muted:#63707b;--faint:#93a0ab;--red:#b5533a;--ok:#4f7a4a;
+    --font:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;font-size:14px;padding:24px 22px 120px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:820px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:12px}
+  .back{font-size:12px;color:var(--faint);text-decoration:none}.back:hover{color:var(--s7)}
+  .crumb{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--s6);font-weight:700;margin-top:10px}
+  h1{font-size:27px;font-weight:800;letter-spacing:-.02em;margin:3px 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  label.l{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+  input[type=text],input[type=email],input[type=url],select,textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--s5,#4a7595);box-shadow:0 0 0 3px var(--s-t)}
+  textarea{min-height:120px;resize:vertical;line-height:1.6}
+  .btn{font-family:var(--font);font-weight:700;font-size:13px;border-radius:9px;padding:10px 18px;cursor:pointer;border:1px solid var(--s6);background:var(--s6);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn:hover{background:var(--s7)}.btn:disabled{opacity:.5;cursor:default}
+  .btn.ghost{background:#fff;color:var(--s6);border-color:var(--line)}.btn.ghost:hover{border-color:var(--s6)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .msg{font-size:13px;margin-top:10px;color:var(--muted)}.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+  .hint{font-size:12px;color:var(--faint);margin-top:6px;line-height:1.5}
+  #blocks{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+  .blk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 16px}
+  .blk-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .tag{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--s6);background:var(--s-t);padding:4px 9px;border-radius:6px}
+  .tools{display:flex;gap:4px}
+  .ib{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:15px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center}
+  .ib:hover{border-color:var(--s6);color:var(--s6)}.ib.del:hover{border-color:var(--red);color:var(--red)}
+  .blk input.heading{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;padding:8px 12px}
+  .cap{margin-top:8px;font-size:13px!important}
+  .imgbox{border:1px dashed var(--line);border-radius:10px;padding:12px;text-align:center;background:#fafbfc}
+  .imgbox img{max-width:100%;max-height:320px;display:block;margin:0 auto 10px;border-radius:6px}
+  .adds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .adds .btn{justify-content:center}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 22px;display:flex;justify-content:center;backdrop-filter:blur(6px)}
+  .bar .in{width:100%;max-width:820px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .dirty{font-size:12px;color:var(--faint)}.dirty.on{color:#a97e42;font-weight:700}
+  .empty{padding:28px;text-align:center;color:var(--faint);border:1px dashed var(--line);border-radius:12px;background:#fff}
+  #feats{display:flex;flex-direction:column;gap:8px}
+  .ft{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:88px 1fr auto;gap:10px;align-items:start}
+  .ft-ph{width:88px;height:66px;border-radius:8px;border:1px dashed var(--line);background:#fafbfc;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;color:var(--faint);font-size:11px;font-weight:700;text-align:center;line-height:1.2}
+  .ft-ph img{width:100%;height:100%;object-fit:cover}
+  .ft-ph:hover{border-color:var(--s6);color:var(--s6)}
+  .ft input{font-size:14px;padding:8px 10px}
+  .ft .cap{margin-top:6px}
+  .ft .tools{flex-direction:column}
+  .ft .ib{width:30px;height:30px;font-size:13px}
+  .rmimg{font-size:11px;color:var(--red);background:none;border:0;cursor:pointer;margin-top:4px;font-weight:600}
+  [hidden]{display:none!important}
+  @media(max-width:600px){body{padding:16px 12px 130px}h1{font-size:23px}.adds{grid-template-columns:repeat(2,1fr)}.bar{padding:10px 12px}}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><a class="back" href="/admin/sale-hub.html">← Sale listings</a><a class="back" href="#" id="signOut" hidden>Sign out</a></div>
+  <div class="crumb">Sale · Listing content</div>
+  <h1>Property Description</h1>
+
+  <!-- Sign in: a link is emailed to the admin address; no password -->
+  <section class="card" id="signin" hidden>
+    <label class="l" for="email">Admin email</label>
+    <div class="row"><input type="email" id="email" autocomplete="email" placeholder="name@company.com" style="flex:1;min-width:220px">
+      <button class="btn" id="sendLink">Email me a sign-in link</button></div>
+    <div class="msg" id="signinMsg">Saving needs a sign-in. Open the link from your inbox on this device.</div>
+  </section>
+
+  <section id="editor" hidden>
+    <div class="card">
+      <label class="l" for="prop">Listing</label>
+      <select id="prop"><option value="">Loading listings…</option></select>
+      <div class="hint">Build the description from blocks: a heading, then text, then a photo, and so on. In text, start a line with “- ” to make a bullet list; leave a blank line for a new paragraph.</div>
+    </div>
+    <div id="blocks"></div>
+    <div class="adds" id="adds" hidden>
+      <button class="btn ghost" data-add="heading">+ Heading</button>
+      <button class="btn ghost" data-add="text">+ Text</button>
+      <button class="btn ghost" data-add="image">+ Photo</button>
+      <button class="btn ghost" data-add="video">+ Video</button>
+    </div>
+
+    <div id="featWrap" hidden>
+      <div class="crumb" style="margin-top:34px">Features &amp; Amenities</div>
+      <div class="hint" style="margin-bottom:12px">Each item can have its own photo. Items with a photo show as picture cards on the page; the rest show as icon and name.</div>
+      <div id="feats"></div>
+      <button class="btn ghost" id="addFeat" style="margin-top:10px">+ Add item</button>
+    </div>
+  </section>
+</div>
+
+<div class="bar" id="bar" hidden><div class="in">
+  <span class="dirty" id="dirty">No changes</span>
+  <div class="row"><a class="btn ghost" id="preview" target="_blank" rel="noopener">Preview</a><button class="btn" id="save" disabled>Save</button></div>
+</div></div>
+
+<input type="file" id="file" accept="image/*" hidden>
+
+<script>
+(function(){
+  const SB_URL='https://iwipvfkjfsveycppqhxc.supabase.co';
+  const SB_KEY=atob('ZXlKaGJHY2lPaUpJVXpJMU5pSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKemRYQmhZbUZ6WlNJc0luSmxaaUk2SW1sM2FYQjJabXRxWm5OMlpYbGpjSEJ4YUhoaklpd2ljbTlzWlNJNkltRnViMjRpTENKcFlYUWlPakUzTnpRM056STVOellzSW1WNGNDSTZNakE1TURNME9EazNObjAuVF9Yd3BCcE5kZXFRTGpYdXVsRVB3bFV2Q045dVhITlRqM0I3dE14YnRGbw==');
+  const SKEY='mg_sb_session';
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+  /* ── session: magic-link tokens arrive in the URL hash ───────────── */
+  function readHash(){
+    const h=new URLSearchParams(location.hash.slice(1));
+    if(h.get('access_token')&&h.get('refresh_token')){
+      saveSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),
+        expires_at:Math.floor(Date.now()/1000)+parseInt(h.get('expires_in')||'3600',10)});
+      history.replaceState(null,'',location.pathname+location.search);
+    }
+    if(h.get('error_description')) $('signinMsg').textContent=h.get('error_description').replace(/\+/g,' ');
+  }
+  function saveSession(s){try{localStorage.setItem(SKEY,JSON.stringify(s));}catch(e){} }
+  function getSession(){try{return JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){return null;}}
+  async function token(){
+    let s=getSession(); if(!s) return null;
+    if(s.expires_at-60>Date.now()/1000) return s.access_token;
+    const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
+      headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});
+    if(!r.ok){localStorage.removeItem(SKEY);return null;}
+    const j=await r.json(); saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at});
+    return j.access_token;
+  }
+  async function api(path,opts){
+    const t=await token(); opts=opts||{};
+    opts.headers=Object.assign({apikey:SB_KEY,Authorization:'Bearer '+(t||SB_KEY)},opts.headers||{});
+    const r=await fetch(SB_URL+path,opts);
+    if(!r.ok) throw new Error((await r.text())||r.status);
+    return r.status===204?null:r.json();
+  }
+
+  $('sendLink').onclick=async()=>{
+    const email=$('email').value.trim(); const m=$('signinMsg');
+    if(!/^\S+@\S+\.\S+$/.test(email)){m.className='msg bad';m.textContent='Enter your admin email.';return;}
+    $('sendLink').disabled=true;
+    try{
+      const back=location.origin+location.pathname+location.search;
+      const r=await fetch(SB_URL+'/auth/v1/otp?redirect_to='+encodeURIComponent(back),{method:'POST',
+        headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,create_user:false})});
+      if(!r.ok) throw new Error((await r.json()).msg||r.status);
+      m.className='msg good';m.textContent='Link sent to '+email+'. Open it on this device.';
+    }catch(e){m.className='msg bad';m.textContent='Could not send the link: '+e.message;}
+    finally{$('sendLink').disabled=false;}
+  };
+  $('signOut').onclick=e=>{e.preventDefault();localStorage.removeItem(SKEY);location.reload();};
+
+  /* ── listings + blocks ─────────────────────────────────────────── */
+  let pid=null, blocks=[], loadedIds=[], dirty=false, feats=[], loadedFeatIds=[];
+  function setDirty(v){dirty=v;$('dirty').textContent=v?'Unsaved changes':'No changes';$('dirty').classList.toggle('on',v);$('save').disabled=!v||!pid;}
+  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+
+  async function loadProps(){
+    const rows=await api('/rest/v1/properties?select=id,name,is_active,is_sold,description&order=name.asc');
+    window._props=rows;
+    $('prop').innerHTML='<option value="">Choose a listing…</option>'+rows.map(p=>
+      '<option value="'+p.id+'">'+esc(p.name)+(p.is_active?'':' (draft)')+(p.is_sold?' (sold)':'')+'</option>').join('');
+    const want=new URLSearchParams(location.search).get('id');
+    if(want&&rows.some(p=>String(p.id)===want)){$('prop').value=want;await pick(want);}
+  }
+  $('prop').onchange=async e=>{
+    if(dirty&&!confirm('Discard unsaved changes?')){e.target.value=pid||'';return;}
+    await pick(e.target.value);
+  };
+  async function pick(id){
+    pid=id||null; setDirty(false);
+    $('adds').hidden=!pid; $('bar').hidden=!pid; $('featWrap').hidden=!pid;
+    if(!pid){blocks=[];feats=[];render();renderFeats();return;}
+    history.replaceState(null,'','?id='+pid);
+    $('preview').href='/property?id='+pid;
+    const rows=await api('/rest/v1/property_details?select=id,key,value,caption,sort_order&property_id=eq.'+pid+'&category=eq.description&order=sort_order.asc');
+    loadedIds=rows.map(r=>r.id);
+    blocks=rows.map(r=>({type:(r.key||'text').toLowerCase(),content:r.value||'',caption:r.caption||''}));
+    render();
+    const fr=await api('/rest/v1/property_features?select=*&property_id=eq.'+pid+'&order=sort_order.asc');
+    loadedFeatIds=fr.map(r=>r.id);
+    feats=fr.map(r=>({feature:r.feature||'',image_url:r.image_url||'',caption:r.caption||''}));
+    renderFeats();
+  }
+
+  function renderFeats(){
+    $('feats').innerHTML=feats.map((f,i)=>
+      '<div class="ft"><div><div class="ft-ph" data-fup="'+i+'">'+(f.image_url?'<img src="'+esc(f.image_url)+'" alt="">':'+ Photo')+'</div>'+
+        (f.image_url?'<button class="rmimg" data-frm="'+i+'">Remove photo</button>':'')+'</div>'+
+      '<div><input type="text" data-fi="'+i+'" data-f="feature" value="'+esc(f.feature)+'" placeholder="Rooftop infinity pool">'+
+        '<input type="text" class="cap" data-fi="'+i+'" data-f="caption" value="'+esc(f.caption)+'" placeholder="Caption (optional)"></div>'+
+      '<div class="tools"><button class="ib" data-fmv="'+i+'" data-d="-1"'+(i===0?' disabled':'')+' title="Move up">↑</button>'+
+        '<button class="ib" data-fmv="'+i+'" data-d="1"'+(i===feats.length-1?' disabled':'')+' title="Move down">↓</button>'+
+        '<button class="ib del" data-fdel="'+i+'" title="Delete">✕</button></div></div>').join('') ||
+      '<div class="empty">No items yet.</div>';
+  }
+  $('feats').addEventListener('input',e=>{const i=e.target.dataset.fi;if(i==null)return;feats[i][e.target.dataset.f]=e.target.value;setDirty(true);});
+  $('feats').addEventListener('click',e=>{
+    const t=e.target.closest('[data-fup],[data-frm],[data-fmv],[data-fdel]'); if(!t) return;
+    if(t.dataset.fup!=null){upTarget={k:'feat',i:+t.dataset.fup};$('file').click();}
+    else if(t.dataset.frm!=null){feats[+t.dataset.frm].image_url='';setDirty(true);renderFeats();}
+    else if(t.dataset.fmv!=null){const i=+t.dataset.fmv,j=i+(+t.dataset.d);[feats[i],feats[j]]=[feats[j],feats[i]];setDirty(true);renderFeats();}
+    else if(t.dataset.fdel!=null){if(!confirm('Delete this item?'))return;feats.splice(+t.dataset.fdel,1);setDirty(true);renderFeats();}
+  });
+  $('addFeat').onclick=()=>{feats.push({feature:'',image_url:'',caption:''});setDirty(true);renderFeats();
+    const l=$('feats').lastElementChild; l&&l.querySelector('input').focus();};
+
+  function render(){
+    const box=$('blocks');
+    if(!pid){box.innerHTML='';return;}
+    if(!blocks.length){
+      const p=(window._props||[]).find(x=>String(x.id)===String(pid));
+      box.innerHTML='<div class="empty">No blocks yet — the page shows the short description.'+
+        (p&&p.description?'<br><br><button class="btn ghost" id="seed">Start from the current description</button>':'')+'</div>';
+      const s=$('seed'); if(s) s.onclick=()=>{blocks=[{type:'text',content:p.description,caption:''}];setDirty(true);render();};
+      return;
+    }
+    box.innerHTML=blocks.map((b,i)=>{
+      const label={heading:'Heading',text:'Text',image:'Photo',video:'Video'}[b.type]||b.type;
+      let body='';
+      if(b.type==='heading') body='<input type="text" class="heading" data-i="'+i+'" data-f="content" value="'+esc(b.content)+'" placeholder="The residences">';
+      else if(b.type==='text') body='<textarea data-i="'+i+'" data-f="content" placeholder="Write a paragraph. Start lines with - for a bullet list.">'+esc(b.content)+'</textarea>';
+      else if(b.type==='image') body='<div class="imgbox">'+(b.content?'<img src="'+esc(b.content)+'" alt="">':'')+
+          '<button class="btn ghost" data-up="'+i+'">'+(b.content?'Replace photo':'Upload photo')+'</button></div>'+
+          '<input type="text" class="cap" data-i="'+i+'" data-f="caption" value="'+esc(b.caption)+'" placeholder="Caption (optional)">';
+      else body='<input type="url" data-i="'+i+'" data-f="content" value="'+esc(b.content)+'" placeholder="YouTube, Vimeo or .mp4 link">'+
+          '<input type="text" class="cap" data-i="'+i+'" data-f="caption" value="'+esc(b.caption)+'" placeholder="Caption (optional)">';
+      return '<div class="blk"><div class="blk-h"><span class="tag">'+label+'</span><div class="tools">'+
+        '<button class="ib" title="Move up" data-mv="'+i+'" data-d="-1"'+(i===0?' disabled':'')+'>↑</button>'+
+        '<button class="ib" title="Move down" data-mv="'+i+'" data-d="1"'+(i===blocks.length-1?' disabled':'')+'>↓</button>'+
+        '<button class="ib del" title="Delete" data-del="'+i+'">✕</button></div></div>'+body+'</div>';
+    }).join('');
+  }
+  $('blocks').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;blocks[i][e.target.dataset.f]=e.target.value;setDirty(true);});
+  $('blocks').addEventListener('click',e=>{
+    const t=e.target.closest('button'); if(!t) return;
+    if(t.dataset.mv!=null){const i=+t.dataset.mv,j=i+(+t.dataset.d);[blocks[i],blocks[j]]=[blocks[j],blocks[i]];setDirty(true);render();}
+    else if(t.dataset.del!=null){if(!confirm('Delete this block?'))return;blocks.splice(+t.dataset.del,1);setDirty(true);render();}
+    else if(t.dataset.up!=null){upTarget={k:'block',i:+t.dataset.up};$('file').click();}
+  });
+  $('adds').addEventListener('click',e=>{
+    const t=e.target.closest('[data-add]'); if(!t) return;
+    blocks.push({type:t.dataset.add,content:'',caption:''}); setDirty(true); render();
+    const last=$('blocks').lastElementChild; if(last){last.scrollIntoView({behavior:'smooth',block:'center'});
+      if(t.dataset.add==='image'){upTarget={k:'block',i:blocks.length-1};$('file').click();} else {const f=last.querySelector('input,textarea'); f&&f.focus({preventScroll:true});}}
+  });
+
+  /* ── photo upload: resize in the browser, then into the media bucket ── */
+  let upTarget=null;
+  $('file').onchange=async()=>{
+    const f=$('file').files[0]; $('file').value=''; if(!f||!upTarget) return;
+    const T=upTarget, i=T.i;
+    const btn=document.querySelector(T.k==='feat'?'[data-fup="'+i+'"]':'[data-up="'+i+'"]'); if(btn){btn.disabled=true;btn.textContent='Uploading…';}
+    try{
+      const blob=await shrink(f,T.k==='feat'?1400:2000,0.84);
+      const path='property/p'+pid+'/'+(T.k==='feat'?'features':'desc')+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+      const r=await fetch(SB_URL+'/storage/v1/object/media/'+path,{method:'POST',
+        headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'image/jpeg','x-upsert':'false'},body:blob});
+      if(!r.ok) throw new Error(await r.text());
+      const url=SB_URL+'/storage/v1/object/public/media/'+path;
+      if(T.k==='feat'){feats[i].image_url=url;renderFeats();} else {blocks[i].content=url;render();}
+      setDirty(true);
+    }catch(e){alert('Upload failed: '+e.message); render(); renderFeats();}
+  };
+  function shrink(file,max,q){return new Promise((res,rej)=>{
+    const img=new Image(); img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height); c.toBlob(b=>b?res(b):rej(new Error('could not read image')),'image/jpeg',q); URL.revokeObjectURL(img.src);};
+    img.onerror=()=>rej(new Error('not an image')); img.src=URL.createObjectURL(file);});}
+
+  /* ── save: write the new set first, then remove the old rows, so a
+     failed save never leaves the listing with no description ───────── */
+  $('save').onclick=async()=>{
+    const keep=blocks.filter(b=>String(b.content||'').trim());
+    $('save').disabled=true; $('save').textContent='Saving…';
+    try{
+      let newIds=[];
+      if(keep.length){
+        const rows=keep.map((b,i)=>({property_id:+pid,category:'description',key:b.type,value:b.content.trim(),caption:(b.caption||'').trim()||null,sort_order:(i+1)*10}));
+        const ins=await api('/rest/v1/property_details',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(rows)});
+        newIds=ins.map(r=>r.id);
+      }
+      if(loadedIds.length) await api('/rest/v1/property_details?id=in.('+loadedIds.join(',')+')',{method:'DELETE'});
+      loadedIds=newIds; blocks=keep;
+      const fk=feats.filter(f=>f.feature.trim());
+      let fIds=[];
+      if(fk.length){
+        const frows=fk.map((f,i)=>({property_id:+pid,feature:f.feature.trim(),sort_order:i,image_url:f.image_url||null,caption:(f.caption||'').trim()||null}));
+        fIds=(await api('/rest/v1/property_features',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(frows)})).map(r=>r.id);
+      }
+      if(loadedFeatIds.length) await api('/rest/v1/property_features?id=in.('+loadedFeatIds.join(',')+')',{method:'DELETE'});
+      loadedFeatIds=fIds; feats=fk;
+      setDirty(false); render(); renderFeats();
+      $('dirty').textContent='Saved'; $('dirty').classList.remove('on');
+    }catch(e){
+      const denied=/row-level security|permission|42501|JWT/i.test(e.message);
+      alert(denied?'Not allowed to save. Sign in with the admin email first.':'Save failed: '+e.message);
+      setDirty(true);
+    }finally{$('save').textContent='Save';}
+  };
+
+  /* ── boot ──────────────────────────────────────────────────────── */
+  (async function(){
+    readHash();
+    const t=await token();
+    $('signin').hidden=!!t; $('signOut').hidden=!t; $('editor').hidden=false;
+    try{await loadProps();}catch(e){$('prop').innerHTML='<option>Could not load listings</option>';}
+  })();
+})();
+</script>
+</body></html>
