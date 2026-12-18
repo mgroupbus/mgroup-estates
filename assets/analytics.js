@@ -122,6 +122,40 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
 
   var BANNER_ID = 'cookieBanner';
 
+  var BANNER_TEXT = {
+    en: { t: 'Your privacy',
+          p: "We process personal data in accordance with Thailand's Personal Data Protection Act B.E. 2562 (PDPA). " +
+             'We use analytics cookies to understand how the site is used. They stay off until you accept, ' +
+             'and declining keeps the site working exactly as it is.',
+          l: 'Privacy Policy', no: 'Decline', yes: 'Accept' },
+    th: { t: 'ความเป็นส่วนตัวของคุณ',
+          p: 'เราเก็บและใช้ข้อมูลส่วนบุคคลตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) ' +
+             'และใช้คุกกี้เพื่อการวิเคราะห์ว่าเว็บไซต์ถูกใช้งานอย่างไร โดยจะไม่เปิดใช้จนกว่าคุณจะกดยอมรับ ' +
+             'หากปฏิเสธ เว็บไซต์ยังใช้งานได้ตามปกติ',
+          l: 'นโยบายความเป็นส่วนตัว', no: 'ปฏิเสธ', yes: 'ยอมรับ' },
+    ru: { t: 'Ваша конфиденциальность',
+          p: 'Мы обрабатываем персональные данные в соответствии с Законом Таиланда о защите персональных данных ' +
+             '(PDPA, 2562 г. буддийской эры). Аналитические cookie помогают понять, как используется сайт. ' +
+             'Они отключены, пока вы не согласитесь; отказ не влияет на работу сайта.',
+          l: 'Политика конфиденциальности', no: 'Отклонить', yes: 'Принять' }
+  };
+
+  function bannerLang() {
+    var l = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+    return BANNER_TEXT[l] ? l : 'en';
+  }
+
+  function applyBannerLang() {
+    var el = document.getElementById(BANNER_ID);
+    if (!el) return;
+    var T = BANNER_TEXT[bannerLang()];
+    el.querySelector('.mgcb-t').textContent = T.t;
+    el.querySelector('.mgcb-pt').textContent = T.p;
+    el.querySelector('.mgcb-p a').textContent = T.l;
+    el.querySelector('.mgcb-no').textContent = T.no;
+    el.querySelector('.mgcb-yes').textContent = T.yes;
+  }
+
   function buildBanner() {
     /* Floating frosted card in the site's espresso / sand palette.
        Hover and small-screen rules live in one scoped <style>. */
@@ -146,6 +180,10 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
       '#' + BANNER_ID + ' .mgcb-no:hover{border-color:#E6DED3;color:#fff}' +
       '#' + BANNER_ID + ' .mgcb-yes{background:#BDAD9A;border:1px solid #BDAD9A;color:#33291F;font-weight:600}' +
       '#' + BANNER_ID + ' .mgcb-yes:hover{background:#E6DED3;border-color:#E6DED3}' +
+      'html[lang=th] #' + BANNER_ID + ' button{letter-spacing:.04em;font-size:12px}' +
+      'html[lang=th] #' + BANNER_ID + ' .mgcb-t{font-family:"Noto Serif Thai",Georgia,serif;font-style:normal;font-size:17px}' +
+      'html[lang=th] #' + BANNER_ID + ' .mgcb-p{font-size:13px;line-height:1.8}' +
+      'html[lang=ru] #' + BANNER_ID + ' button{letter-spacing:.08em}' +
       '@media(max-width:620px){#' + BANNER_ID + '{flex-direction:column;align-items:stretch;' +
       'gap:16px;bottom:12px;padding:18px}#' + BANNER_ID + ' .mgcb-b button{flex:1}}';
 
@@ -161,13 +199,12 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
     h.textContent = 'Your privacy';
     var para = document.createElement('p');
     para.className = 'mgcb-p';
-    para.appendChild(document.createTextNode(
-      'We use cookies to understand how the site is used. Analytics stay off ' +
-      'until you accept, and declining keeps the site working exactly as it is.'));
+    var ptxt = document.createElement('span');
+    ptxt.className = 'mgcb-pt';
+    para.appendChild(ptxt);
 
     var link = document.createElement('a');
     link.href = '#';
-    link.textContent = 'Privacy Policy';
     link.onclick = function (e) {
       e.preventDefault();
       if (typeof window.openPrivacy === 'function') window.openPrivacy();
@@ -210,6 +247,12 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
     var existing = document.getElementById(BANNER_ID);
     if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
     document.body.appendChild(buildBanner());
+    applyBannerLang();
+    /* the visitor can switch language while the banner is open */
+    try {
+      new MutationObserver(applyBannerLang)
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    } catch (e) {}
   }
 
   /* ── start ─────────────────────────────────────────────────────── */
