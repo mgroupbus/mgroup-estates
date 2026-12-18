@@ -123,20 +123,20 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
   var BANNER_ID = 'cookieBanner';
 
   var BANNER_TEXT = {
-    en: { t: 'Your privacy',
-          p: "We process personal data in accordance with Thailand's Personal Data Protection Act B.E. 2562 (PDPA). " +
-             'We use analytics cookies to understand how the site is used. They stay off until you accept, ' +
-             'and declining keeps the site working exactly as it is.',
+    en: { t: 'We value your privacy',
+          p: 'We are committed to protecting your personal data in accordance with the Personal Data Protection Act ' +
+             '(PDPA) of Thailand. We use cookies to enhance your browsing experience and analyze website traffic. ' +
+             'Analytics stay off until you accept, and declining keeps the site working exactly as it is.',
           l: 'Privacy Policy', no: 'Decline', yes: 'Accept' },
-    th: { t: 'ความเป็นส่วนตัวของคุณ',
-          p: 'เราเก็บและใช้ข้อมูลส่วนบุคคลตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) ' +
-             'และใช้คุกกี้เพื่อการวิเคราะห์ว่าเว็บไซต์ถูกใช้งานอย่างไร โดยจะไม่เปิดใช้จนกว่าคุณจะกดยอมรับ ' +
-             'หากปฏิเสธ เว็บไซต์ยังใช้งานได้ตามปกติ',
+    th: { t: 'เราใส่ใจความเป็นส่วนตัวของคุณ',
+          p: 'เรามุ่งมั่นปกป้องข้อมูลส่วนบุคคลของคุณตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล (PDPA) ของประเทศไทย ' +
+             'เราใช้คุกกี้เพื่อพัฒนาประสบการณ์การใช้งานและวิเคราะห์การเข้าชมเว็บไซต์ ' +
+             'โดยจะไม่เปิดใช้การวิเคราะห์จนกว่าคุณจะกดยอมรับ และหากปฏิเสธ เว็บไซต์ยังใช้งานได้ตามปกติ',
           l: 'นโยบายความเป็นส่วนตัว', no: 'ปฏิเสธ', yes: 'ยอมรับ' },
-    ru: { t: 'Ваша конфиденциальность',
-          p: 'Мы обрабатываем персональные данные в соответствии с Законом Таиланда о защите персональных данных ' +
-             '(PDPA, 2562 г. буддийской эры). Аналитические cookie помогают понять, как используется сайт. ' +
-             'Они отключены, пока вы не согласитесь; отказ не влияет на работу сайта.',
+    ru: { t: 'Мы ценим вашу конфиденциальность',
+          p: 'Мы защищаем ваши персональные данные в соответствии с Законом Таиланда о защите персональных данных ' +
+             '(PDPA). Мы используем cookie, чтобы улучшить работу сайта и анализировать посещаемость. ' +
+             'Аналитика отключена, пока вы не согласитесь; отказ не влияет на работу сайта.',
           l: 'Политика конфиденциальности', no: 'Отклонить', yes: 'Принять' }
   };
 
