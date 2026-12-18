@@ -204,10 +204,9 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
     para.appendChild(ptxt);
 
     var link = document.createElement('a');
-    link.href = '#';
+    link.href = '/privacy';   /* pages without the in-page privacy modal just open the policy page */
     link.onclick = function (e) {
-      e.preventDefault();
-      if (typeof window.openPrivacy === 'function') window.openPrivacy();
+      if (typeof window.openPrivacy === 'function') { e.preventDefault(); window.openPrivacy(); }
     };
     para.appendChild(link);
     copy.appendChild(h);

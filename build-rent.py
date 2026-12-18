@@ -915,6 +915,7 @@ def project_page(p):
 <div class="sticky"><a class="btn gold" href="#units" data-th="ดูห้องว่าง">See units</a><a class="btn wa ask-all" href="https://wa.me/{PHONE}" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>{js}</script>
+<script src="/assets/analytics.js?v=7"></script>
 </body>
 </html>
 """
@@ -1224,6 +1225,7 @@ def owners_page():
 <div class="sticky"><a class="btn gold" href="#list" data-th="ลงประกาศห้อง" data-ru="Разместить">List my condominium</a><a class="btn wa est" href="https://wa.me/{PHONE}" target="_blank" rel="noopener" data-th="ประเมินฟรี" data-ru="Оценка">Free estimate</a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>{js}</script>
+<script src="/assets/analytics.js?v=7"></script>
 </body>
 </html>
 """
