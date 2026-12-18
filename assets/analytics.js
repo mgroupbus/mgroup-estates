@@ -123,46 +123,70 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
   var BANNER_ID = 'cookieBanner';
 
   function buildBanner() {
+    /* Floating frosted card in the site's espresso / sand palette.
+       Hover and small-screen rules live in one scoped <style>. */
+    var css = document.createElement('style');
+    css.textContent =
+      '#' + BANNER_ID + '{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);' +
+      'z-index:9999;width:min(760px,calc(100% - 32px));box-sizing:border-box;' +
+      'background:rgba(51,41,31,0.84);-webkit-backdrop-filter:blur(18px) saturate(1.2);' +
+      'backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(189,173,154,0.28);' +
+      'box-shadow:0 18px 50px rgba(20,14,8,0.35);padding:20px 26px;display:flex;' +
+      'align-items:center;justify-content:space-between;gap:24px;' +
+      "font-family:'Figtree','Noto Sans Thai',sans-serif;animation:mgcb .5s ease both}" +
+      '@keyframes mgcb{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}' +
+      '#' + BANNER_ID + ' .mgcb-t{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;' +
+      'font-size:20px;line-height:1.1;color:#F7F3ED;margin:0 0 6px}' +
+      '#' + BANNER_ID + ' .mgcb-p{font-size:12px;line-height:1.7;font-weight:300;color:rgba(247,243,237,0.72);margin:0}' +
+      '#' + BANNER_ID + ' .mgcb-p a{color:#BDAD9A;text-decoration:none;border-bottom:1px solid rgba(189,173,154,0.5);margin-left:4px}' +
+      '#' + BANNER_ID + ' .mgcb-b{display:flex;gap:10px;flex-shrink:0}' +
+      '#' + BANNER_ID + ' button{font-family:inherit;font-size:10px;letter-spacing:0.18em;' +
+      'text-transform:uppercase;cursor:pointer;padding:11px 22px;transition:all .25s}' +
+      '#' + BANNER_ID + ' .mgcb-no{background:transparent;border:1px solid rgba(189,173,154,0.45);color:#E6DED3}' +
+      '#' + BANNER_ID + ' .mgcb-no:hover{border-color:#E6DED3;color:#fff}' +
+      '#' + BANNER_ID + ' .mgcb-yes{background:#BDAD9A;border:1px solid #BDAD9A;color:#33291F;font-weight:600}' +
+      '#' + BANNER_ID + ' .mgcb-yes:hover{background:#E6DED3;border-color:#E6DED3}' +
+      '@media(max-width:620px){#' + BANNER_ID + '{flex-direction:column;align-items:stretch;' +
+      'gap:16px;bottom:12px;padding:18px}#' + BANNER_ID + ' .mgcb-b button{flex:1}}';
+
     var wrap = document.createElement('div');
     wrap.id = BANNER_ID;
-    wrap.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:9999;' +
-      'background:rgba(13,13,13,0.97);border-top:1px solid rgba(255,255,255,0.08);' +
-      'padding:16px 40px;display:flex;align-items:center;justify-content:space-between;' +
-      'gap:24px;flex-wrap:wrap;';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-label', 'Cookie preferences');
+    wrap.appendChild(css);
 
     var copy = document.createElement('div');
-    copy.style.cssText = 'font-size:11px;color:rgba(255,255,255,0.55);font-weight:300;' +
-      'line-height:1.7;max-width:700px;';
-    copy.appendChild(document.createTextNode(
+    var h = document.createElement('p');
+    h.className = 'mgcb-t';
+    h.textContent = 'Your privacy';
+    var para = document.createElement('p');
+    para.className = 'mgcb-p';
+    para.appendChild(document.createTextNode(
       'We use cookies to understand how the site is used. Analytics stay off ' +
-      'until you accept, and declining keeps the site working exactly as it is. '));
+      'until you accept, and declining keeps the site working exactly as it is.'));
 
     var link = document.createElement('a');
     link.href = '#';
     link.textContent = 'Privacy Policy';
-    link.style.cssText = 'color:rgba(255,255,255,0.8);text-decoration:underline;margin-left:6px;';
     link.onclick = function (e) {
       e.preventDefault();
       if (typeof window.openPrivacy === 'function') window.openPrivacy();
     };
-    copy.appendChild(link);
+    para.appendChild(link);
+    copy.appendChild(h);
+    copy.appendChild(para);
 
     var btns = document.createElement('div');
-    btns.style.cssText = 'display:flex;gap:10px;flex-shrink:0;';
-
-    var base = 'font-size:9px;letter-spacing:0.15em;text-transform:uppercase;' +
-               "cursor:pointer;font-family:'Figtree','Noto Sans Thai',sans-serif;";
+    btns.className = 'mgcb-b';
 
     var no = document.createElement('button');
+    no.className = 'mgcb-no';
     no.textContent = 'Decline';
-    no.style.cssText = base + 'background:rgba(255,255,255,0.08);' +
-      'border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);padding:8px 18px;';
     no.onclick = function () { decide(false); };
 
     var yes = document.createElement('button');
+    yes.className = 'mgcb-yes';
     yes.textContent = 'Accept';
-    yes.style.cssText = base + 'background:#fff;border:none;color:#0D0D0D;' +
-      'font-weight:600;padding:8px 22px;';
     yes.onclick = function () { decide(true); };
 
     btns.appendChild(no);
