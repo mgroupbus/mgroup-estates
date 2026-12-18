@@ -17,7 +17,7 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
   'use strict';
 
   var CONSENT_KEY  = 'mg_consent';
-  var CONSENT_VER  = 1;          /* bump when the policy text changes */
+  var CONSENT_VER  = 2;          /* bump when the policy text changes */
   var ATTR_KEY     = 'mg_attribution';
 
   /* ── what the visitor decided ──────────────────────────────────── */
@@ -37,6 +37,7 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
     try {
       localStorage.setItem(CONSENT_KEY, JSON.stringify({
         analytics: granted,
+        marketing: granted,   /* v2: advertising measurement + remarketing, same single choice */
         version:   CONSENT_VER,
         at:        new Date().toISOString()
       }));
@@ -125,18 +126,21 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
   var BANNER_TEXT = {
     en: { t: 'We value your privacy',
           p: 'We are committed to protecting your personal data in accordance with the Personal Data Protection Act ' +
-             '(PDPA) of Thailand. We use cookies to enhance your browsing experience and analyze website traffic. ' +
-             'Analytics stay off until you accept, and declining keeps the site working exactly as it is.',
+             '(PDPA) of Thailand. With your consent we use cookies to analyze website traffic, measure our advertising ' +
+             'on Instagram, Facebook, YouTube and WhatsApp, and show you relevant ads (remarketing). ' +
+             'Tracking stays off until you accept, and declining keeps the site working exactly as it is.',
           l: 'Privacy Policy', no: 'Decline', yes: 'Accept' },
     th: { t: 'เราใส่ใจความเป็นส่วนตัวของคุณ',
           p: 'เรามุ่งมั่นปกป้องข้อมูลส่วนบุคคลของคุณตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล (PDPA) ของประเทศไทย ' +
-             'เราใช้คุกกี้เพื่อพัฒนาประสบการณ์การใช้งานและวิเคราะห์การเข้าชมเว็บไซต์ ' +
-             'โดยจะไม่เปิดใช้การวิเคราะห์จนกว่าคุณจะกดยอมรับ และหากปฏิเสธ เว็บไซต์ยังใช้งานได้ตามปกติ',
+             'เมื่อได้รับความยินยอม เราจะใช้คุกกี้เพื่อวิเคราะห์การเข้าชมเว็บไซต์ วัดผลโฆษณาบน Instagram, Facebook, ' +
+             'YouTube และ WhatsApp และแสดงโฆษณาที่เกี่ยวข้องกับคุณ (รีมาร์เก็ตติ้ง) ' +
+             'โดยจะไม่เปิดใช้การติดตามจนกว่าคุณจะกดยอมรับ และหากปฏิเสธ เว็บไซต์ยังใช้งานได้ตามปกติ',
           l: 'นโยบายความเป็นส่วนตัว', no: 'ปฏิเสธ', yes: 'ยอมรับ' },
     ru: { t: 'Мы ценим вашу конфиденциальность',
           p: 'Мы защищаем ваши персональные данные в соответствии с Законом Таиланда о защите персональных данных ' +
-             '(PDPA). Мы используем cookie, чтобы улучшить работу сайта и анализировать посещаемость. ' +
-             'Аналитика отключена, пока вы не согласитесь; отказ не влияет на работу сайта.',
+             '(PDPA). С вашего согласия мы используем cookie для анализа посещаемости, оценки эффективности рекламы ' +
+             'в Instagram, Facebook, YouTube и WhatsApp и показа релевантной рекламы (ремаркетинг). ' +
+             'Отслеживание отключено, пока вы не согласитесь; отказ не влияет на работу сайта.',
           l: 'Политика конфиденциальности', no: 'Отклонить', yes: 'Принять' }
   };
 
