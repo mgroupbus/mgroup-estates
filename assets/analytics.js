@@ -267,6 +267,23 @@ var MG_GTM_ID = 'GTM-NDSW89ZQ';   /* e.g. 'GTM-XXXXXXX' — empty means measurem
     showBannerIfNeeded();
   }
 
+  /* ── contact clicks ────────────────────────────────────────────
+     WhatsApp, phone and email links are how most enquiries start, and
+     they never touch a form. One listener for the whole page: it only
+     says WHICH channel and on WHICH page — never the number or address.
+     GTM turns these into GA4 events and, later, ad conversions. */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = (a.getAttribute('href') || '').toLowerCase();
+    var ch = '';
+    if (h.indexOf('wa.me/') > -1 || h.indexOf('api.whatsapp.com') > -1 || h.indexOf('whatsapp://') === 0) ch = 'whatsapp';
+    else if (h.indexOf('tel:') === 0) ch = 'phone';
+    else if (h.indexOf('mailto:') === 0) ch = 'email';
+    if (!ch) return;
+    track(ch + '_click', { contact_channel: ch, page_path: location.pathname });
+  }, true);
+
   /* ── what the rest of the site calls ───────────────────────────── */
 
   window.mgTrack       = track;
