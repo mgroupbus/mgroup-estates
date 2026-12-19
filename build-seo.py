@@ -44,6 +44,7 @@ PAGES = [  # path, priority, what it is
     ("/map",          "0.8", "Map of every listing, filtered by setting"),
     ("/rent-condo",   "0.8", "Branded condominium rentals in Bang Tao & Cherng Talay"),
     ("/lifestyle",    "0.7", "Lifestyle Concierge"),
+    ("/living-in-thailand", "0.7", "Visa LTR, healthcare and property lawyers in Phuket"),
     ("/how-to-buy",   "0.7", "How to buy property in Thailand"),
     ("/insights",     "0.6", "Market insights"),
     ("/contact",      "0.6", "Contact"),

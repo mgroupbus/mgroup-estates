@@ -6665,3 +6665,19 @@ body[data-page="how-to-buy"] #processPage{padding-top:0!important}
 .sid-brochure .sid-brochure-btn{background:#F7F3ED!important;color:#0B0B0B!important;border:1px solid #F7F3ED!important;justify-content:center}
 .sid-brochure .sid-brochure-btn:hover{background:transparent!important;color:#F7F3ED!important}
 .sid-brochure .sid-brochure-ico{display:none!important}
+
+/* Nine items now (Visa & Legal added). Thai and Russian labels run longest,
+   so the gap and type step down once more before the hamburger takes over
+   at 1180px; otherwise the language switch is pushed off the bar. */
+@media screen and (min-width: 1181px) and (max-width: 1680px){
+  .nav-center{gap:18px}
+  .nav-center a{font-size:14px !important;letter-spacing:.04em !important}
+}
+@media screen and (min-width: 1181px) and (max-width: 1440px){
+  .nav-center{gap:13px}
+  .nav-center a{font-size:13px !important;letter-spacing:.01em !important}
+}
+@media screen and (min-width: 1181px) and (max-width: 1260px){
+  .nav-center{gap:10px}
+  .nav-center a{font-size:12px !important;letter-spacing:0 !important}
+}
