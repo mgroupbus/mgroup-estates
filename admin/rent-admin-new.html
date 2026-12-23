@@ -652,6 +652,7 @@
 <div id="pdfStage" style="position:absolute;left:-10000px;top:0;width:760px;background:#fff;padding:28px"></div>
 <input type="file" id="upMeter" accept="image/*" style="display:none" onchange="doMeterUpload(this)">
 <input type="file" id="upIn" multiple accept="image/*,video/mp4,video/webm,application/pdf,.doc,.docx,.xls,.xlsx" style="display:none" onchange="doUpload(this)">
+<input type="file" id="upPaySlip" accept="image/*,application/pdf" style="display:none" onchange="doPaySlip(this)">
 
 <!-- DOCUMENT (contract/invoice/receipt) MODAL -->
 <div class="ov" id="docOv" onclick="if(event.target===this)closeDoc()">
@@ -1978,7 +1979,10 @@
       (ps.length?ps.map(function(p,i){
         return '<tr><td><b>'+esc(p.label||'—')+'</b>'+
           (p.payment_method?'<div class="sub">'+esc(nice(p.payment_method))+'</div>':'')+
-          (p.notes?'<div class="sub">'+esc(p.notes)+'</div>':'')+'</td>'+
+          (p.notes?'<div class="sub">'+esc(p.notes)+'</div>':'')+
+          '<div class="sub" style="margin-top:4px">'+
+            (p.slip_url?'<button class="mini" onclick="window.open(\''+esc(p.slip_url)+'\')">&#128247; View slip</button> ':'')+
+            '<button class="mini" onclick="paySlipPick('+i+')">'+(p.slip_url?'Replace slip':'&#128206; Attach slip')+'</button></div>'+'</td>'+
           '<td class="money">'+money(p.amount)+'</td>'+
           '<td class="money own">'+(p.owner_net==null?'<span class="miss">not set</span>':money(p.owner_net))+'</td>'+
           '<td class="sub">'+esc(p.due_date||'—')+'</td><td class="sub">'+esc(p.paid_date||'—')+'</td>'+
@@ -2096,6 +2100,7 @@
     if(!MNG.bp.payments)MNG.bp.payments=[];
     var prev=(MNG.payEdit!=null)?MNG.bp.payments[MNG.payEdit]:null;
     e.created_at=(prev&&prev.created_at)||new Date().toISOString();
+    e.slip_url=(prev&&prev.slip_url)||null; // keep an attached slip through an edit
     var snapshot=JSON.parse(JSON.stringify(MNG.bp.payments));
     if(MNG.payEdit!=null)MNG.bp.payments[MNG.payEdit]=e; else MNG.bp.payments.push(e);
     try{await bpSave();await syncPaidColumns();MNG.payEdit=null;MNG.payForm=false;MNG.dirty=false;renderMng();renderAll();}
@@ -2919,6 +2924,25 @@
       await bpSave();
       renderMng();
     }catch(e){alert('Could not attach meter photo: '+e.message);if(msg)msg.textContent='';}
+  }
+
+  // ---------- payment slip (one image/PDF per installment) ----------
+  function paySlipPick(i){var inp=document.getElementById('upPaySlip');inp.setAttribute('data-i',i);inp.value='';inp.click();}
+  async function doPaySlip(inp){
+    var i=+inp.getAttribute('data-i'), f=(inp.files||[])[0]; inp.value=''; if(!f)return;
+    var mime=(f.type||'').toLowerCase();
+    if(OKMIME.indexOf(mime)<0){alert('Slip ต้องเป็นรูป (JPG, PNG, WEBP) หรือ PDF');return;}
+    if(f.size>25*1024*1024){alert('ไฟล์เกิน 25 MB');return;}
+    if(!MNG.bp.payments||!MNG.bp.payments[i]){alert('บันทึกงวดก่อนแนบ slip');return;}
+    try{
+      var safe=f.name.replace(/[^A-Za-z0-9._-]+/g,'-').slice(-60);
+      var path='booking/'+MNG.id+'/slips/'+i+'-'+Date.now()+'-'+safe;
+      var up=await fetch(SB_URL+'/storage/v1/object/media/'+path,{method:'POST',
+        headers:Object.assign({},H,{'Content-Type':mime}),body:f});
+      if(!up.ok)throw new Error('storage HTTP '+up.status);
+      MNG.bp.payments[i].slip_url=SB_URL+'/storage/v1/object/public/media/'+path;
+      await bpSave(); renderMng();
+    }catch(e){alert('แนบ slip ไม่สำเร็จ: '+e.message);}
   }
 
   // ---------- attachments ----------

@@ -763,7 +763,8 @@
       if(t.is_done&&t.done_by)meta.push(esc(t.done_by));
       if(t.notes)meta.push(esc(t.notes));
       return '<li><div><div>'+esc(nice(t.task_name))+'</div>'
-        +(meta.length?'<div class="nt">'+meta.join(' · ')+'</div>':'')+'</div>'
+        +(meta.length?'<div class="nt">'+meta.join(' · ')+'</div>':'')
+        +(t.photo_url?'<div style="margin-top:5px"><span class="docbtn" onclick="zoom(\''+esc(t.photo_url)+'\')">&#128247; View photo</span></div>':'')+'</div>'
         +'<span class="st '+(t.is_done?'st-confirmed':'st-pending')+'">'+(t.is_done?'Done':'Pending')+'</span></li>';
     }).join('')+'</ul>';
   }
@@ -821,6 +822,7 @@
       DATA.vmap={}; if(d.villa)DATA.vmap[d.villa.id]=d.villa;
       DATA.gmap={}; if(d.booking.guest_id&&d.guest_name)DATA.gmap[d.booking.guest_id]=d.guest_name;
       DATA.tasks={}; DATA.tasks[d.booking.id]=d.tasks||[];
+      DATA.sched={}; (d.schedule||[]).forEach(function(x){(DATA.sched[d.booking.id]=DATA.sched[d.booking.id]||[]).push(x);});
       DATA.att={villa:{},guest:{},booking:{},issue:{}};
       (d.attachments||[]).forEach(function(a){var g=DATA.att[a.entity_type];if(g)(g[a.entity_id]=g[a.entity_id]||[]).push(a);});
       DATA.prefs={net:true,dates:true,guest:true};
@@ -925,7 +927,15 @@
       +'</div>'
       +'<div class="dgh">Payment</div>'
       +'<div class="prow" style="margin:0 0 10px"><span>'+N(d.payment_pct)+'% received</span></div>'
-      +'<div class="paybar"><i style="width:'+N(d.payment_pct)+'%"></i></div>';
+      +'<div class="paybar"><i style="width:'+N(d.payment_pct)+'%"></i></div>'
+      +((d.schedule||[]).length?'<div style="margin-top:12px">'+d.schedule.map(function(r){
+          var pst=r.status==='paid'?'st-confirmed':(r.status==='overdue'?'st-cancelled':'st-pending');
+          var when=r.status==='paid'?(r.paid_date||''):(r.due_date||'');
+          return '<div class="prow"><span>'+esc(r.label||'Installment')+(when?' <span style="color:var(--faint)">· '+fmtD(when)+'</span>':'')+'</span>'
+            +'<span style="display:inline-flex;gap:10px;align-items:center">'+(r.owner_net!=null?'<b>'+money(r.owner_net)+'</b>':'')
+            +(r.slip_url?'<span class="docbtn" onclick="zoom(\''+esc(r.slip_url)+'\')">&#128247; Slip</span>':'')
+            +'<span class="st '+pst+'">'+esc(r.status||'pending')+'</span></span></div>';
+        }).join('')+'</div>':'');
     if((d.stages||[]).length){
       var cur=-1; d.stages.forEach(function(x,i){if(cur<0&&x.done<x.total)cur=i;});
       html+='<div class="dgh">Progress</div><div class="stages">'
@@ -1033,6 +1043,7 @@
       return '<div class="prow"><span>'+esc(r.label||'Installment')+
         (when?' <span style="color:var(--faint)">· '+fmtD(when)+'</span>':'')+'</span>'+
         '<span style="display:inline-flex;gap:10px;align-items:center">'+amt+
+        (r.slip_url?'<span class="docbtn" onclick="zoom(\''+esc(r.slip_url)+'\')">&#128247; Slip</span>':'')+
         '<span class="st '+st+'">'+esc(r.status||'pending')+'</span></span></div>';
     }).join('');
 
