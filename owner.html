@@ -906,8 +906,7 @@
     document.getElementById('pvSave').style.display=(kind==='statement'?'':'none');
     var h=document.getElementById('stmtHead');
     var o=document.getElementById('oName').textContent.trim();
-    h.innerHTML='<div class="sname2">MGROUP ESTATES</div>'
-      +'<div class="stitle">'+(kind==='statement'?'Owner statement':'Booking summary')+'</div>'
+    h.innerHTML='<div class="stitle">'+(kind==='statement'?'Owner statement':'Booking summary')+'</div>'
       +'<div class="smeta">'+esc(o)+' &nbsp;·&nbsp; '+fmtD(new Date().toISOString().slice(0,10))+'</div>';
     window.scrollTo(0,0);
   }
@@ -969,12 +968,7 @@
             +(items?'<ul class="plist">'+items+'</ul>':'')+'</details>';
         }).join('')+'</div>';
     }
-    html+='</div></div>'
-      +'<div class="signcta">'
-      +'<div class="t">Are you the villa owner?</div>'
-      +'<div class="d">Sign in to your Owner Dashboard to see documents, guest details, payments and every booking.</div>'
-      +'<span class="btn" onclick="goSignIn()">See all details &mdash; Sign in</span>'
-      +'</div>';
+    html+='</div></div>';
     document.getElementById('bookingDetail').innerHTML=html;
     document.getElementById('shareBar').style.display='none';
     var back=document.querySelector('#view-booking .back'); if(back)back.style.display='none';
@@ -991,7 +985,7 @@
       +'<h2>'+esc(b.booking_ref||'—')+' <span class="st st-'+esc(st)+'" style="vertical-align:6px;font-size:11px">'
       +esc((b.status||'—').replace(/_/g,' '))+'</span></h2></div>'
       +'<div class="acts">'
-      +'<span class="abtn" onclick="shareLink(\''+b.id+'\',this)">Share link</span>'
+      +(DATA.shareToken?'':'<span class="abtn" onclick="shareLink(\''+b.id+'\',this)">Share link</span>')
       +'<span class="abtn" onclick="openPreview(\'booking\')">Save PDF</span></div></div>'
       +'<div class="pvsub">'+fmtD(b.check_in)+' &rarr; '+fmtD(b.check_out)+'</div>'
       +'<div class="sec" style="margin-top:16px"><div class="detbox">'+bkDetail(b,P,true)+'</div></div>';
