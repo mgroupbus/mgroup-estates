@@ -1955,11 +1955,16 @@
     var html='<div class="sechd"><h4>Payment installments</h4>'+
       (MNG.payForm?'':'<button class="btn primary" onclick="payOpen(null)">+ Add payment</button>')+'</div>';
     if(MNG.payForm){
-      html+='<datalist id="paylbls">'+PAYLBL.map(function(l){return '<option value="'+esc(l)+'">';}).join('')+'</datalist>'+
-        '<div class="frm"><div class="r c2">'+
+      var isCustomLbl=!!(e&&e.label&&PAYLBL.indexOf(e.label)<0);
+      html+='<div class="frm"><div class="r c2">'+
         '<div><label>Payment type<span class="req">*</span></label>'+
-          '<input id="py_label" list="paylbls" autocomplete="off" placeholder="Type anything, or pick a preset" value="'+esc(e?e.label:'')+'">'+
-          '<div class="hint">Free text — every client pays on their own terms.</div></div>'+
+          '<select id="py_label_sel" onchange="payLblSel()">'+
+            '<option value="">— Select —</option>'+
+            PAYLBL.map(function(l){return '<option value="'+esc(l)+'"'+((e&&e.label===l)?' selected':'')+'>'+esc(l)+'</option>';}).join('')+
+            '<option value="__custom__"'+(isCustomLbl?' selected':'')+'>Other (type your own)…</option>'+
+          '</select>'+
+          '<input id="py_label" autocomplete="off" placeholder="Type payment type" value="'+esc(e?e.label:'')+'" style="margin-top:6px;'+(isCustomLbl?'':'display:none')+'">'+
+          '<div class="hint">Pick one, or choose “Other” to type your own.</div></div>'+
         '<div><label>Method</label><select id="py_method"><option value="">— Select —</option>'+opts(PAYMTH,(e&&e.payment_method)||'')+'</select></div></div>'+
         '<div class="r c3">'+
         '<div><label>Amount to client<span class="req">*</span></label><input id="py_amount" type="number" step="0.01" value="'+(e?N(e.amount):'')+'" oninput="paySplit()">'+
@@ -2068,6 +2073,13 @@
   }
   function payOpen(i){MNG.payEdit=i;MNG.payForm=true;renderMng();}
   function payCancel(){MNG.payEdit=null;MNG.payForm=false;renderMng();}
+  // Payment type is a dropdown (like Method); "Other" reveals a free-text box.
+  function payLblSel(){
+    var sel=document.getElementById('py_label_sel'), inp=document.getElementById('py_label');
+    if(!sel||!inp)return;
+    if(sel.value==='__custom__'){inp.style.display='';inp.value='';inp.focus();}
+    else{inp.style.display='none';inp.value=sel.value;}
+  }
   function bad(id,on){var e=document.getElementById(id);if(e)e.classList.toggle('bad',!!on);}
   // Roll the paid installments up into the booking columns the dashboards/portals read.
   async function syncPaidColumns(){
