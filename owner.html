@@ -757,6 +757,19 @@
     var done=st.reduce(function(a,s){return a+s.done;},0), total=st.reduce(function(a,s){return a+s.total;},0);
     return {stages:st,current:cur,done:done,total:total};
   }
+  // Every photo and file attached to a checklist step. Images open in the
+  // lightbox; other files open in a new tab.
+  function taskFiles(t){
+    var fs=(t&&t.files)||[];
+    if(!fs.length&&t&&t.photo_url)fs=[{url:t.photo_url,kind:'image',file_name:'Photo'}];
+    if(!fs.length)return '';
+    return '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">'+fs.map(function(f){
+      var isImg=(f.kind==='image')||/^image\//.test(f.mime||'');
+      return isImg
+        ? '<span class="docbtn" onclick="event.stopPropagation();zoom(\''+esc(f.url)+'\')">&#128247; '+esc(f.file_name||'Photo')+'</span>'
+        : '<span class="docbtn" onclick="event.stopPropagation();window.open(\''+esc(f.url)+'\')">&#128196; '+esc(f.file_name||'File')+'</span>';
+    }).join('')+'</div>';
+  }
   function taskList(stage){
     return '<ul class="plist">'+stage.tasks.map(function(t){
       var meta=[];
@@ -765,7 +778,7 @@
       if(t.notes)meta.push(esc(t.notes));
       return '<li><div><div>'+esc(nice(t.task_name))+'</div>'
         +(meta.length?'<div class="nt">'+meta.join(' · ')+'</div>':'')
-        +(t.photo_url?'<div style="margin-top:5px"><span class="docbtn" onclick="zoom(\''+esc(t.photo_url)+'\')">&#128247; View photo</span></div>':'')+'</div>'
+        +taskFiles(t)+'</div>'
         +'<span class="st '+(t.is_done?'st-confirmed':'st-pending')+'">'+(t.is_done?'Done':'Pending')+'</span></li>';
     }).join('')+'</ul>';
   }
@@ -944,7 +957,8 @@
           var pct=s2.total?Math.round(s2.done/s2.total*100):0;
           var items=(s2.tasks||[]).map(function(t){
             return '<li><div><div>'+esc(nice(t.task_name))+'</div>'
-              +(t.is_done&&t.done_at?'<div class="nt">'+fmtD(String(t.done_at).slice(0,10))+'</div>':'')+'</div>'
+              +(t.is_done&&t.done_at?'<div class="nt">'+fmtD(String(t.done_at).slice(0,10))+'</div>':'')
+              +taskFiles(t)+'</div>'
               +'<span class="st '+(t.is_done?'st-confirmed':'st-pending')+'">'+(t.is_done?'Done':'Pending')+'</span></li>';
           }).join('');
           return '<details class="stage"'+(i===cur?' open':'')+'>'
@@ -1008,7 +1022,7 @@
   // ("1st 50% Payment"), so the bar tracks the real share of the booking that is in.
   function schedAmount(r,net){
     var lab=String(r.label||'');
-    if(/deposit/i.test(lab))return{amount:0,deposit:true};
+    if(/deposit/i.test(lab))return{amount:(r.owner_net!=null?N(r.owner_net):0),deposit:true};
     if(r.owner_net!=null)return{amount:N(r.owner_net),deposit:false};
     var m=lab.match(/(\d{1,3})\s*%/);
     if(m&&net>0)return{amount:Math.round(net*Math.min(100,+m[1])/100),deposit:false,inferred:true};
@@ -1038,7 +1052,7 @@
       var r=x.r,a=x.a;
       var st=r.status==='paid'?'st-confirmed':(r.status==='overdue'?'st-cancelled':'st-pending');
       var amt=a.deposit
-        ? '<span style="color:var(--faint)">refundable</span>'
+        ? (a.amount?'<b>'+moneyC(a.amount,r.currency)+'</b> <span style="color:var(--faint)">· refundable</span>':'<span style="color:var(--faint)">refundable</span>')
         : (a.amount==null?'<span style="color:var(--faint)">being finalised</span>':'<b>'+moneyC(a.amount,r.currency)+'</b>');
       var when=r.status==='paid'?(r.paid_date||''):(r.due_date||'');
       return '<div class="prow"><span>'+esc(r.label||'Installment')+

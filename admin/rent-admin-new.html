@@ -1967,11 +1967,11 @@
           '<div class="hint">Pick one, or choose “Other” to type your own.</div></div>'+
         '<div><label>Method</label><select id="py_method"><option value="">— Select —</option>'+opts(PAYMTH,(e&&e.payment_method)||'')+'</select></div></div>'+
         '<div class="r c3">'+
-        '<div><label>Amount to client<span class="req">*</span></label><input id="py_amount" type="number" step="0.01" value="'+(e?N(e.amount):'')+'" oninput="paySplit()">'+
+        '<div><label>Amount to client <span id="amtCcy" style="color:var(--faint);font-weight:400">('+((e&&e.currency)||bkCcy)+')</span><span class="req">*</span></label><input id="py_amount" type="number" step="0.01" value="'+(e?N(e.amount):'')+'" oninput="paySplit()">'+
           '<div class="hint">What the guest transfers. The <b>agent portal</b> shows this figure.</div></div>'+
-        '<div><label>Currency</label><select id="py_ccy">'+opts([['THB','THB (฿)'],['USD','USD ($)']],(e&&e.currency)||bkCcy)+'</select>'+
+        '<div><label>Currency</label><select id="py_ccy" onchange="payCcy()">'+opts([['THB','THB (฿)'],['USD','USD ($)']],(e&&e.currency)||bkCcy)+'</select>'+
           '<div class="hint">Per installment — e.g. a USD security deposit.</div></div>'+
-        '<div><label>Owner net<span class="req">*</span></label><input id="py_owner" type="number" step="0.01" value="'+((e&&e.owner_net!=null)?N(e.owner_net):'')+'" oninput="paySplit()">'+
+        '<div><label>Owner net <span id="ownCcy" style="color:var(--faint);font-weight:400">('+((e&&e.currency)||bkCcy)+')</span><span class="req">*</span></label><input id="py_owner" type="number" step="0.01" value="'+((e&&e.owner_net!=null)?N(e.owner_net):'')+'" oninput="paySplit()">'+
           '<div class="hint">The owner&#39;s share of this installment. The <b>owner portal</b> shows only this figure.</div></div></div>'+
         '<div class="r c3">'+
         '<div><label>Due date</label><input id="py_due" type="date" value="'+esc((e&&e.due_date)||'')+'"></div>'+
@@ -2067,9 +2067,9 @@
     var a=parseFloat((document.getElementById('py_amount')||{}).value),
         o=parseFloat((document.getElementById('py_owner')||{}).value);
     if(isNaN(a)||isNaN(o)){el.innerHTML='<span>Fill in both amounts to see the split</span><b>&mdash;</b>';return;}
-    var d=a-o;
-    el.innerHTML='<span>Owner '+money(o)+' &nbsp;·&nbsp; MGROUP / agent '+money(d)+'</span>'+
-      (d<0?'<b style="color:var(--red)">owner net exceeds the client amount</b>':'<b>'+money(a)+'</b>');
+    var c=((document.getElementById('py_ccy')||{}).value==='USD')?'USD':'THB', d=a-o;
+    el.innerHTML='<span>Owner '+moneyC(o,c)+' &nbsp;·&nbsp; MGROUP / agent '+moneyC(d,c)+'</span>'+
+      (d<0?'<b style="color:var(--red)">owner net exceeds the client amount</b>':'<b>'+moneyC(a,c)+'</b>');
   }
   function payOpen(i){MNG.payEdit=i;MNG.payForm=true;renderMng();}
   function payCancel(){MNG.payEdit=null;MNG.payForm=false;renderMng();}
@@ -2079,6 +2079,12 @@
     if(!sel||!inp)return;
     if(sel.value==='__custom__'){inp.style.display='';inp.value='';inp.focus();}
     else{inp.style.display='none';inp.value=sel.value;}
+  }
+  // Keep the Amount / Owner net labels showing the chosen currency.
+  function payCcy(){
+    var c=(document.getElementById('py_ccy')||{}).value||'THB';
+    var a=document.getElementById('amtCcy'); if(a)a.textContent='('+c+')';
+    var o=document.getElementById('ownCcy'); if(o)o.textContent='('+c+')';
   }
   function bad(id,on){var e=document.getElementById(id);if(e)e.classList.toggle('bad',!!on);}
   // Roll the paid installments up into the booking columns the dashboards/portals read.
