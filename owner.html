@@ -543,6 +543,7 @@
   const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function esc(x){return (x==null?'':String(x)).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   function money(x){return '฿'+Number(x||0).toLocaleString('en-US');}
+  function moneyC(x,ccy){return (ccy==='USD'?'$':'฿')+Number(x||0).toLocaleString('en-US');}
   function fmtD(d){if(!d)return '—';var p=String(d).split('-');if(p.length<3)return d;return p[2].padStart(2,'0')+'.'+p[1].padStart(2,'0')+'.'+p[0];}
   function fmtDS(d){if(!d)return '—';var p=String(d).split('-');if(p.length<3)return d;return p[2].padStart(2,'0')+'.'+p[1].padStart(2,'0')+'.'+p[0].slice(2);}
   function stayCell(a,b){return '<span class="dlong">'+fmtD(a)+' → '+fmtD(b)+'</span>'+'<span class="dshort">'+fmtDS(a)+' → '+fmtDS(b)+'</span>';}
@@ -932,7 +933,7 @@
           var pst=r.status==='paid'?'st-confirmed':(r.status==='overdue'?'st-cancelled':'st-pending');
           var when=r.status==='paid'?(r.paid_date||''):(r.due_date||'');
           return '<div class="prow"><span>'+esc(r.label||'Installment')+(when?' <span style="color:var(--faint)">· '+fmtD(when)+'</span>':'')+'</span>'
-            +'<span style="display:inline-flex;gap:10px;align-items:center">'+(r.owner_net!=null?'<b>'+money(r.owner_net)+'</b>':'')
+            +'<span style="display:inline-flex;gap:10px;align-items:center">'+(r.owner_net!=null?'<b>'+moneyC(r.owner_net,r.currency)+'</b>':'')
             +(r.slip_url?'<span class="docbtn" onclick="zoom(\''+esc(r.slip_url)+'\')">&#128247; Slip</span>':'')
             +'<span class="st '+pst+'">'+esc(r.status||'pending')+'</span></span></div>';
         }).join('')+'</div>':'');
@@ -1038,7 +1039,7 @@
       var st=r.status==='paid'?'st-confirmed':(r.status==='overdue'?'st-cancelled':'st-pending');
       var amt=a.deposit
         ? '<span style="color:var(--faint)">refundable</span>'
-        : (a.amount==null?'<span style="color:var(--faint)">being finalised</span>':'<b>'+money(a.amount)+'</b>');
+        : (a.amount==null?'<span style="color:var(--faint)">being finalised</span>':'<b>'+moneyC(a.amount,r.currency)+'</b>');
       var when=r.status==='paid'?(r.paid_date||''):(r.due_date||'');
       return '<div class="prow"><span>'+esc(r.label||'Installment')+
         (when?' <span style="color:var(--faint)">· '+fmtD(when)+'</span>':'')+'</span>'+
@@ -1055,11 +1056,6 @@
       '<div class="prow" style="margin:14px 0 8px"><span>'+pct+'% of your net received</span>'+
         '<span class="st '+cls+'">'+label+'</span></div>'+
       '<div class="paybar"><i style="width:'+pct+'%"></i></div>'+
-      '<div class="dgrid" style="margin-top:14px">'+
-        dg('Received',money(paid))+
-        dg('Still to come',coming?'<span style="color:var(--red)">'+money(coming)+'</span>':'—')+
-        dg('My net',money(base))+
-      '</div>'+
       (unknown?'<div style="font-size:11.5px;color:var(--faint);margin-top:9px">'+unknown+' installment'+(unknown>1?'s are':' is')+' still being finalised by MGROUP.</div>':'')+
       (gap>0&&!unknown?'<div style="font-size:11.5px;color:var(--faint);margin-top:10px">'+money(gap)+' of your net is not on the schedule yet.</div>':'');
   }
@@ -1098,8 +1094,7 @@
     var n=N(b.nights)||nights(b.check_in,b.check_out);
     var who=(P.guest&&b.guest_id?dg('Guest',esc(DATA.gmap[b.guest_id]||'—')):'')+dg('Guests',party(b));
     var when=dg('Check-in',fmtD(b.check_in))+dg('Check-out',fmtD(b.check_out))+(n?dg('Nights',n):'');
-    var rest=dg('Villa',esc((DATA.vmap[b.villa_id]||{}).name||'—'))
-      +(b.created_at?dg('Booked on',fmtD(String(b.created_at).slice(0,10))):'');
+    var rest=dg('Villa',esc((DATA.vmap[b.villa_id]||{}).name||'—'));
     out+='<div class="dgh">Stay</div>'
       +'<div class="dgrid three">'+who+'</div>'
       +'<div class="dgrid three" style="margin-top:14px">'+when+'</div>'

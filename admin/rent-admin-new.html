@@ -682,6 +682,7 @@
   const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function esc(x){return (x==null?'':String(x)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
   function money(x){return (x==null||x==='')?'฿0':'฿'+Number(x).toLocaleString('en-US');}
+  function moneyC(x,ccy){return (ccy==='USD'?'$':'฿')+Number(x||0).toLocaleString('en-US');}
   function fmtD(d){if(!d)return '—';var p=String(d).split('-');if(p.length<3)return d;return p[2].padStart(2,'0')+'.'+p[1].padStart(2,'0')+'.'+p[0];}
   function stCls(v){return (v||'').replace(/_/g,'');}
   // Every table read/write goes through the admin-api function, which holds the
@@ -1417,7 +1418,7 @@
   var TYORD=['before_checkin','checkin','housekeeping','maintenance','linen','checkout'];
   var TPL=[
     ['before_checkin','agreement'],['before_checkin','payment'],['before_checkin','inventory'],
-    ['before_checkin','test_house'],['before_checkin','housekeeper_ready'],
+    ['before_checkin','test_house'],['before_checkin','service_villa_schedule'],
     ['checkin','welcome_guest'],['checkin','security_deposit'],['checkin','meter_reading_in'],
     ['checkin','amenities_overview'],['checkin','housekeeping_schedule'],['checkin','confirm_team'],
     ['checkin','register_tm30'],['checkin','communication'],
@@ -1940,7 +1941,7 @@
   }
 
   // ---------- PAYMENTS ----------
-  var PAYLBL=['100% Full Payment','10% Payment Booking','1st 50% Payment','2nd 50% Payment','Security Deposit Check-in'];
+  var PAYLBL=['100% Full Payment','10% Payment Booking','1st 50% Payment','2nd 50% Payment','Security Deposit','Security Deposit Check-in'];
   var PAYMTH=[['cash','Cash'],['transfer','Bank Transfer'],['credit_card','Credit Card'],['promptpay','PromptPay']];
   var PAYST=[['pending','Pending'],['paid','Paid'],['overdue','Overdue']];
   function opts(list,sel){return list.map(function(o){var v=(o instanceof Array)?o[0]:o,l=(o instanceof Array)?o[1]:o;
@@ -1950,6 +1951,7 @@
     var b=DATA.bk.find(function(x){return x.id===MNG.id;})||{};
     var ps=MNG.bp.payments||[];
     var e=(MNG.payEdit!=null)?ps[MNG.payEdit]:null;
+    var bkCcy=(b.currency==='USD')?'USD':'THB';
     var html='<div class="sechd"><h4>Payment installments</h4>'+
       (MNG.payForm?'':'<button class="btn primary" onclick="payOpen(null)">+ Add payment</button>')+'</div>';
     if(MNG.payForm){
@@ -1959,9 +1961,11 @@
           '<input id="py_label" list="paylbls" autocomplete="off" placeholder="Type anything, or pick a preset" value="'+esc(e?e.label:'')+'">'+
           '<div class="hint">Free text — every client pays on their own terms.</div></div>'+
         '<div><label>Method</label><select id="py_method"><option value="">— Select —</option>'+opts(PAYMTH,(e&&e.payment_method)||'')+'</select></div></div>'+
-        '<div class="r c2">'+
+        '<div class="r c3">'+
         '<div><label>Amount to client<span class="req">*</span></label><input id="py_amount" type="number" step="0.01" value="'+(e?N(e.amount):'')+'" oninput="paySplit()">'+
           '<div class="hint">What the guest transfers. The <b>agent portal</b> shows this figure.</div></div>'+
+        '<div><label>Currency</label><select id="py_ccy">'+opts([['THB','THB (฿)'],['USD','USD ($)']],(e&&e.currency)||bkCcy)+'</select>'+
+          '<div class="hint">Per installment — e.g. a USD security deposit.</div></div>'+
         '<div><label>Owner net<span class="req">*</span></label><input id="py_owner" type="number" step="0.01" value="'+((e&&e.owner_net!=null)?N(e.owner_net):'')+'" oninput="paySplit()">'+
           '<div class="hint">The owner&#39;s share of this installment. The <b>owner portal</b> shows only this figure.</div></div></div>'+
         '<div class="r c3">'+
@@ -1983,15 +1987,16 @@
           '<div class="sub" style="margin-top:4px">'+
             (p.slip_url?'<button class="mini" onclick="window.open(\''+esc(p.slip_url)+'\')">&#128247; View slip</button> ':'')+
             '<button class="mini" onclick="paySlipPick('+i+')">'+(p.slip_url?'Replace slip':'&#128206; Attach slip')+'</button></div>'+'</td>'+
-          '<td class="money">'+money(p.amount)+'</td>'+
-          '<td class="money own">'+(p.owner_net==null?'<span class="miss">not set</span>':money(p.owner_net))+'</td>'+
+          '<td class="money">'+moneyC(p.amount,p.currency||bkCcy)+'</td>'+
+          '<td class="money own">'+(p.owner_net==null?'<span class="miss">not set</span>':moneyC(p.owner_net,p.currency||bkCcy))+'</td>'+
           '<td class="sub">'+esc(p.due_date||'—')+'</td><td class="sub">'+esc(p.paid_date||'—')+'</td>'+
           '<td><span class="pill2 '+esc(p.status||'pending')+'">'+esc(p.status||'pending')+'</span></td>'+
           '<td style="white-space:nowrap"><button class="mini" onclick="payOpen('+i+')">Edit</button> '+
           '<button class="mini" style="color:var(--red)" onclick="payDel('+i+')">&#10005;</button></td></tr>';
       }).join(''):'<tr><td colspan="7" class="state">No payments recorded yet</td></tr>')+'</tbody></table></div>';
-    var cli=0,cliPaid=0,own=0,ownPaid=0,noOwn=0;
+    var cli=0,cliPaid=0,own=0,ownPaid=0,noOwn=0,otherCcy=0;
     ps.forEach(function(p){
+      if((p.currency||bkCcy)!==bkCcy){otherCcy++;return;} // other currency: shown in table, kept out of the totals
       var a=N(p.amount); cli+=a; if(p.status==='paid')cliPaid+=a;
       if(p.owner_net==null){noOwn++;return;}
       own+=N(p.owner_net); if(p.status==='paid')ownPaid+=N(p.owner_net);
@@ -2011,7 +2016,8 @@
         '<div><div class="l">Total net owner</div><div class="v own">'+money(ownTotal)+'</div></div>'+
         '<div><div class="l">Paid</div><div class="v paid">'+money(ownPaid)+'</div></div>'+
         '<div><div class="l">Balance</div><div class="v bal">'+money(ownBal)+'</div></div></div>'+
-      (noOwn?'<div class="sub" style="margin-top:9px;color:var(--red)">'+noOwn+' installment'+(noOwn>1?'s have':' has')+' no owner net set — the owner portal cannot show '+(noOwn>1?'them':'it')+'.</div>':'');
+      (noOwn?'<div class="sub" style="margin-top:9px;color:var(--red)">'+noOwn+' installment'+(noOwn>1?'s have':' has')+' no owner net set — the owner portal cannot show '+(noOwn>1?'them':'it')+'.</div>':'')+
+      (otherCcy?'<div class="sub" style="margin-top:9px;color:var(--faint)">'+otherCcy+' installment'+(otherCcy>1?'s are':' is')+' in another currency — shown in the list above, kept out of these '+bkCcy+' totals.</div>':'');
     document.getElementById('mngBody').innerHTML=html;
     if(MNG.payForm)paySplit();
   }
@@ -2092,6 +2098,7 @@
     }
     if(Number(own)>Number(amt)){ if(errEl)errEl.textContent='⚠ Owner net มากกว่ายอดที่แขกจ่าย — ตรวจอีกครั้ง (ยังบันทึกได้)'; }
     var e={label:label,amount:Number(amt),owner_net:Number(own),
+      currency:((document.getElementById('py_ccy')||{}).value==='USD')?'USD':'THB',
       due_date:document.getElementById('py_due').value||null,
       paid_date:document.getElementById('py_paid').value||null,
       status:document.getElementById('py_status').value,
