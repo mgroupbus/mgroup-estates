@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=204">
+<link rel="stylesheet" href="/assets/styles.css?v=207">
 <style>
 /* the detail panel was an overlay; on its own page it is just content */
 #detOverlay{position:static!important;transform:none!important;inset:auto!important;
@@ -184,16 +184,16 @@
               <div class="det-media-grid" id="detMediaGrid" style="display:none;margin-top:20px;"></div>
             </div>
 
-            <!-- Units & prices (from property_unit_types) -->
-            <section class="det-open-section det-layouts" id="detLayouts" style="display:none">
-              <h2 class="det-section-title">Units &amp; Prices</h2>
-              <div class="ut-wrap" id="detUnitsTable"></div>
-            </section>
-
             <!-- General floor plans (property_images floorplan) -->
             <section class="det-open-section det-floorplans" id="detFloorplansSection" style="display:none">
               <h2 class="det-section-title">Floor Plans</h2>
               <div class="det-fp-grid" id="detFpGrid"></div>
+            </section>
+
+            <!-- Units & prices (from property_unit_types) -->
+            <section class="det-open-section det-layouts" id="detLayouts" style="display:none">
+              <h2 class="det-section-title">Units &amp; Prices</h2>
+              <div class="ut-wrap" id="detUnitsTable"></div>
             </section>
 
             <!-- Video -->
@@ -331,7 +331,6 @@
             <div class="sid-brochure-lbl">Presentation</div>
             <div class="sid-brochure-title">Full brochure</div>
           </div>
-          <p class="sid-brochure-sub">Photography, specifications, layouts and pricing — as a print-ready PDF.</p>
           <button class="sid-brochure-btn pdf-gate-btn" type="button" onclick="downloadPropertyPDF()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             Download PDF
@@ -568,7 +567,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="/assets/analytics.js?v=10"></script>
-<script src="/assets/app.js?v=208"></script>
+<script src="/assets/app.js?v=209"></script>
 
 
 

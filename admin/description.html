@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MGROUP · Property Description</title>
+<script>try{if(!sessionStorage.getItem('mg_admin_code')&&localStorage.getItem('mg_admin_code')){sessionStorage.setItem('mg_admin','ok');sessionStorage.setItem('mg_admin_code',localStorage.getItem('mg_admin_code'));}}catch(e){}if(sessionStorage.getItem('mg_admin')!=='ok'){location.replace('/admin/index.html');}</script>
 <meta name="theme-color" content="#2f5069">
 <meta name="robots" content="noindex">
 <style>
@@ -55,23 +56,16 @@
   @media(max-width:600px){body{padding:16px 12px 130px}h1{font-size:23px}.adds{grid-template-columns:repeat(2,1fr)}.bar{padding:10px 12px}}
 </style></head><body>
 <div class="wrap">
-  <div class="top"><a class="back" href="/admin/sale-hub.html">← Sale listings</a><a class="back" href="#" id="signOut" hidden>Sign out</a></div>
+  <div class="top"><a class="back" href="/admin/sale-hub.html">← Sale listings</a></div>
   <div class="crumb">Sale · Listing content</div>
   <h1>Property Description</h1>
 
-  <!-- Sign in: a link is emailed to the admin address; no password -->
-  <section class="card" id="signin" hidden>
-    <label class="l" for="email">Admin email</label>
-    <div class="row"><input type="email" id="email" autocomplete="email" placeholder="name@company.com" style="flex:1;min-width:220px">
-      <button class="btn" id="sendLink">Email me a sign-in link</button></div>
-    <div class="msg" id="signinMsg">Saving needs a sign-in. Open the link from your inbox on this device.</div>
-  </section>
 
   <section id="editor" hidden>
     <div class="card">
       <label class="l" for="prop">Listing</label>
       <select id="prop"><option value="">Loading listings…</option></select>
-      <div class="hint">Build the description from blocks: a heading, then text, then a photo, and so on. In text, start a line with “- ” to make a bullet list; leave a blank line for a new paragraph.</div>
+      <div class="hint">Build the description from blocks: a heading, then text, then a photo, and so on. In text: leave a blank line for a new paragraph, start a line with “- ” for a bullet list, wrap words in **double stars** for bold and *single stars* for italic.</div>
     </div>
     <div id="blocks"></div>
     <div class="adds" id="adds" hidden>
@@ -101,53 +95,29 @@
 (function(){
   const SB_URL='https://iwipvfkjfsveycppqhxc.supabase.co';
   const SB_KEY=atob('ZXlKaGJHY2lPaUpJVXpJMU5pSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKemRYQmhZbUZ6WlNJc0luSmxaaUk2SW1sM2FYQjJabXRxWm5OMlpYbGpjSEJ4YUhoaklpd2ljbTlzWlNJNkltRnViMjRpTENKcFlYUWlPakUzTnpRM056STVOellzSW1WNGNDSTZNakE1TURNME9EazNObjAuVF9Yd3BCcE5kZXFRTGpYdXVsRVB3bFV2Q045dVhITlRqM0I3dE14YnRGbw==');
-  const SKEY='mg_sb_session';
   const $=id=>document.getElementById(id);
   const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 
-  /* ── session: magic-link tokens arrive in the URL hash ───────────── */
-  function readHash(){
-    const h=new URLSearchParams(location.hash.slice(1));
-    if(h.get('access_token')&&h.get('refresh_token')){
-      saveSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),
-        expires_at:Math.floor(Date.now()/1000)+parseInt(h.get('expires_in')||'3600',10)});
-      history.replaceState(null,'',location.pathname+location.search);
-    }
-    if(h.get('error_description')) $('signinMsg').textContent=h.get('error_description').replace(/\+/g,' ');
-  }
-  function saveSession(s){try{localStorage.setItem(SKEY,JSON.stringify(s));}catch(e){} }
-  function getSession(){try{return JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){return null;}}
-  async function token(){
-    let s=getSession(); if(!s) return null;
-    if(s.expires_at-60>Date.now()/1000) return s.access_token;
-    const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
-      headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});
-    if(!r.ok){localStorage.removeItem(SKEY);return null;}
-    const j=await r.json(); saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at});
-    return j.access_token;
+  /* Writes go through the admin-api function with the admin passcode,
+     the same gate as Add Listing; the public key is read-only. */
+  function adminCode(){
+    let c=''; try{c=sessionStorage.getItem('mg_admin_code')||localStorage.getItem('mg_admin_code')||'';}catch(e){}
+    if(!c){c=prompt('Admin passcode')||''; if(c) try{sessionStorage.setItem('mg_admin_code',c);}catch(e){}}
+    return c;
   }
   async function api(path,opts){
-    const t=await token(); opts=opts||{};
-    opts.headers=Object.assign({apikey:SB_KEY,Authorization:'Bearer '+(t||SB_KEY)},opts.headers||{});
-    const r=await fetch(SB_URL+path,opts);
-    if(!r.ok) throw new Error((await r.text())||r.status);
-    return r.status===204?null:r.json();
+    opts=opts||{};
+    const code=adminCode(); if(!code) throw new Error('Admin passcode needed');
+    const pref=Object.entries(opts.headers||{}).find(([k])=>k.toLowerCase()==='prefer');
+    const r=await fetch(SB_URL+'/functions/v1/admin-api',{method:'POST',
+      headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({passcode:code,path:path.replace(/^\/rest\/v1\//,''),method:opts.method||'GET',
+        body:opts.body?JSON.parse(opts.body):null,prefer:pref?pref[1]:''})});
+    const text=await r.text();
+    if(r.status===401){try{sessionStorage.removeItem('mg_admin_code');localStorage.removeItem('mg_admin_code');}catch(e){} throw new Error('Wrong admin passcode');}
+    if(!r.ok) throw new Error(text||r.status);
+    return text?JSON.parse(text):null;
   }
-
-  $('sendLink').onclick=async()=>{
-    const email=$('email').value.trim(); const m=$('signinMsg');
-    if(!/^\S+@\S+\.\S+$/.test(email)){m.className='msg bad';m.textContent='Enter your admin email.';return;}
-    $('sendLink').disabled=true;
-    try{
-      const back=location.origin+location.pathname+location.search;
-      const r=await fetch(SB_URL+'/auth/v1/otp?redirect_to='+encodeURIComponent(back),{method:'POST',
-        headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,create_user:false})});
-      if(!r.ok) throw new Error((await r.json()).msg||r.status);
-      m.className='msg good';m.textContent='Link sent to '+email+'. Open it on this device.';
-    }catch(e){m.className='msg bad';m.textContent='Could not send the link: '+e.message;}
-    finally{$('sendLink').disabled=false;}
-  };
-  $('signOut').onclick=e=>{e.preventDefault();localStorage.removeItem(SKEY);location.reload();};
 
   /* ── listings + blocks ─────────────────────────────────────────── */
   let pid=null, blocks=[], loadedIds=[], dirty=false, feats=[], loadedFeatIds=[];
@@ -218,7 +188,7 @@
       const label={heading:'Heading',text:'Text',image:'Photo',video:'Video'}[b.type]||b.type;
       let body='';
       if(b.type==='heading') body='<input type="text" class="heading" data-i="'+i+'" data-f="content" value="'+esc(b.content)+'" placeholder="The residences">';
-      else if(b.type==='text') body='<textarea data-i="'+i+'" data-f="content" placeholder="Write a paragraph. Start lines with - for a bullet list.">'+esc(b.content)+'</textarea>';
+      else if(b.type==='text') body='<textarea data-i="'+i+'" data-f="content" placeholder="Write a paragraph. **bold**, *italic*, lines starting - make a list.">'+esc(b.content)+'</textarea>';
       else if(b.type==='image') body='<div class="imgbox">'+(b.content?'<img src="'+esc(b.content)+'" alt="">':'')+
           '<button class="btn ghost" data-up="'+i+'">'+(b.content?'Replace photo':'Upload photo')+'</button></div>'+
           '<input type="text" class="cap" data-i="'+i+'" data-f="caption" value="'+esc(b.caption)+'" placeholder="Caption (optional)">';
@@ -292,17 +262,14 @@
       setDirty(false); render(); renderFeats();
       $('dirty').textContent='Saved'; $('dirty').classList.remove('on');
     }catch(e){
-      const denied=/row-level security|permission|42501|JWT/i.test(e.message);
-      alert(denied?'Not allowed to save. Sign in with the admin email first.':'Save failed: '+e.message);
+      alert('Save failed: '+e.message);
       setDirty(true);
     }finally{$('save').textContent='Save';}
   };
 
   /* ── boot ──────────────────────────────────────────────────────── */
   (async function(){
-    readHash();
-    const t=await token();
-    $('signin').hidden=!!t; $('signOut').hidden=!t; $('editor').hidden=false;
+    $('editor').hidden=false;
     try{await loadProps();}catch(e){$('prop').innerHTML='<option>Could not load listings</option>';}
   })();
 })();

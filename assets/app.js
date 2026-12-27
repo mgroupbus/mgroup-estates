@@ -1854,13 +1854,16 @@ function renderDescBlocks(det){
     }
     /* Text: blank line = new paragraph; lines starting "- " or "• " = a
        bullet list (the Facilities / Services lists on a project page). */
+    /* **bold** and *italic* inside text, as on a project story page */
+    var fmt = function(t){ return t.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+                                   .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>'); };
     return String(b.content || '').split(/\n\s*\n/).map(function(para){
       var lines = para.split('\n');
       if (lines.every(function(l){ return /^\s*[-•]\s+/.test(l) || !l.trim(); })) {
         return '<ul class="det-desc-ul">' + lines.filter(function(l){ return l.trim(); })
-          .map(function(l){ return '<li>' + l.replace(/^\s*[-•]\s+/, '') + '</li>'; }).join('') + '</ul>';
+          .map(function(l){ return '<li>' + fmt(l.replace(/^\s*[-•]\s+/, '')) + '</li>'; }).join('') + '</ul>';
       }
-      return '<p>' + para.replace(/\n/g, '<br>') + '</p>';
+      return '<p>' + fmt(para).replace(/\n/g, '<br>') + '</p>';
     }).join('');
   }).join('');
 }
@@ -4536,8 +4539,8 @@ function mgNearbyIcon(cat){
     { sec: 'detHighlightsSection', box: 'detHighlights', name: 'Key Highlights' },
     { sec: null, box: 'detDesc',          name: 'Property Description' },
     { sec: 'detVideoSection',      box: 'detVideoWrap',   name: 'Video Tour' },
-    { sec: 'detLayouts',           box: 'detUnitsTable',  name: 'Units & Prices' },
     { sec: 'detFloorplansSection', box: 'detFpGrid',      name: 'Floor Plans' },
+    { sec: 'detLayouts',           box: 'detUnitsTable',  name: 'Units & Prices' },
     { sec: null, box: 'detFeats',         name: 'Features & Amenities' },
     { sec: null, box: 'detNearby',        name: 'Location & Nearby' }
   ];
@@ -4600,13 +4603,3 @@ function mgNearbyIcon(cat){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
-;/* A sign-in link that Supabase sends back to the site root (when the
-   admin page is not on its redirect allow-list) carries the session in
-   the hash. Hand it to the Property Description editor. */
-(function(){
-  var h = location.hash || '';
-  if (h.indexOf('access_token=') > -1 && h.indexOf('refresh_token=') > -1 &&
-      location.pathname.indexOf('/admin') !== 0) {
-    location.replace('/admin/description.html' + h);
-  }
-})();
