@@ -1911,11 +1911,7 @@ async function hydratePropertyDetailRows(propertyId, det) {
     if (hl.length) {
       det.highlights = hl.map(function(x) { return { label: x.key, text: x.value }; });
     }
-    if (det.details.length) {
-      det.highlights = (det.highlights || []).concat(
-        det.details.map(function(d) { return { label: d[0], text: d[1] }; })
-      );
-    }
+    /* details stay separate: rendered as Project Details under the cards */
   } catch(e) {
     console.warn('MGROUP: property_details', e.message);
   }
@@ -2318,8 +2314,23 @@ async function openDetail(id) {
   // Key Highlights
   const hlSection = document.getElementById('detHighlightsSection');
   const hlGrid = document.getElementById('detHighlights');
-  if (det.highlights && det.highlights.length) {
-    hlGrid.innerHTML = det.highlights.map(h=>`<div class="det-highlight-item"><span class="det-hl-icon">${MGI.icon(h.label||h.text||'')}</span><div><span class="det-hl-label">${h.label||''}</span><span class="det-hl-text">${h.text}</span></div></div>`).join('');
+  /* Option A: numbered cards for real highlights, a compact facts list
+     (Developer, Furnishing…) below. Fresh class names on purpose — the
+     old .det-highlight-item has many !important layers in styles.css. */
+  var _hlList = (det.highlights || []).filter(function(h){ return h && (h.text || h.label); });
+  var _facts = (det.details || []).filter(function(d){ return d && d[0] && d[1]; });
+  if (_hlList.length || _facts.length) {
+    var _cards = _hlList.map(function(h, i){
+      var n = (i + 1 < 10 ? '0' : '') + (i + 1);
+      return '<div class="hlc"><span class="hlc-num">' + n + '</span>' +
+        (h.label ? '<span class="hlc-label">' + h.label + '</span>' : '') +
+        '<span class="hlc-text">' + (h.text || '') + '</span></div>';
+    }).join('');
+    var _factHtml = _facts.map(function(d){
+      return '<div class="hlf-row"><span class="hlf-k">' + d[0] + '</span><span class="hlf-v">' + d[1] + '</span></div>';
+    }).join('');
+    hlGrid.innerHTML = (_cards ? '<div class="hlc-grid">' + _cards + '</div>' : '') +
+      (_factHtml ? '<div class="hlf"><div class="hlf-title">Project Details</div><div class="hlf-grid">' + _factHtml + '</div></div>' : '');
     hlSection.style.display = '';
   } else {
     hlSection.style.display = 'none';
@@ -4197,12 +4208,17 @@ async function downloadPropertyPDF(){
     }
 
     /* ── highlights ────────────────────────────────────────── */
-    var hls = [].slice.call(document.querySelectorAll('.det-highlight-item')).map(function(i){
+    var hls = [].slice.call(document.querySelectorAll('#detHighlights .hlc')).map(function(i){
       return {
-        l: (i.querySelector('.det-hl-label')||{}).textContent || '',
-        t: (i.querySelector('.det-hl-text') ||{}).textContent || ''
+        l: (i.querySelector('.hlc-label')||{}).textContent || '',
+        t: (i.querySelector('.hlc-text') ||{}).textContent || ''
       };
-    });
+    }).concat([].slice.call(document.querySelectorAll('#detHighlights .hlf-row')).map(function(r){
+      return {
+        l: (r.querySelector('.hlf-k')||{}).textContent || '',
+        t: (r.querySelector('.hlf-v')||{}).textContent || ''
+      };
+    }));
     if (hls.length){
       head('Key Highlights');
       hls.forEach(function(h){
@@ -4343,7 +4359,7 @@ async function downloadPropertyPDF(){
   var TARGETS = ['.svc3-card','.inv-card','.dev-logo','.svc3-head',
                  '.home-cta','.quick-form','.pg-hero','.lx-card',
                  '.proc-step','.proc-own-card','.proc-deed-card',
-                 '.prop-card','.det-highlight-item','.calc'];
+                 '.prop-card','.det-highlight-item','.hlc','.calc'];
 
   function showAll(){
     document.querySelectorAll('.mg-reveal').forEach(function(el){ el.classList.add('mg-in'); });

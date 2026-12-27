@@ -6665,3 +6665,32 @@ body[data-page="how-to-buy"] #processPage{padding-top:0!important}
 .sid-brochure .sid-brochure-btn{background:#F7F3ED!important;color:#0B0B0B!important;border:1px solid #F7F3ED!important;justify-content:center}
 .sid-brochure .sid-brochure-btn:hover{background:transparent!important;color:#F7F3ED!important}
 .sid-brochure .sid-brochure-ico{display:none!important}
+
+/* Key Highlights — option A: numbered 2×2 cards + Project Details list */
+#detHighlights.det-highlights{display:block!important;gap:0!important}
+.hlc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hlc{position:relative;display:flex;flex-direction:column;padding:22px 22px 24px;
+  background:#F7F2EA;border-top:2px solid var(--stone,#9A8467)}
+.hlc-num{font-family:var(--font-body);font-weight:200;font-size:34px;line-height:1;
+  letter-spacing:.02em;color:var(--stone,#9A8467);margin-bottom:16px}
+.hlc-label{font-family:var(--font-body);font-size:10px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--black,#33291F);margin-bottom:6px}
+.hlc-text{font-family:var(--font-body);font-size:14px;font-weight:300;line-height:1.55;
+  color:var(--mid,#5E5246)}
+.hlf{margin-top:26px}
+.hlf-title{font-family:var(--font-body);font-size:10px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--stone,#9A8467);margin-bottom:8px}
+.hlf-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.hlf-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+  border-bottom:1px solid rgba(51,41,31,.10);font-family:var(--font-body);font-size:13px}
+.hlf-k{color:var(--stone,#9A8467);font-weight:400}
+.hlf-v{color:var(--black,#33291F);font-weight:500;text-align:right}
+@media(max-width:700px){
+  .hlc-grid{grid-template-columns:1fr;gap:10px}
+  .hlc{padding:18px 18px 20px}
+  .hlc-num{font-size:28px;margin-bottom:12px}
+  .hlf-grid{grid-template-columns:1fr}
+}
+@media print{
+  .hlc{background:none!important;border:.5pt solid #ddd!important;border-top:1.5pt solid #9A8467!important;padding:10pt!important}
+}
