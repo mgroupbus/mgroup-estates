@@ -765,7 +765,11 @@ def project_page(p):
     url = img_url(p, "../")
     hero_style = f' style="--img:url(\'{esc(url)}\')"' if url else ""
     page_url = f"{SITE}/rent/{p['slug']}"
-    title = f"{p['name']} Condo for Rent, {p['area'].split(' · ')[0]}, Phuket | MGROUP Estates"
+    # Google cuts titles near 65 characters; drop the area, then the brand, on long names.
+    title = next((c for c in (f"{p['name']} Condominium for Rent, {p['area'].split(' · ')[0]}, Phuket | MGROUP Estates",
+                              f"{p['name']} Condominium for Rent, {p['area'].split(' · ')[0]}, Phuket",
+                              f"{p['name']} Condominium for Rent, Phuket") if len(c) <= 65),
+                 f"{p['name']} Condominium for Rent, Phuket")
     desc = (f"Rent at {p['name']}, {p['area']}, Phuket. 1–3 bedroom units from ฿{baht(p['lo'])} to ฿{baht(p['hi'])} a month. "
             f"Book a viewing on WhatsApp with MGROUP Estates.")
     counts = {b: sum(1 for u in units if u["beds"] == b) for b in (1, 2, 3)}
