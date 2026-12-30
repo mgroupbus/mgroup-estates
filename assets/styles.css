@@ -6711,7 +6711,4 @@ body[data-page="how-to-buy"] #processPage{padding-top:0!important}
   .hlc{background:none!important;border:.5pt solid #ddd!important;border-top:1.5pt solid #9A8467!important;padding:10pt!important}
 }
 
-/* Location & Nearby: map only. The distance list (and the category
-   buttons that filter it) was too much on the page; the rows still
-   render hidden so the PDF brochure can read them. */
-#detNearby, #detNearby.det-nearby-grid, .det-open-section #detNearby.det-nearby-grid, #detNearbyMore, #detNearbyCats{display:none!important}
+/* Location & Nearby: tiles under the map are back (map-only reverted at the owner's request) */
